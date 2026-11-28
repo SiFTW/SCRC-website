@@ -111,11 +111,11 @@ import site from '../data/site.json';
         </div>
         <div class="split-media">
           <img src="/images/brand/lab-research.jpg" alt="SCRC Laboratory Research" loading="lazy" />
-          <div style="margin-top:1.25rem; text-align:center;">
+          <div class="donate-scf-wrap">
             <img
-              src="/images/brand/scf-logo.png"
+              src="/images/people/sussex-cancer-fund-52bc566e.png"
               alt="Sussex Cancer Fund"
-              style="max-height:70px; margin-inline:auto; box-shadow:none;"
+              class="donate-scf-logo"
               loading="lazy"
             />
           </div>
@@ -124,3 +124,20 @@ import site from '../data/site.json';
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .donate-scf-wrap {
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+
+  .split-media img.donate-scf-logo {
+    width: auto;
+    height: 120px;
+    max-width: 100%;
+    object-fit: contain;
+    margin-inline: auto;
+    border-radius: 0;
+    box-shadow: none;
+  }
+</style>
