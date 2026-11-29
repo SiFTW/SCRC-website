@@ -1,113 +1,16 @@
 {
-  "mode": "pending",
-  "status": "Pending Approval (#1) — 0 papers, 4 grants, 0 researchers",
-  "lastSyncAt": "2026-11-29T19:35:17Z",
-  "lastSyncDisplay": "2026-11-29 19:35 UTC",
-  "prNumber": 1,
-  "prUrl": "https://github.com/SiFTW/SCRC-website/pull/1",
+  "mode": "approved",
+  "status": "Approved & Published (2026-11-29 19:38 UTC)",
+  "lastSyncAt": "2026-11-29T19:38:53Z",
+  "lastSyncDisplay": "2026-11-29 19:38 UTC",
+  "prNumber": null,
+  "prUrl": "",
   "previewUrl": "",
-  "actor": "",
+  "actor": "SCRC Administrator",
   "note": "",
   "newPublications": [],
-  "newGrants": [
-    {
-      "title": "miRNA–mRNA Networks as Targets for Novel Immunotherapy in Triple-Negative Breast Cancer",
-      "funder": "Action Against Cancer",
-      "amount": null,
-      "currency": "GBP",
-      "startDate": "2026-02-01",
-      "endDate": "2027-01-31",
-      "active": true,
-      "scrcMembers": [
-        {
-          "slug": "leandro-castellano",
-          "name": "Leandro Castellano"
-        }
-      ],
-      "sources": [
-        {
-          "label": "Sussex Elements",
-          "url": "https://profiles.sussex.ac.uk/p437664-leandro-castellano/grants"
-        }
-      ]
-    },
-    {
-      "title": "Development of LA1011 for high affinity binding to Hsp90 for use towards healthy ageing in patients showing Alzheimer's symptoms",
-      "funder": "Biotechnology and Biological Sciences Research Council",
-      "amount": null,
-      "currency": "GBP",
-      "startDate": "2024-09-30",
-      "endDate": "2028-09-29",
-      "active": true,
-      "scrcMembers": [
-        {
-          "slug": "chrisostomos-prodromou",
-          "name": "Chrisostomos Prodromou"
-        }
-      ],
-      "sources": [
-        {
-          "label": "UKRI Gateway to Research",
-          "url": "https://gtr.ukri.org/projects?ref=2916905"
-        },
-        {
-          "label": "Sussex Elements",
-          "url": "https://profiles.sussex.ac.uk/p265617-chrisostomos-prodromou/grants"
-        }
-      ]
-    },
-    {
-      "title": "The role of the stable enhancer RNA ERASER in Oestrogen Receptor positive Breast Cancer growth and resistance",
-      "funder": "ACTION AGAINST CANCER",
-      "amount": null,
-      "currency": "GBP",
-      "startDate": "2023-10-01",
-      "endDate": "2027-03-31",
-      "active": true,
-      "scrcMembers": [
-        {
-          "slug": "leandro-castellano",
-          "name": "Leandro Castellano"
-        }
-      ],
-      "sources": [
-        {
-          "label": "Sussex Elements",
-          "url": "https://profiles.sussex.ac.uk/p437664-leandro-castellano/grants"
-        }
-      ]
-    },
-    {
-      "title": "Enhancing Drug Discovery: Revolutionising Permeability Predictions with Dynascreen",
-      "funder": "Innovate UK",
-      "amount": null,
-      "currency": "GBP",
-      "startDate": "2025-01-01",
-      "endDate": "2025-03-31",
-      "active": false,
-      "scrcMembers": [
-        {
-          "slug": "chandrasekhar-venkataraman",
-          "name": "Chandrasekhar Venkataraman"
-        }
-      ],
-      "sources": [
-        {
-          "label": "Sussex Elements",
-          "url": "https://profiles.sussex.ac.uk/p203407-chandrasekhar-venkataraman/grants"
-        }
-      ]
-    }
-  ],
+  "newGrants": [],
   "newResearchers": [],
   "unverifiedFollowOn": [],
-  "newsletterCounts": {
-    "followOnProjects": 3,
-    "followOnAwards": 3,
-    "newsItems": 0,
-    "recentGrants": 5,
-    "selectedPubs": 5,
-    "recentPubs": 5,
-    "unverifiedAlerts": 0
-  }
+  "newsletterCounts": {}
 }
