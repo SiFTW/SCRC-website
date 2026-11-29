@@ -1,0 +1,44 @@
+name: CMS Remove Publications
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/data/publications-ignored.json'
+
+permissions:
+  contents: write
+
+jobs:
+  remove-publications:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Apply publication exclusions
+        id: apply
+        run: |
+          python3 scripts/apply_publication_exclusions.py
+
+      - name: Refresh publication metrics & newsletter digest
+        if: steps.apply.outputs.removed_count != '0'
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: |
+          python3 scripts/enrich_publications.py
+          python3 scripts/generate_newsletter_digest.py
+
+      - name: Commit & push updates
+        if: steps.apply.outputs.removed_count != '0' || steps.apply.outputs.status_updated == 'true'
+        run: |
+          git config user.name "scrc-publications-bot"
+          git config user.email "actions@github.com"
+          git add src/data/publications.json src/data/publication-metrics.json src/data/publications-ignored.json src/data/newsletter-digest.json newsletter/
+          git commit -m "chore: remove ${{ steps.apply.outputs.removed_count }} excluded publication(s) via Pages CMS" || true
+          git push origin main

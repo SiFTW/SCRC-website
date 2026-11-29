@@ -99,37 +99,31 @@ jobs:
 
             if excl_r:
                 ig_path = "src/data/members-ignored.json"
-                ig = json.load(open(ig_path, encoding="utf-8")) if os.path.exists(ig_path) else {"names": [], "orcids": []}
-                if isinstance(ig, list):
-                    ig = {"names": ig, "orcids": []}
+                ig = json.load(open(ig_path, encoding="utf-8")) if os.path.exists(ig_path) else {"ignoredOrcids": [], "ignoredNames": []}
                 for slug in excl_r:
                     p = f"src/content/people/{slug}.md"
+                    name_val = slug.replace("-", " ").lower()
                     if os.path.exists(p):
+                        txt = open(p, encoding="utf-8").read()
+                        nm = re.search(r'^name:\s*"?([^"\n]+)"?', txt, re.M)
+                        if nm:
+                            name_val = nm.group(1).strip().lower()
                         os.remove(p)
                         print(f"Removed excluded researcher file: {p}")
-                    if slug not in ig.get("names", []):
-                        ig.setdefault("names", []).append(slug)
+                    if name_val not in ig.get("ignoredNames", []):
+                        ig.setdefault("ignoredNames", []).append(name_val)
                 json.dump(ig, open(ig_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
 
             if excl_d:
-                pubs_path = "src/data/publications.json"
-                pubs = json.load(open(pubs_path, encoding="utf-8"))
-                kept = []
-                for pub in pubs:
-                    doi = (pub.get("doiUrl") or "").lower()
-                    if any(ed in doi for ed in excl_d):
-                        print(f"Removed excluded publication: {doi}")
-                        continue
-                    kept.append(pub)
-                json.dump(kept, open(pubs_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
-
                 ig_p_path = "src/data/publications-ignored.json"
-                ig_p = json.load(open(ig_p_path, encoding="utf-8")) if os.path.exists(ig_p_path) else []
+                ig_p = json.load(open(ig_p_path, encoding="utf-8")) if os.path.exists(ig_p_path) else {"ignoredDois": [], "ignoredTitles": []}
                 for ed in excl_d:
-                    if ed not in ig_p:
-                        ig_p.append(ed)
+                    if ed not in ig_p.get("ignoredDois", []):
+                        ig_p.setdefault("ignoredDois", []).append(ed)
                 json.dump(ig_p, open(ig_p_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
             PY
+            python3 scripts/apply_publication_exclusions.py || true
+            python3 scripts/enrich_publications.py || true
             python3 scripts/generate_newsletter_digest.py --diff-ref main
             git add -A
             git commit -m "chore: apply CMS exclusions before approving sync PR" || true

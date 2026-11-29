@@ -120,6 +120,14 @@ If you want fresh publications, grants, or a newly added news post pulled into t
 
 *(GitHub users can still also review/merge directly under **GitHub → Pull Requests** or trigger the workflow under **GitHub → Actions** if preferred.)*
 
+### How to Remove a Publication Manually
+
+If a paper on `/publications` isn't cancer-relevant or shouldn't be listed:
+
+1. Open **Pages CMS → Remove Publications (Ignore List)**.
+2. Click **Add an item** under **DOIs to Remove & Permanently Ignore**, paste the paper's DOI link (right-click the paper's DOI button on `/publications` → *Copy link address*), or paste its full title under **Paper Titles to Remove**.
+3. Click **Save**. Within ~1 minute, the paper is removed from `/publications`, researcher profiles, and the newsletter digest — and permanently blocked so future Monday syncs won't re-add it.
+
 ### Editing People Profiles & Adding ORCIDs
 
 In **Pages CMS → People Directory**, you can add a new member or update an existing person's photo, bio, role, or research interests at any time.

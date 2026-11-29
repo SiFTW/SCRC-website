@@ -1,4 +1,6 @@
 {
-  "description": "DOIs listed here will never be re-suggested by the automated publication sync workflow.",
-  "ignoredDois": []
+  "description": "DOIs or titles listed here are removed from /publications and will never be re-added by the automated sync.",
+  "ignoredDois": [],
+  "ignoredTitles": [],
+  "lastResult": "Ready — paste a paper's DOI link (e.g. https://doi.org/10.1038/...) or full title below and click Save to remove it permanently."
 }

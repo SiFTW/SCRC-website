@@ -228,6 +228,26 @@ content:
         type: rich-text
         readonly: true
 
+  - name: remove_publications
+    label: Remove Publications (Ignore List)
+    type: file
+    path: src/data/publications-ignored.json
+    fields:
+      - name: lastResult
+        label: Last Removal Status
+        type: string
+        readonly: true
+      - name: ignoredDois
+        label: DOIs to Remove & Permanently Ignore
+        type: string
+        list: true
+        description: "Paste the paper's DOI link (e.g. https://doi.org/10.1038/...) or DOI (10.1038/...) and click Save. It will be removed from /publications and never re-added."
+      - name: ignoredTitles
+        label: Paper Titles to Remove & Permanently Ignore (optional)
+        type: string
+        list: true
+        description: "If a paper has no DOI, paste its full title (at least 15 characters) and click Save."
+
   - name: stories
     label: Lived Experience Stories
     type: collection

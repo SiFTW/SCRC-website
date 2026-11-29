@@ -451,6 +451,9 @@ def main():
     existing_dois = {normalize_doi(p.get("doiUrl", "")) for p in existing_pubs if p.get("doiUrl")}
     existing_dois.update(normalize_doi(d) for d in ignored_pubs_data.get("ignoredDois", []))
     existing_titles = {normalize_title(p.get("citation", "")) for p in existing_pubs}
+    existing_titles.update(
+        normalize_title(t) for t in ignored_pubs_data.get("ignoredTitles", []) if len(normalize_title(t)) >= 15
+    )
 
     ignored_orcids = {o.lower() for o in ignored_members_data.get("ignoredOrcids", [])}
     ignored_names = {n.lower().strip() for n in ignored_members_data.get("ignoredNames", [])}
