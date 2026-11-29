@@ -1,0 +1,176 @@
+# SCRC Website Administrator Guide (`sussexcancer.org`)
+
+A plain-English guide to keeping the Sussex Cancer Research Centre website and Curated.co newsletter up to date — **no coding required**.
+
+> **How the website works in 2 sentences:** All content lives safely in GitHub (`SiFTW/SCRC-website`), and you can edit it visually through **Pages CMS** (similar to WordPress or Google Docs). Whenever you click **Save** (or merge a weekly update), the live website at **[sussexcancer.org](https://sussexcancer.org)** updates automatically in about **1 minute**.
+
+---
+
+## Essential Links to Bookmark
+
+- **Visual Website Editor (Pages CMS):** [app.pagescms.org](https://app.pagescms.org) *(sign in with GitHub → select `SiFTW/SCRC-website`)*
+- **Newsletter Digest Copy Helper:** [sussexcancer.org/newsletter-digest](https://sussexcancer.org/newsletter-digest) *(unlisted page for administrators)*
+- **Curated.co Newsletter:** [sussexcancer.curated.co](https://sussexcancer.curated.co/)
+- **Weekly Sync Pull Requests (Review & Merge):** [github.com/SiFTW/SCRC-website/pulls](https://github.com/SiFTW/SCRC-website/pulls)
+- **Run Sync Manually (GitHub Actions):** [github.com/SiFTW/SCRC-website/actions](https://github.com/SiFTW/SCRC-website/actions)
+- **Web Version of This Guide:** [sussexcancer.org/admin-guide](https://sussexcancer.org/admin-guide) *(printable)*
+
+---
+
+## 1. How to Add or Update Events
+
+Events appear automatically on **[sussexcancer.org/events](https://sussexcancer.org/events)**. Upcoming events show at the top, and once an event's date passes it moves to **Past Events** automatically.
+
+### Easiest Method: Pages CMS (Visual Editor)
+
+1. Open **[app.pagescms.org](https://app.pagescms.org)**, sign in with GitHub, and select **`SiFTW/SCRC-website`**.
+2. Click **Events** in the left-hand menu.
+3. Click **Add an entry** (to create a new event) or click an existing event to edit it.
+4. Fill in the form fields:
+   - **Event Title:** e.g. `Blood Cancer Research Themed Meeting`
+   - **Start Date & Time (UTC ISO):** Use the format `YYYY-MM-DDTHH:MM:00Z`
+     - Example: `2027-02-10T10:00:00Z` means **10 February 2027 at 10:00 AM** (UTC/GMT).
+     - *Summer time (BST, late March to late October):* UK clocks are 1 hour ahead of UTC, so subtract 1 hour (e.g., a 2:00 PM BST meeting is `13:00:00Z`).
+   - **End Date & Time (UTC ISO):** Same format, e.g. `2027-02-10T11:00:00Z`.
+   - **Location:** Room, building, and/or `Online on Microsoft Teams`.
+   - **Short Summary:** 1–2 sentences shown on the events listing card.
+   - **Custom Sign-up / Registration URL *(optional)*:** Leave blank to automatically use the standard SCRC Events Sign-Up Google Form, or paste a TicketSource / Eventbrite / Teams registration link if the event has its own booking page.
+   - **Sign-up Button Label *(optional)*:** Defaults to *"Sign up to attend"*.
+   - **Featured Event:** Toggle **On** to highlight major events (like the Annual Symposium).
+   - **Event Image:** Upload a poster or photo directly from your computer.
+   - **Theme Tags *(optional)*:** Add tags such as `blood`, `brain`, `fatigue`, `computational`, or `breast`.
+   - **Full Event Description:** Write full details, agenda, speaker names, and links using the rich-text editor.
+5. Click **Save** (top right). Your event will appear on `sussexcancer.org/events` within ~1 minute.
+
+### Alternative Method: GitHub Event Form
+
+1. Go to **[github.com/SiFTW/SCRC-website/issues/new/choose](https://github.com/SiFTW/SCRC-website/issues/new/choose)** and click **Get started** next to **Add Event**.
+2. Fill in the form and click **Submit new issue**.
+3. On the right-hand sidebar, click **Labels** and add the **`publish`** label.
+4. Wait ~30 seconds, open the Pull Request that appears under **Pull Requests**, and click **Merge pull request** to publish.
+
+---
+
+## 2. How to Add or Update News Articles
+
+News posts appear on **[sussexcancer.org/news](https://sussexcancer.org/news)**, on the homepage, and automatically in the next **Newsletter Digest**.
+
+### Easiest Method: Pages CMS (Visual Editor)
+
+1. Open **[app.pagescms.org](https://app.pagescms.org)** and click **News Articles** in the left-hand menu.
+2. Click **Add an entry** (or click an existing article to edit it).
+3. Fill in the fields:
+   - **Headline:** Clear, concise news title.
+   - **Publish Date:** Pick the date from the calendar (format `YYYY-MM-DD`).
+   - **Author:** Defaults to `Sussex Cancer Research Centre` (change if written by a specific person).
+   - **Short Summary:** 1–2 sentences shown on news cards and previews.
+   - **Featured Image:** Upload a landscape photo or graphic.
+   - **Article Body:** Write the full story, add headings, bullet lists, or web links using the toolbar.
+4. Click **Save**. The article goes live in ~1 minute.
+
+> **Automatic researcher linking:** Whenever you mention an SCRC member's full name in a news article (for example, *Frances Pearl* or *Simon Mitchell*), the website **automatically** turns their name into a clickable link to their SCRC profile and adds the article to the **Featured in News** section on their profile page. You do not need to link SCRC researchers manually.
+
+### Alternative Method: GitHub News Form
+
+1. Go to **[github.com/SiFTW/SCRC-website/issues/new/choose](https://github.com/SiFTW/SCRC-website/issues/new/choose)** and choose **Add News Article**.
+2. Fill in the fields, click **Submit new issue**, and add the **`publish`** label on the right sidebar.
+3. Open the automatically created Pull Request and click **Merge pull request**.
+
+---
+
+## 3. How to Update Publications, Grants & Researcher Profiles
+
+### The Good News: This Runs Automatically Every Monday
+
+Every **Monday at 07:00 UTC**, an automated task (`Sync SCRC Publications & Discover Researchers`) checks public research databases and prepares an update for you:
+
+- **Publications (`/publications`):** Finds new cancer-relevant papers from **Europe PMC** and **ORCID** for SCRC members and researchers affiliated with University of Sussex, BSMS, University of Brighton, and local NHS Trusts. Automatically updates **Featured Papers**, clickable SCRC author links, Research Interest filters, and the **Field-Weighted Citation Impact (FWCI)** subtitle.
+- **Recent Grants (on researcher profile pages):** Harvests active and 2024+ cancer-relevant grants (with £ amounts and external links where available) from **Sussex Elements**, **UKRI Gateway to Research**, **NIHR**, **OpenAlex**, and **ORCID**.
+- **Newly Discovered Researchers (`/people`):** Proposes new directory profile pages when a Sussex/BSMS/Brighton/NHS researcher publishes a cancer paper.
+- **Curated.co Newsletter Digest (`/newsletter-digest` & `newsletter/latest.md`):** Rebuilds the newsletter digest with all new papers, grants, website news, and follow-on funding since your last Curated.co issue.
+
+### Your Weekly 2-Minute Task: Review & Merge
+
+The automation never changes the live website without a human check. Instead, it opens a **Pull Request** (a draft batch of updates) for you to approve:
+
+1. Open **[github.com/SiFTW/SCRC-website/pulls](https://github.com/SiFTW/SCRC-website/pulls)**.
+2. Click the Pull Request titled **`Sync new SCRC cancer publications & discovered researchers`**.
+3. Read the summary list in the description:
+   - Check the proposed new publications and newly discovered researchers.
+   - Check any **Action Needed** note flagging possible new follow-on funding to an SCRC pump-primed project.
+4. *(Optional)* If a proposed researcher shouldn't be added yet, click **Files changed**, find their file under `src/content/people/`, and delete it from the PR (or ask a maintainer to add them to `src/data/members-ignored.json` so they aren't suggested again).
+5. Click the green **Merge pull request** button → **Confirm merge**.
+6. Wait ~1 minute — `/publications`, researcher profiles, `/funding`, and `/newsletter-digest` are all updated live!
+
+### How to Run the Sync Immediately (Without Waiting for Monday)
+
+If you want fresh publications, grants, or a newly added news post pulled into the newsletter digest right away:
+
+1. Open **[github.com/SiFTW/SCRC-website/actions](https://github.com/SiFTW/SCRC-website/actions)**.
+2. Click **Sync SCRC Publications & Discover Researchers** in the left sidebar.
+3. Click the **Run workflow** dropdown button (on the right) → click the green **Run workflow** button.
+4. Wait ~2–3 minutes for the green tick to appear, then go to **Pull Requests** and merge the PR as above.
+
+### Editing People Profiles & Adding ORCIDs
+
+In **Pages CMS → People Directory**, you can add a new member or update an existing person's photo, bio, role, or research interests at any time.
+
+- **Tip:** Adding a researcher's **ORCID iD** (e.g. `0000-0003-1091-6349`) to their profile greatly improves automatic discovery of their papers and grants — especially for NHS clinicians and University of Brighton researchers.
+
+### Updating Funded Projects & Follow-on Awards (`/funding`)
+
+- Open funding call details (deadlines, application forms, process documents) and the list of SCRC-funded projects live in **`src/data/funding.json`** on GitHub.
+- When a PI who received an SCRC pump-priming award or studentship wins external follow-on funding, the weekly sync detects it automatically if the funder is listed publicly. If **Sussex Elements** lists a new grant without a funder name, the newsletter digest flags it under **Admin Check Required** so you can check the link and add the verified funder URL, £ amount, and Lead PI (if different from the SCRC PI) to `src/data/funding.json`.
+
+---
+
+## 4. How to Get Updates for the Curated.co Newsletter
+
+You no longer need to hunt through journals, grant portals, or recent news posts when putting together an issue of **SCRC News** on **[sussexcancer.curated.co](https://sussexcancer.curated.co/)**.
+
+### Step-by-Step: Copying Content into Curated.co
+
+1. *(Optional)* If you just published a new News article today and want it inside the digest immediately, run the **Sync** workflow in GitHub Actions (see Section 3) and merge the PR.
+2. Open the unlisted administrator page: **[sussexcancer.org/newsletter-digest](https://sussexcancer.org/newsletter-digest)**.
+3. Confirm the time window at the top:
+   - By default, **Since Last Newsletter** is selected. The website automatically reads your Curated.co RSS feed (`sussexcancer.curated.co/issues.rss`) to detect the exact date of your last sent issue, so it shows **everything new since that issue** — and automatically omits follow-on grants or same-day news articles that were already sent.
+   - Need a broader lookback? Click **Last 30 days**, **Last 60 days**, **Last 90 days**, or **Last 180 days**.
+4. Review the five ready-to-paste sections:
+   - **Follow-on Funding from SCRC-Funded Research** *(Suggested Curated.co category: Updates from the SCRC)*
+   - **SCRC Website News** *(Suggested Curated.co category: News / Updates from the SCRC)* — includes individual **Copy: \<Article Title\>** pills at the bottom of the card so you can paste each story as its own Curated.co item.
+   - **New & Recent External Grants** *(Suggested Curated.co category: Updates from the SCRC or For Researchers)*
+   - **Our Latest Publications — Selected Highlights** *(Suggested Curated.co category: For Researchers)* — up to 8 top recent peer-reviewed papers.
+   - **All SCRC Publications** *(optional full list for reference)*.
+5. Click **Copy Markdown** on any section (or **Copy Full Digest** at the top), go to your draft issue in **Curated.co**, and press **Paste** (`Ctrl+V` on Windows / `Cmd+V` on Mac).
+   - Everything is formatted specifically for **Curated.co's Markdown rules** (clickable `[text](url)` links that Curated converts into tracked links, bold/italics, and clean lists — with no unsupported HTML or tables).
+   - You can toggle **Preview / Markdown** on any card to inspect the exact Markdown text before copying.
+6. **Check for any yellow "Admin Check Required" banner:** If shown, it means an SCRC-funded PI has a new grant on Sussex Elements where the funder name wasn't listed — click the link to verify before announcing it.
+
+### Alternative Way to Access the Digest (GitHub)
+
+- **Latest file:** Open **[newsletter/latest.md](newsletter/latest.md)** on GitHub and click **Copy raw file** (top right of the file viewer), or click **Download `.md`** on `/newsletter-digest`.
+- **Past monthly snapshots:** Saved automatically in **[newsletter/archive/](newsletter/archive/)**.
+
+---
+
+## Quick Routine Checklist
+
+- **Weekly (Mondays, ~2 mins):** Check **GitHub → Pull Requests** and merge the automated publications, grants & newsletter digest PR.
+- **Whenever there is news, an event, a vacancy, or a new member:** Add or edit it in **Pages CMS** (`app.pagescms.org`) and click **Save**.
+- **Before sending a Curated.co newsletter:** Open **`sussexcancer.org/newsletter-digest`**, copy the sections you want, paste into Curated.co, and send!
+
+---
+
+## Frequently Asked Questions
+
+**How long does it take for changes to appear on the live website?**
+Usually **30 to 60 seconds** after clicking **Save** in Pages CMS or **Merge pull request** in GitHub. Refresh the page if you don't see it immediately.
+
+**What if I make a typo or mistake?**
+No need to worry — just open the item again in Pages CMS, fix it, and click **Save**. Every previous version is automatically kept in GitHub's history, so nothing can ever be permanently lost.
+
+**Can I also update the top announcement banner, Jobs, or Lived Experience Stories?**
+Yes! All three are directly editable inside **Pages CMS** (`app.pagescms.org`) under **Site Settings & Links**, **Jobs & Vacancies**, and **Lived Experience Stories**.
+
+**Why don't all University of Brighton or hospital grants appear automatically?**
+The University of Brighton's Pure research portal currently blocks automated access, and NHS Trusts do not publish a public grant feed. Grants for Brighton and NHS researchers are still harvested automatically from **UKRI Gateway to Research**, **NIHR**, **OpenAlex**, and **ORCID** — encouraging members to keep their ORCID profile updated (and adding their ORCID in Pages CMS) ensures the best coverage.

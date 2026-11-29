@@ -2,6 +2,8 @@
 
 Static Astro rebuild of [sussexcancer.org](https://sussexcancer.org) (incorporating the streamlined `homev2draft` homepage and `/research` hub), designed for **£0/month hosting on Cloudflare Pages** with all images, documents, news posts, events, lived experience stories, publications, and member profiles stored cleanly inside this repository.
 
+> **Looking for the plain-English Administrator Guide?** See **[`ADMIN-GUIDE.md`](./ADMIN-GUIDE.md)** (or the printable web version at **[sussexcancer.org/admin-guide](https://sussexcancer.org/admin-guide)**) for step-by-step non-technical instructions on updating Events, News, Publications & Grants, and copying updates for the Curated.co newsletter.
+
 ---
 
 ## Recreating All 7 Squarespace Forms as Google Forms (1-Click Setup)

@@ -6,7 +6,7 @@ export default defineConfig({
   output: 'static',
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/newsletter-digest'),
+      filter: (page) => !page.includes('/newsletter-digest') && !page.includes('/admin-guide'),
     }),
   ],
   build: {

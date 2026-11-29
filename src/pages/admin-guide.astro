@@ -1,0 +1,626 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Administrator Guide"
+  description="Plain-English guide for SCRC administrators on updating events, news, publications, grants, and the Curated.co newsletter."
+  noindex={true}
+>
+  <section class="page-banner page-banner--image">
+    <img src="/images/brand/hero-sussex.jpg" alt="" class="hero-bg" />
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="container page-banner-inner">
+      <span class="eyebrow" style="color:var(--scrc-mint);">Administrator Guide · Plain-English Handbook</span>
+      <h1>Keeping the Website Up to Date.</h1>
+      <p class="lead">
+        Step-by-step instructions for updating events, news, publications, grants, and preparing
+        the Curated.co newsletter — with zero coding required.
+      </p>
+      <div class="hero-actions">
+        <a
+          href="https://app.pagescms.org"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--mint"
+        >
+          Open Pages CMS Editor ↗
+        </a>
+        <a href="/newsletter-digest" class="btn btn--hero-outline">
+          Open Newsletter Digest
+        </a>
+        <a
+          href="https://github.com/SiFTW/SCRC-website/pulls"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--hero-outline"
+        >
+          Weekly Sync PRs ↗
+        </a>
+        <button type="button" onclick="window.print()" class="btn btn--hero-outline no-print">
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Overview & Bookmarks -->
+  <section class="section section--bright">
+    <div class="container container--narrow">
+      <div class="callout callout--mint" style="margin-bottom:1.75rem;">
+        <h2 style="margin-top:0; font-size:1.35rem;">How the website works (in 2 sentences)</h2>
+        <p style="margin-bottom:0;">
+          All website content lives safely in GitHub (<code>SiFTW/SCRC-website</code>), and you can
+          edit it visually through <strong>Pages CMS</strong> (just like WordPress or Google Docs).
+          Whenever you click <strong>Save</strong> — or merge a weekly automated sync — the live site
+          at <strong>sussexcancer.org</strong> updates automatically in about <strong>1 minute</strong>.
+        </p>
+      </div>
+
+      <span class="eyebrow">Quick Access</span>
+      <h2>Essential Links to Bookmark</h2>
+      <div class="bookmark-grid">
+        <a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer" class="bookmark-card">
+          <strong>Pages CMS (Visual Editor) ↗</strong>
+          <span>Add or edit Events, News, People, Stories, Jobs &amp; Banner. Sign in with GitHub → <code>SiFTW/SCRC-website</code>.</span>
+        </a>
+        <a href="/newsletter-digest" class="bookmark-card">
+          <strong>Newsletter Digest Helper →</strong>
+          <span>1-click copy Curated.co Markdown for everything new since your last newsletter issue.</span>
+        </a>
+        <a href="https://sussexcancer.curated.co/" target="_blank" rel="noopener noreferrer" class="bookmark-card">
+          <strong>Curated.co Newsletter ↗</strong>
+          <span>Your newsletter platform where you paste the copied Markdown blocks and send issues.</span>
+        </a>
+        <a href="https://github.com/SiFTW/SCRC-website/pulls" target="_blank" rel="noopener noreferrer" class="bookmark-card">
+          <strong>GitHub Pull Requests ↗</strong>
+          <span>Review and merge Monday's automatic Publications, Grants &amp; Newsletter sync in 2 minutes.</span>
+        </a>
+        <a href="https://github.com/SiFTW/SCRC-website/actions" target="_blank" rel="noopener noreferrer" class="bookmark-card">
+          <strong>GitHub Actions (Manual Sync) ↗</strong>
+          <span>Trigger the Publications, Grants &amp; Newsletter sync immediately anytime without waiting for Monday.</span>
+        </a>
+        <a href="https://github.com/SiFTW/SCRC-website/blob/main/ADMIN-GUIDE.md" target="_blank" rel="noopener noreferrer" class="bookmark-card">
+          <strong>GitHub Copy of This Guide ↗</strong>
+          <span>Read or share <code>ADMIN-GUIDE.md</code> directly inside the GitHub repository.</span>
+        </a>
+      </div>
+
+      <!-- Jump Links -->
+      <nav class="guide-toc no-print" aria-label="Guide sections">
+        <span class="toc-label">Jump to:</span>
+        <a href="#events">1. Updating Events</a>
+        <a href="#news">2. Updating News</a>
+        <a href="#publications-grants">3. Publications &amp; Grants</a>
+        <a href="#newsletter">4. Newsletter Updates</a>
+        <a href="#routine-faq">Routine &amp; FAQ</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Section 1: Events -->
+  <section class="section section--white anchor-section" id="events">
+    <div class="container container--narrow">
+      <span class="eyebrow">Section 1</span>
+      <h2>How to Add or Update Events</h2>
+      <p>
+        Events appear on <a href="/events">/events</a>. Upcoming events display at the top, and once
+        an event's date passes it automatically moves down to <strong>Past Events</strong> — no manual
+        tidying needed.
+      </p>
+
+      <div class="guide-card">
+        <h3>Recommended: Using Pages CMS (Visual Editor)</h3>
+        <ol class="step-list">
+          <li>
+            Open <a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer">app.pagescms.org</a>,
+            sign in with GitHub, and select <strong>SiFTW/SCRC-website</strong>.
+          </li>
+          <li>Click <strong>Events</strong> in the left-hand menu.</li>
+          <li>Click <strong>Add an entry</strong> (or click an existing event to edit it).</li>
+          <li>
+            Fill in the fields:
+            <ul class="field-list">
+              <li><strong>Event Title:</strong> e.g. <em>Blood Cancer Research Themed Meeting</em>.</li>
+              <li>
+                <strong>Start Date &amp; Time (UTC ISO):</strong> Use <code>YYYY-MM-DDTHH:MM:00Z</code>
+                (e.g. <code>2027-02-10T10:00:00Z</code> for 10 Feb 2027 at 10:00 AM). During British
+                Summer Time (late March–late October), subtract 1 hour (so 2:00 PM BST is <code>13:00:00Z</code>).
+              </li>
+              <li><strong>End Date &amp; Time (UTC ISO):</strong> Same format, e.g. <code>2027-02-10T11:00:00Z</code>.</li>
+              <li><strong>Location:</strong> Room/building and/or <em>Online on Microsoft Teams</em>.</li>
+              <li><strong>Short Summary:</strong> 1–2 sentences shown on the events page card.</li>
+              <li>
+                <strong>Custom Sign-up URL <em>(optional)</em>:</strong> Leave blank to automatically
+                use the standard SCRC Events Google Form, or paste a TicketSource/Eventbrite link if
+                the event has its own registration page.
+              </li>
+              <li><strong>Featured Event:</strong> Switch <strong>On</strong> for flagship events like the Annual Symposium.</li>
+              <li><strong>Event Image:</strong> Upload a poster or photo directly from your computer.</li>
+              <li><strong>Theme Tags <em>(optional)</em>:</strong> e.g. <code>blood</code>, <code>brain</code>, <code>fatigue</code>, <code>computational</code>, <code>breast</code>.</li>
+              <li><strong>Full Event Description:</strong> Add speakers, agenda, and links in the rich-text editor.</li>
+            </ul>
+          </li>
+          <li>Click <strong>Save</strong> (top right). The event appears live on <a href="/events">/events</a> in ~1 minute.</li>
+        </ol>
+      </div>
+
+      <details class="alt-method">
+        <summary>Alternative method: Submitting an event via a GitHub Form</summary>
+        <div class="alt-method-body">
+          <ol>
+            <li>Open <a href="https://github.com/SiFTW/SCRC-website/issues/new/choose" target="_blank" rel="noopener noreferrer">New GitHub Issue</a> and choose <strong>Add Event</strong>.</li>
+            <li>Fill out the fields and click <strong>Submit new issue</strong>.</li>
+            <li>On the right sidebar, add the <strong><code>publish</code></strong> label.</li>
+            <li>Wait ~30 seconds, open the Pull Request created under <strong>Pull Requests</strong>, and click <strong>Merge pull request</strong>.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Section 2: News -->
+  <section class="section section--soft anchor-section" id="news">
+    <div class="container container--narrow">
+      <span class="eyebrow">Section 2</span>
+      <h2>How to Add or Update News Articles</h2>
+      <p>
+        News articles appear on <a href="/news">/news</a>, on the homepage, on mentioned researchers'
+        profile pages, and automatically in the next <strong>Newsletter Digest</strong>.
+      </p>
+
+      <div class="guide-card">
+        <h3>Recommended: Using Pages CMS (Visual Editor)</h3>
+        <ol class="step-list">
+          <li>
+            Open <a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer">app.pagescms.org</a>
+            and click <strong>News Articles</strong> in the left-hand menu.
+          </li>
+          <li>Click <strong>Add an entry</strong> (or click an existing article to edit it).</li>
+          <li>
+            Fill in the fields:
+            <ul class="field-list">
+              <li><strong>Headline:</strong> Clear, engaging article title.</li>
+              <li><strong>Publish Date:</strong> Pick the date (format <code>YYYY-MM-DD</code>).</li>
+              <li><strong>Author:</strong> Defaults to <em>Sussex Cancer Research Centre</em>.</li>
+              <li><strong>Short Summary:</strong> 1–2 sentences shown on news cards and previews.</li>
+              <li><strong>Featured Image:</strong> Upload a landscape photo or banner graphic.</li>
+              <li><strong>Article Body:</strong> Write the full article using headings, bullet points, and web links.</li>
+            </ul>
+          </li>
+          <li>Click <strong>Save</strong>. Your news post goes live in ~1 minute.</li>
+        </ol>
+      </div>
+
+      <div class="callout callout--mint" style="margin-top:1.25rem;">
+        <p style="margin:0;">
+          <strong>Automatic SCRC researcher linking:</strong> Simply type any SCRC member's full name
+          in your news post (for example, <em>Frances Pearl</em> or <em>Simon Mitchell</em>). The
+          website automatically turns their name into a clickable link to their profile page and adds
+          the article to the <strong>Featured in News</strong> section on their profile!
+        </p>
+      </div>
+
+      <details class="alt-method">
+        <summary>Alternative method: Submitting a news post via a GitHub Form</summary>
+        <div class="alt-method-body">
+          <ol>
+            <li>Open <a href="https://github.com/SiFTW/SCRC-website/issues/new/choose" target="_blank" rel="noopener noreferrer">New GitHub Issue</a> and choose <strong>Add News Article</strong>.</li>
+            <li>Fill in the fields, click <strong>Submit new issue</strong>, and add the <strong><code>publish</code></strong> label on the right sidebar.</li>
+            <li>Open the auto-generated Pull Request and click <strong>Merge pull request</strong>.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Section 3: Publications & Grants -->
+  <section class="section section--white anchor-section" id="publications-grants">
+    <div class="container container--narrow">
+      <span class="eyebrow">Section 3</span>
+      <h2>How to Update Publications, Grants &amp; Researcher Profiles</h2>
+      <p>
+        Publications, external grants, newly discovered researchers, and the newsletter digest are
+        <strong>collected automatically every Monday at 07:00 UTC</strong> — you don't need to search
+        PubMed, Elements, or UKRI by hand.
+      </p>
+
+      <div class="grid grid--2" style="margin:1.35rem 0;">
+        <div class="callout">
+          <h3>What updates automatically</h3>
+          <ul style="margin-bottom:0;">
+            <li><strong>Publications (<a href="/publications">/publications</a>):</strong> New cancer-relevant papers from Europe PMC &amp; ORCID, Featured Papers, Research Interest filters, clickable SCRC author links, and the FWCI citation metric.</li>
+            <li><strong>Recent Grants (profile pages):</strong> Active &amp; 2024+ cancer-relevant grants (with £ amounts and source links where available) from Sussex Elements, UKRI Gateway to Research, NIHR, OpenAlex &amp; ORCID.</li>
+            <li><strong>New Researchers (<a href="/people">/people</a>):</strong> Proposed profile pages for newly discovered Sussex, BSMS, Brighton &amp; NHS cancer authors.</li>
+            <li><strong>Newsletter Digest (<a href="/newsletter-digest">/newsletter-digest</a>):</strong> Refreshed automatically with all new updates since your last Curated.co issue.</li>
+          </ul>
+        </div>
+        <div class="callout callout--mint">
+          <h3>Your Weekly 2-Minute Job</h3>
+          <ol style="margin-bottom:0; padding-left:1.25rem;">
+            <li>Open <a href="https://github.com/SiFTW/SCRC-website/pulls" target="_blank" rel="noopener noreferrer">GitHub Pull Requests ↗</a> on Monday (or when notified).</li>
+            <li>Click the PR titled <strong>Sync new SCRC cancer publications &amp; discovered researchers</strong>.</li>
+            <li>Skim the list of new papers, grants, proposed researchers, and any follow-on funding alerts.</li>
+            <li>Click <strong>Merge pull request → Confirm merge</strong>.</li>
+          </ol>
+          <p style="margin-top:0.85rem; margin-bottom:0; font-size:0.9rem;">
+            Everything goes live across the website in ~1 minute!
+          </p>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <h3>Running the Sync Immediately (Without Waiting for Monday)</h3>
+        <ol class="step-list">
+          <li>Open <a href="https://github.com/SiFTW/SCRC-website/actions" target="_blank" rel="noopener noreferrer">GitHub Actions ↗</a>.</li>
+          <li>Click <strong>Sync SCRC Publications &amp; Discover Researchers</strong> in the left sidebar.</li>
+          <li>Click the <strong>Run workflow</strong> dropdown button (on the right) → click the green <strong>Run workflow</strong> button.</li>
+          <li>Wait ~2–3 minutes for the green tick, then open <a href="https://github.com/SiFTW/SCRC-website/pulls" target="_blank" rel="noopener noreferrer">Pull Requests ↗</a> and click <strong>Merge pull request</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="guide-card" style="margin-top:1.15rem;">
+        <h3>Editing People Profiles, ORCIDs &amp; SCRC-Funded Projects</h3>
+        <ul class="field-list" style="margin-bottom:0;">
+          <li>
+            <strong>Adding/editing a person or ORCID:</strong> Use <strong>Pages CMS → People Directory</strong>.
+            Adding a researcher's <strong>ORCID iD</strong> (e.g. <code>0000-0003-1091-6349</code>)
+            significantly improves automatic discovery of their papers and grants — especially for NHS
+            clinicians and University of Brighton staff.
+          </li>
+          <li>
+            <strong>Updating <a href="/funding">/funding</a> calls &amp; funded projects:</strong> Open
+            call dates, application forms, and SCRC-funded projects live in <code>src/data/funding.json</code>.
+            If a pump-primed PI receives a new grant on Sussex Elements where the funder name is left
+            blank, the newsletter digest flags it under <strong>Admin Check Required</strong> so you can
+            verify the funder link, £ amount, and Lead PI.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Newsletter -->
+  <section class="section section--soft anchor-section" id="newsletter">
+    <div class="container container--narrow">
+      <span class="eyebrow">Section 4</span>
+      <h2>How to Get Updates for the Curated.co Newsletter</h2>
+      <p>
+        When you're ready to put together an issue of <strong>SCRC News</strong> on{' '}
+        <a href="https://sussexcancer.curated.co/" target="_blank" rel="noopener noreferrer">Curated.co</a>,
+        everything new since your last issue is already collected and formatted for you.
+      </p>
+
+      <div class="guide-card">
+        <h3>Step-by-Step: Copy &amp; Paste into Curated.co</h3>
+        <ol class="step-list">
+          <li>
+            <em>(Optional)</em> If you published a brand-new News post today and want it inside the
+            digest right away, click <strong>Run workflow</strong> in{' '}
+            <a href="https://github.com/SiFTW/SCRC-website/actions" target="_blank" rel="noopener noreferrer">GitHub Actions ↗</a>{' '}
+            and merge the PR (otherwise Monday's automatic run picks it up).
+          </li>
+          <li>
+            Open the unlisted admin helper page: <a href="/newsletter-digest"><strong>sussexcancer.org/newsletter-digest</strong></a>.
+          </li>
+          <li>
+            Check the selected time window at the top:
+            <ul class="field-list">
+              <li>
+                <strong>Since Last Newsletter</strong> is selected by default. It automatically reads
+                your live Curated.co RSS feed to find the exact date of your previous issue, showing
+                only new updates since then (and skipping follow-on awards or same-day news already sent).
+              </li>
+              <li>
+                You can also switch to <strong>Last 30 / 60 / 90 / 180 days</strong> whenever you want
+                a wider overview.
+              </li>
+            </ul>
+          </li>
+          <li>
+            Review the five ready-to-paste sections:
+            <ul class="field-list">
+              <li><strong>Follow-on Funding from SCRC-Funded Research</strong> <em>(Curated.co category: Updates from the SCRC)</em> — clearly credits both the SCRC project PI and the external Lead PI if different.</li>
+              <li><strong>SCRC Website News</strong> <em>(News / Updates from the SCRC)</em> — includes individual <strong>Copy: &lt;Article Title&gt;</strong> buttons if you want to paste each story as its own Curated.co item.</li>
+              <li><strong>New &amp; Recent External Grants</strong> <em>(Updates from the SCRC / For Researchers)</em>.</li>
+              <li><strong>Our Latest Publications — Selected Highlights</strong> <em>(For Researchers)</em> — up to 8 top recent peer-reviewed papers.</li>
+              <li><strong>All SCRC Publications</strong> <em>(complete reference list)</em>.</li>
+            </ul>
+          </li>
+          <li>
+            Click <strong>Copy Markdown</strong> on any section (or <strong>Copy Full Digest</strong> at
+            the top), switch to your draft issue in{' '}
+            <a href="https://sussexcancer.curated.co/" target="_blank" rel="noopener noreferrer">Curated.co ↗</a>,
+            and press <strong>Paste</strong> (<code>Ctrl+V</code> / <code>Cmd+V</code>).
+            Every link and bullet is strictly formatted for Curated.co's Markdown rules.
+          </li>
+          <li>
+            Check for any yellow <strong>Admin Check Required</strong> box: if an SCRC-funded PI won
+            a new grant on Sussex Elements with no funder name listed, verify the link before publishing.
+          </li>
+        </ol>
+      </div>
+
+      <div class="callout" style="margin-top:1.15rem;">
+        <p style="margin:0;">
+          <strong>Prefer a plain Markdown file?</strong> Click <strong>Download .md</strong> on{' '}
+          <a href="/newsletter-digest">/newsletter-digest</a>, or open{' '}
+          <a href="https://github.com/SiFTW/SCRC-website/blob/main/newsletter/latest.md" target="_blank" rel="noopener noreferrer">
+            newsletter/latest.md on GitHub ↗
+          </a>{' '}
+          and click <strong>Copy raw file</strong>. Monthly snapshots are also archived in{' '}
+          <a href="https://github.com/SiFTW/SCRC-website/tree/main/newsletter/archive" target="_blank" rel="noopener noreferrer">
+            newsletter/archive/ ↗
+          </a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Routine & FAQ -->
+  <section class="section section--white anchor-section" id="routine-faq">
+    <div class="container container--narrow">
+      <span class="eyebrow">At a Glance</span>
+      <h2>Simple Maintenance Routine &amp; Common Questions</h2>
+
+      <div class="grid grid--3" style="margin:1.35rem 0 2rem;">
+        <div class="callout callout--mint">
+          <h3>Every Monday (2 mins)</h3>
+          <p style="margin:0; font-size:0.93rem;">
+            Check GitHub Pull Requests and merge the automatic publications, grants, and newsletter
+            digest sync.
+          </p>
+        </div>
+        <div class="callout">
+          <h3>As Needed</h3>
+          <p style="margin:0; font-size:0.93rem;">
+            Add Events, News, People, Stories, or Jobs visually in <strong>Pages CMS</strong> and
+            click Save.
+          </p>
+        </div>
+        <div class="callout">
+          <h3>Before Each Newsletter</h3>
+          <p style="margin:0; font-size:0.93rem;">
+            Open <a href="/newsletter-digest">/newsletter-digest</a>, copy the sections you want, and
+            paste straight into Curated.co.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="alt-method" open>
+          <summary>How long until my edit appears on sussexcancer.org?</summary>
+          <div class="alt-method-body">
+            Usually <strong>30 to 60 seconds</strong> after clicking <strong>Save</strong> in Pages CMS
+            or <strong>Merge pull request</strong> in GitHub. Refresh the page if you don't see it
+            straight away.
+          </div>
+        </details>
+        <details class="alt-method">
+          <summary>What if I make a typo or accidentally change something?</summary>
+          <div class="alt-method-body">
+            Don't worry — just open the item again in Pages CMS, correct it, and click <strong>Save</strong>.
+            Every previous version is safely recorded in GitHub's history, so nothing is ever permanently lost.
+          </div>
+        </details>
+        <details class="alt-method">
+          <summary>Can I update the top announcement bar, Jobs, or Lived Experience Stories?</summary>
+          <div class="alt-method-body">
+            Yes! All three are editable in <a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer">Pages CMS ↗</a>
+            under <strong>Site Settings &amp; Links</strong>, <strong>Jobs &amp; Vacancies</strong>, and
+            <strong>Lived Experience Stories</strong>.
+          </div>
+        </details>
+        <details class="alt-method">
+          <summary>Why don't all University of Brighton or hospital grants appear automatically?</summary>
+          <div class="alt-method-body">
+            The University of Brighton's Pure portal currently blocks automated access, and NHS Trusts
+            don't publish a public grant feed. Brighton and NHS grants are still harvested automatically
+            from <strong>UKRI Gateway to Research</strong>, <strong>NIHR</strong>, <strong>OpenAlex</strong>,
+            and <strong>ORCID</strong> — adding a member's ORCID in Pages CMS gives the best coverage.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-actions {
+    margin-top: 1.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .btn--hero-outline {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: var(--scrc-white);
+    border-color: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(4px);
+    cursor: pointer;
+  }
+
+  .btn--hero-outline:hover {
+    background-color: var(--scrc-white);
+    border-color: var(--scrc-white);
+    color: var(--scrc-black);
+  }
+
+  .anchor-section {
+    scroll-margin-top: 5.5rem;
+  }
+
+  .bookmark-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .bookmark-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1rem 1.15rem;
+    background: var(--scrc-white);
+    border: 1px solid var(--scrc-border);
+    border-radius: var(--radius-btn);
+    text-decoration: none;
+    color: var(--scrc-ink);
+    transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+  }
+
+  .bookmark-card:hover {
+    border-color: var(--scrc-teal);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+  }
+
+  .bookmark-card strong {
+    color: var(--scrc-teal-deep);
+    font-size: 0.98rem;
+  }
+
+  .bookmark-card span {
+    font-size: 0.86rem;
+    color: var(--scrc-muted);
+    line-height: 1.5;
+  }
+
+  .guide-toc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.85rem 1.1rem;
+    background: var(--scrc-white);
+    border: 1px solid var(--scrc-border);
+    border-radius: var(--radius-btn);
+  }
+
+  .toc-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--scrc-teal-deep);
+  }
+
+  .guide-toc a {
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: var(--scrc-mint-soft);
+    color: var(--scrc-teal-deep);
+    text-decoration: none;
+  }
+
+  .guide-toc a:hover {
+    background: var(--scrc-mint);
+    color: var(--scrc-black);
+  }
+
+  .guide-card {
+    background: var(--scrc-white);
+    border: 1px solid var(--scrc-border);
+    border-radius: var(--radius-btn);
+    padding: 1.35rem 1.5rem;
+  }
+
+  .guide-card h3 {
+    margin-top: 0;
+    margin-bottom: 0.85rem;
+    font-size: 1.15rem;
+  }
+
+  .step-list {
+    margin: 0;
+    padding-left: 1.35rem;
+  }
+
+  .step-list > li {
+    margin-bottom: 0.75rem;
+    line-height: 1.65;
+  }
+
+  .step-list > li:last-child {
+    margin-bottom: 0;
+  }
+
+  .field-list {
+    margin-top: 0.5rem;
+    margin-bottom: 0.25rem;
+    padding-left: 1.25rem;
+  }
+
+  .field-list li {
+    margin-bottom: 0.45rem;
+    font-size: 0.93rem;
+    line-height: 1.6;
+  }
+
+  .alt-method {
+    margin-top: 1rem;
+    background: var(--scrc-white);
+    border: 1px solid var(--scrc-border);
+    border-radius: var(--radius-btn);
+    overflow: hidden;
+  }
+
+  .alt-method summary {
+    padding: 0.85rem 1.15rem;
+    font-weight: 500;
+    font-size: 0.94rem;
+    color: var(--scrc-teal-deep);
+    cursor: pointer;
+  }
+
+  .alt-method-body {
+    padding: 0.85rem 1.15rem 1.05rem;
+    border-top: 1px solid var(--scrc-border);
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  .alt-method-body ol {
+    margin: 0;
+    padding-left: 1.35rem;
+  }
+
+  .alt-method-body li {
+    margin-bottom: 0.4rem;
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .faq-list .alt-method {
+    margin-top: 0;
+  }
+
+  code {
+    background: var(--scrc-soft);
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    font-size: 0.86em;
+  }
+
+  @media (max-width: 720px) {
+    .bookmark-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    .no-print,
+    :global(.site-header),
+    :global(.site-footer) {
+      display: none !important;
+    }
+  }
+</style>
