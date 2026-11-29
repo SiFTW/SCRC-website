@@ -9,6 +9,8 @@ media:
 settings:
   content:
     merge: true
+  commit:
+    identity: user
 
 content:
   - name: news
@@ -335,3 +337,27 @@ content:
       - name: body
         label: Default Description (HTML / Text)
         type: text
+
+  - name: admin_guide
+    label: Admin Guide & Help
+    type: file
+    path: src/data/cms-help.md
+    fields:
+      - name: adminGuideUrl
+        label: Full Printable Admin Guide URL
+        type: string
+        readonly: true
+        description: "Open this link in your browser for step-by-step instructions."
+      - name: newsletterDigestUrl
+        label: Curated.co Newsletter Digest URL
+        type: string
+        readonly: true
+        description: "1-click copy Curated.co Markdown for all updates since the last newsletter."
+      - name: curatedUrl
+        label: Curated.co Newsletter URL
+        type: string
+        readonly: true
+      - name: body
+        label: Quick Reference Guide
+        type: rich-text
+        readonly: true

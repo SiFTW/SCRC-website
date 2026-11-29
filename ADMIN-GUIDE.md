@@ -8,7 +8,7 @@ A plain-English guide to keeping the Sussex Cancer Research Centre website and C
 
 ## Essential Links to Bookmark
 
-- **Visual Website Editor (Pages CMS):** [app.pagescms.org](https://app.pagescms.org) *(sign in with GitHub → select `SiFTW/SCRC-website`)*
+- **Visual Website Editor (Pages CMS):** [app.pagescms.org](https://app.pagescms.org) *(sign in with your invited email address — no GitHub account required — or sign in with GitHub and select `SiFTW/SCRC-website`)*
 - **Newsletter Digest Copy Helper:** [sussexcancer.org/newsletter-digest](https://sussexcancer.org/newsletter-digest) *(unlisted page for administrators)*
 - **Curated.co Newsletter:** [sussexcancer.curated.co](https://sussexcancer.curated.co/)
 - **Weekly Sync Pull Requests (Review & Merge):** [github.com/SiFTW/SCRC-website/pulls](https://github.com/SiFTW/SCRC-website/pulls)
