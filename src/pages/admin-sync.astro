@@ -1,0 +1,1185 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import initialPending from '../data/pending-sync.json';
+---
+
+<BaseLayout
+  title="Sync & Preview Updates"
+  description="One-click SCRC publications, grants, and researcher sync with live progress status and interactive checkbox approval."
+  noindex={true}
+>
+  <section class="page-banner page-banner--image">
+    <img src="/images/brand/hero-sussex.jpg" alt="" class="hero-bg" />
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="container page-banner-inner">
+      <span class="eyebrow" style="color:var(--scrc-mint);">Administrator Dashboard · No GitHub Login Needed</span>
+      <h1>Sync &amp; Preview Updates.</h1>
+      <p class="lead">
+        Fetch the latest SCRC publications, external grants, researchers, and newsletter digest —
+        choose exactly what to include, and publish live in one click.
+      </p>
+      <div class="hero-actions">
+        <a href="/newsletter-digest" class="btn btn--hero-outline">Newsletter Digest</a>
+        <a href="/admin-guide" class="btn btn--hero-outline">Admin Guide</a>
+        <a
+          href="https://app.pagescms.org"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--hero-outline"
+        >
+          Open Pages CMS ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container container--narrow">
+      <!-- Passcode Gate (shown on live site until unlocked) -->
+      <div class="sync-panel auth-panel" id="auth-panel" hidden>
+        <h2>Administrator Sign In</h2>
+        <p style="margin-bottom:1rem; color:var(--scrc-muted);">
+          Enter your SCRC admin passcode to check live sync status, fetch new updates, and approve
+          or exclude items. No GitHub account required.
+        </p>
+        <form id="auth-form" class="auth-form">
+          <input
+            type="password"
+            id="passcode-input"
+            placeholder="Enter SCRC admin passcode"
+            autocomplete="current-password"
+            required
+          />
+          <button type="submit" class="btn btn--primary">Unlock Dashboard</button>
+        </form>
+        <p id="auth-error" class="auth-error" hidden></p>
+      </div>
+
+      <!-- Setup Notice (shown only when /api/admin-sync env vars aren't configured yet, e.g. local preview) -->
+      <div class="callout setup-notice" id="setup-notice" hidden>
+        <div class="setup-notice-head">
+          <div>
+            <span class="eyebrow">Preview Mode · One-Time 60-Second Setup Needed on Cloudflare</span>
+            <h3 style="margin:0.15rem 0 0.35rem;">Connect the Live Sync Buttons on Cloudflare Pages</h3>
+          </div>
+        </div>
+        <p style="margin-bottom:0.65rem; font-size:0.92rem;">
+          You can preview the pending items and test the checkboxes below right now. To enable the
+          live <strong>Get Latest Updates</strong> and <strong>Approve &amp; Publish</strong> buttons
+          on <code>sussexcancer.org/admin-sync</code>, add two environment variables once in
+          <strong>Cloudflare Pages → Settings → Environment variables</strong> and redeploy:
+        </p>
+        <ul style="margin:0 0 0.5rem; font-size:0.9rem;">
+          <li>
+            <code>GITHUB_TOKEN</code> — A fine-grained GitHub token for <code>SiFTW/SCRC-website</code>
+            with repository permissions: <strong>Actions (Read &amp; write)</strong>,
+            <strong>Contents (Read &amp; write)</strong>, and <strong>Pull requests (Read &amp; write)</strong>.
+          </li>
+          <li>
+            <code>ADMIN_PASSCODE</code> — Any shared team passcode you'd like your administrator to
+            type to unlock this page.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Main Dashboard -->
+      <div id="dashboard-root">
+        <!-- Status & Get Latest Updates Control Bar -->
+        <div class="sync-panel status-bar">
+          <div class="status-info">
+            <div class="status-pill-row">
+              <span class="status-pill status-pill--idle" id="status-pill">
+                <span class="spinner" id="status-spinner" hidden></span>
+                <span id="status-pill-text">Checking status…</span>
+              </span>
+              <span class="pr-badge" id="pr-badge" hidden></span>
+            </div>
+            <p class="status-meta" id="status-meta">Last updated: —</p>
+            <p class="status-subnote" id="status-subnote" hidden></p>
+          </div>
+          <div class="status-actions">
+            <button type="button" id="trigger-sync-btn" class="btn btn--primary">
+              Get Latest Updates
+            </button>
+            <button type="button" id="refresh-btn" class="btn btn--outline btn--sm">
+              Refresh
+            </button>
+            <button type="button" id="signout-btn" class="btn-link" hidden>
+              Lock
+            </button>
+          </div>
+        </div>
+
+        <!-- Flash Feedback Banner -->
+        <div class="callout flash-banner" id="flash-banner" hidden></div>
+
+        <!-- Running Progress Card -->
+        <div class="sync-panel running-card" id="running-card" hidden>
+          <div class="running-inner">
+            <span class="spinner spinner--lg"></span>
+            <div>
+              <h3 id="running-title" style="margin:0 0 0.25rem;">Fetching latest updates…</h3>
+              <p id="running-desc" style="margin:0; font-size:0.92rem; color:var(--scrc-muted);">
+                Scanning Europe PMC, ORCID, Sussex Elements, UKRI Gateway to Research, and NIHR.
+                This usually takes 2–3 minutes — this page checks automatically every 5 seconds.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Up-to-date Empty State -->
+        <div class="sync-panel empty-card" id="empty-card" hidden>
+          <h2 style="margin-top:0;">Everything is up to date</h2>
+          <p id="empty-desc" style="color:var(--scrc-muted); margin-bottom:1.1rem;">
+            There are no pending publications, grants, or researchers waiting for approval right now.
+            Click <strong>Get Latest Updates</strong> above anytime to run a fresh check.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+            <a href="/publications" class="btn btn--outline btn--sm">View /publications</a>
+            <a href="/people" class="btn btn--outline btn--sm">View /people</a>
+            <a href="/newsletter-digest" class="btn btn--mint btn--sm">Open Newsletter Digest</a>
+          </div>
+        </div>
+
+        <!-- Pending Review Sections -->
+        <div id="review-container" hidden>
+          <!-- Follow-on Alerts if any -->
+          <div class="callout admin-alert" id="followon-alert" hidden>
+            <span class="eyebrow">Action Needed · Follow-On Funding Check</span>
+            <h3 style="margin:0.2rem 0 0.4rem;">Possible New Follow-On Funding on Sussex Elements</h3>
+            <p style="font-size:0.9rem; margin-bottom:0.5rem;">
+              These newer grants appeared on Sussex Elements for SCRC-funded PIs without a funder
+              name listed. Check the links below to verify before announcing them:
+            </p>
+            <ul id="followon-alert-list" style="margin:0;"></ul>
+          </div>
+
+          <!-- Section: Proposed New Publications -->
+          <section class="review-section" id="sec-pubs" hidden>
+            <header class="review-section-head">
+              <div>
+                <h2 style="margin:0; font-size:1.25rem;">
+                  Proposed New Publications <span class="count-chip" id="count-pubs">0</span>
+                </h2>
+                <p class="section-hint">Uncheck any paper that is not cancer-relevant — unchecked papers are permanently ignored.</p>
+              </div>
+              <div class="bulk-btns">
+                <button type="button" class="bulk-btn" data-bulk="pubs:all">Select all</button>
+                <button type="button" class="bulk-btn" data-bulk="pubs:none">Deselect all</button>
+              </div>
+            </header>
+            <div class="review-list" id="list-pubs"></div>
+          </section>
+
+          <!-- Section: Proposed New External Grants -->
+          <section class="review-section" id="sec-grants" hidden>
+            <header class="review-section-head">
+              <div>
+                <h2 style="margin:0; font-size:1.25rem;">
+                  Proposed New External Grants <span class="count-chip" id="count-grants">0</span>
+                </h2>
+                <p class="section-hint">Uncheck any non-cancer grant — unchecked grants are permanently ignored on future syncs.</p>
+              </div>
+              <div class="bulk-btns">
+                <button type="button" class="bulk-btn" data-bulk="grants:all">Select all</button>
+                <button type="button" class="bulk-btn" data-bulk="grants:none">Deselect all</button>
+              </div>
+            </header>
+            <div class="review-list" id="list-grants"></div>
+          </section>
+
+          <!-- Section: Proposed New Researchers -->
+          <section class="review-section" id="sec-researchers" hidden>
+            <header class="review-section-head">
+              <div>
+                <h2 style="margin:0; font-size:1.25rem;">
+                  Proposed New SCRC Researchers <span class="count-chip" id="count-researchers">0</span>
+                </h2>
+                <p class="section-hint">Uncheck anyone you do not want added to the People Directory yet.</p>
+              </div>
+              <div class="bulk-btns">
+                <button type="button" class="bulk-btn" data-bulk="researchers:all">Select all</button>
+                <button type="button" class="bulk-btn" data-bulk="researchers:none">Deselect all</button>
+              </div>
+            </header>
+            <div class="review-list" id="list-researchers"></div>
+          </section>
+
+          <!-- Sticky Bottom Approve / Dismiss Bar -->
+          <div class="approve-bar" id="approve-bar">
+            <div class="approve-summary">
+              <strong id="approve-summary-main">Ready to publish</strong>
+              <span id="approve-summary-sub">All items selected</span>
+            </div>
+            <div class="approve-actions">
+              <button type="button" id="dismiss-btn" class="btn btn--outline btn--sm">
+                Dismiss Without Publishing
+              </button>
+              <button type="button" id="approve-btn" class="btn btn--primary">
+                Approve &amp; Publish Selected Updates
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script id="initial-pending-data" type="application/json" set:html={JSON.stringify(initialPending)} />
+
+<script is:inline>
+  (function () {
+    const STORAGE_KEY = 'scrc_admin_passcode_v1';
+    const initialEl = document.getElementById('initial-pending-data');
+    const STATIC_PENDING = initialEl ? JSON.parse(initialEl.textContent || '{}') : {};
+
+    let apiConfigured = false;
+    let passcode = sessionStorage.getItem(STORAGE_KEY) || '';
+    let currentState = null;
+    let pollTimer = null;
+
+    // Track checkbox states by unique key so auto-polling doesn't wipe admin's choices!
+    const excludedPubDois = new Set();
+    const excludedGrantTitles = new Set();
+    const excludedResearcherSlugs = new Set();
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function fmtDateTime(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleString('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZoneName: 'short',
+      });
+    }
+
+    function fmtAmount(amount, currency) {
+      if (!amount || Number(amount) <= 0) return '';
+      try {
+        return new Intl.NumberFormat('en-GB', {
+          style: 'currency',
+          currency: currency || 'GBP',
+          maximumFractionDigits: 0,
+        }).format(amount);
+      } catch {
+        return '£' + Math.round(Number(amount)).toLocaleString('en-GB');
+      }
+    }
+
+    function fmtDateRange(start, end) {
+      const f = (s) => {
+        if (!s) return '';
+        const m = String(s).match(/^(\d{4})-(\d{2})/);
+        if (!m) return s;
+        const months = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        return months[Number(m[2])] + ' ' + m[1];
+      };
+      const a = f(start);
+      const b = f(end);
+      return a && b && a !== b ? a + ' – ' + b : a || b || '';
+    }
+
+    function showFlash(msg, kind) {
+      const el = $('flash-banner');
+      el.hidden = false;
+      el.className = 'callout flash-banner flash-banner--' + (kind || 'info');
+      el.textContent = msg;
+    }
+
+    function hideFlash() {
+      $('flash-banner').hidden = true;
+    }
+
+    function updateSelectionSummary() {
+      const pending = (currentState && currentState.pending) || {};
+      const pubs = pending.newPublications || [];
+      const grants = pending.newGrants || [];
+      const res = pending.newResearchers || [];
+
+      const incP = pubs.filter((p) => !excludedPubDois.has(p.doi || p.title)).length;
+      const incG = grants.filter((g) => !excludedGrantTitles.has(g.title)).length;
+      const incR = res.filter((r) => !excludedResearcherSlugs.has(r.slug)).length;
+      const totalExcl =
+        (pubs.length - incP) + (grants.length - incG) + (res.length - incR);
+
+      const parts = [];
+      if (pubs.length) parts.push(incP + ' of ' + pubs.length + ' papers');
+      if (grants.length) parts.push(incG + ' of ' + grants.length + ' grants');
+      if (res.length) parts.push(incR + ' of ' + res.length + ' researchers');
+      if (!parts.length) parts.push('Newsletter digest & metadata refresh');
+
+      $('approve-summary-main').textContent = 'Publishing: ' + parts.join(' · ');
+      $('approve-summary-sub').textContent =
+        totalExcl > 0
+          ? totalExcl + ' unchecked item(s) will be excluded & permanently ignored on future syncs.'
+          : 'All proposed items are selected for publishing.';
+    }
+
+    function renderReviewLists(pending) {
+      const pubs = pending.newPublications || [];
+      const grants = pending.newGrants || [];
+      const res = pending.newResearchers || [];
+      const alerts = pending.unverifiedFollowOn || [];
+
+      // Follow-on alerts
+      if (alerts.length) {
+        $('followon-alert').hidden = false;
+        $('followon-alert-list').innerHTML = alerts
+          .map(
+            (a) =>
+              '<li><strong>' +
+              esc(a.piName) +
+              '</strong> (' +
+              esc(a.projectRound) +
+              ' ' +
+              esc(a.projectCategory) +
+              ') — <em>' +
+              esc(a.grantTitle) +
+              '</em> ' +
+              (a.sourceUrl
+                ? '<a href="' + esc(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Check on ' + esc(a.sourceLabel || 'Source') + ' ↗</a>'
+                : '') +
+              '</li>'
+          )
+          .join('');
+      } else {
+        $('followon-alert').hidden = true;
+      }
+
+      // Publications
+      $('sec-pubs').hidden = pubs.length === 0;
+      $('count-pubs').textContent = String(pubs.length);
+      $('list-pubs').innerHTML = pubs
+        .map((p) => {
+          const key = p.doi || p.title;
+          const isExcluded = excludedPubDois.has(key);
+          const authorsHtml = (p.scrcAuthors || [])
+            .map((a) => '<a href="/directory/' + esc(a.slug) + '" target="_blank">' + esc(a.name) + '</a>')
+            .join(', ');
+          return (
+            '<label class="item-card' + (isExcluded ? ' is-excluded' : '') + '">' +
+            '<input type="checkbox" class="item-check" data-kind="pub" data-key="' + esc(key) + '"' + (isExcluded ? '' : ' checked') + ' />' +
+            '<div class="item-body">' +
+            '<div class="item-top">' +
+            '<span class="item-title">' + esc(p.title) + '</span>' +
+            (isExcluded ? '<span class="excl-tag">Excluded · will be ignored</span>' : '') +
+            '</div>' +
+            '<div class="item-meta">' +
+            (p.journal ? '<span class="meta-pill">' + esc(p.journal) + '</span>' : '') +
+            (p.pubDate || p.year ? '<span>' + esc(p.pubDate || p.year) + '</span>' : '') +
+            (p.sussexLeadAuthor ? '<span class="meta-pill meta-pill--mint">Sussex Lead Author</span>' : '') +
+            (p.doiUrl ? '<a href="' + esc(p.doiUrl) + '" target="_blank" rel="noopener noreferrer">View Paper (DOI) ↗</a>' : '') +
+            '</div>' +
+            (authorsHtml ? '<div class="item-sub">SCRC authors: ' + authorsHtml + '</div>' : '') +
+            '</div></label>'
+          );
+        })
+        .join('');
+
+      // Grants
+      $('sec-grants').hidden = grants.length === 0;
+      $('count-grants').textContent = String(grants.length);
+      $('list-grants').innerHTML = grants
+        .map((g) => {
+          const key = g.title;
+          const isExcluded = excludedGrantTitles.has(key);
+          const amt = fmtAmount(g.amount, g.currency);
+          const dates = fmtDateRange(g.startDate, g.endDate);
+          const membersHtml = (g.scrcMembers || [])
+            .map((m) => '<a href="/directory/' + esc(m.slug) + '" target="_blank">' + esc(m.name) + '</a>')
+            .join(', ');
+          const srcHtml = (g.sources || [])
+            .map((s) => '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + ' ↗</a>')
+            .join(' · ');
+          return (
+            '<label class="item-card' + (isExcluded ? ' is-excluded' : '') + '">' +
+            '<input type="checkbox" class="item-check" data-kind="grant" data-key="' + esc(key) + '"' + (isExcluded ? '' : ' checked') + ' />' +
+            '<div class="item-body">' +
+            '<div class="item-top">' +
+            '<span class="item-title">' + esc(g.title) + '</span>' +
+            (isExcluded ? '<span class="excl-tag">Excluded · will be ignored</span>' : '') +
+            '</div>' +
+            '<div class="item-meta">' +
+            (g.funder ? '<span class="meta-pill">' + esc(g.funder) + '</span>' : '<span class="meta-pill">Funder not listed on source</span>') +
+            (amt ? '<span class="meta-pill meta-pill--mint">' + esc(amt) + '</span>' : '') +
+            (dates ? '<span>' + esc(dates) + '</span>' : '') +
+            (g.active ? '<span class="meta-pill meta-pill--mint">Active</span>' : '') +
+            '</div>' +
+            '<div class="item-sub">' +
+            (membersHtml ? 'SCRC researcher(s): ' + membersHtml : '') +
+            (membersHtml && srcHtml ? ' · ' : '') +
+            (srcHtml ? 'Source: ' + srcHtml : '') +
+            '</div>' +
+            '</div></label>'
+          );
+        })
+        .join('');
+
+      // Researchers
+      $('sec-researchers').hidden = res.length === 0;
+      $('count-researchers').textContent = String(res.length);
+      $('list-researchers').innerHTML = res
+        .map((r) => {
+          const key = r.slug;
+          const isExcluded = excludedResearcherSlugs.has(key);
+          return (
+            '<label class="item-card' + (isExcluded ? ' is-excluded' : '') + '">' +
+            '<input type="checkbox" class="item-check" data-kind="researcher" data-key="' + esc(key) + '"' + (isExcluded ? '' : ' checked') + ' />' +
+            '<div class="item-body">' +
+            '<div class="item-top">' +
+            '<span class="item-title">' + esc(r.name) + '</span>' +
+            (isExcluded ? '<span class="excl-tag">Excluded · will be ignored</span>' : '') +
+            '</div>' +
+            '<div class="item-meta">' +
+            (r.summary ? '<span>' + esc(r.summary) + '</span>' : '') +
+            (r.orcid ? '<a href="https://orcid.org/' + esc(r.orcid) + '" target="_blank" rel="noopener noreferrer">ORCID: ' + esc(r.orcid) + ' ↗</a>' : '') +
+            '</div>' +
+            '</div></label>'
+          );
+        })
+        .join('');
+
+      // Bind checkbox events
+      document.querySelectorAll('.item-check').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const kind = cb.getAttribute('data-kind');
+          const key = cb.getAttribute('data-key');
+          const set =
+            kind === 'pub'
+              ? excludedPubDois
+              : kind === 'grant'
+              ? excludedGrantTitles
+              : excludedResearcherSlugs;
+          if (cb.checked) set.delete(key);
+          else set.add(key);
+          renderReviewLists(pending);
+        });
+      });
+
+      updateSelectionSummary();
+    }
+
+    function renderState(state) {
+      currentState = state;
+      const pending = state.pending || {};
+      const isSyncing = Boolean(state.isSyncing);
+      const isPublishing = Boolean(state.isPublishing);
+      const isBusy = isSyncing || isPublishing;
+      const hasPending = Boolean(state.hasOpenPr || pending.mode === 'pending');
+
+      $('signout-btn').hidden = !apiConfigured || !passcode;
+      $('trigger-sync-btn').disabled = isBusy;
+      $('approve-btn').disabled = isBusy;
+      $('dismiss-btn').disabled = isBusy;
+
+      // Status pill
+      const pill = $('status-pill');
+      const spinner = $('status-spinner');
+      const pillText = $('status-pill-text');
+      spinner.hidden = !isBusy;
+
+      if (isSyncing) {
+        pill.className = 'status-pill status-pill--loading';
+        pillText.textContent = 'Syncing latest updates…';
+      } else if (isPublishing) {
+        pill.className = 'status-pill status-pill--loading';
+        pillText.textContent = 'Publishing approved updates…';
+      } else if (hasPending) {
+        const totalItems =
+          (pending.newPublications || []).length +
+          (pending.newGrants || []).length +
+          (pending.newResearchers || []).length;
+        pill.className = 'status-pill status-pill--pending';
+        pillText.textContent =
+          totalItems > 0
+            ? 'Updates ready for review (' + totalItems + ' items)'
+            : 'Updates ready for review';
+      } else {
+        pill.className = 'status-pill status-pill--ok';
+        pillText.textContent = 'All up to date';
+      }
+
+      // PR badge / Preview link
+      const prNum = (state.openPr && state.openPr.number) || pending.prNumber;
+      const prBadge = $('pr-badge');
+      if (hasPending && prNum) {
+        const linkUrl = (state.openPr && state.openPr.previewUrl) || pending.previewUrl || (state.openPr && state.openPr.url) || pending.prUrl;
+        prBadge.hidden = false;
+        prBadge.innerHTML = linkUrl
+          ? '<a href="' + esc(linkUrl) + '" target="_blank" rel="noopener noreferrer">Update #' + esc(prNum) + ' ↗</a>'
+          : 'Update #' + esc(prNum);
+      } else {
+        prBadge.hidden = true;
+      }
+
+      // Last updated line
+      const lastCompleted =
+        (state.lastCompletedSync && state.lastCompletedSync.completedAt) || pending.lastSyncAt;
+      $('status-meta').textContent = 'Last update check: ' + fmtDateTime(lastCompleted);
+
+      if (isBusy) {
+        const startedAt =
+          (isSyncing && state.activeSync && state.activeSync.startedAt) ||
+          (isPublishing && state.activeApprove && state.activeApprove.startedAt);
+        $('status-subnote').hidden = false;
+        $('status-subnote').textContent = startedAt
+          ? 'Started ' + fmtDateTime(startedAt) + ' — checking automatically every 5 seconds.'
+          : 'Running in the background — checking automatically every 5 seconds.';
+      } else {
+        $('status-subnote').hidden = true;
+      }
+
+      // Running card
+      $('running-card').hidden = !isBusy;
+      if (isSyncing) {
+        $('running-title').textContent = 'Fetching latest publications, grants & researchers…';
+        $('running-desc').textContent =
+          'Scanning Europe PMC, ORCID, Sussex Elements, UKRI Gateway to Research, and NIHR. Usually takes 2–3 minutes — this page will automatically show the preview once finished.';
+      } else if (isPublishing) {
+        $('running-title').textContent = 'Applying your selections & publishing to sussexcancer.org…';
+        $('running-desc').textContent =
+          'Removing any unchecked items, updating the newsletter digest, and publishing live. Usually takes ~45 seconds.';
+      }
+
+      // Show review list or empty state
+      if (hasPending && !isPublishing) {
+        $('review-container').hidden = false;
+        $('empty-card').hidden = true;
+        renderReviewLists(pending);
+      } else if (!isBusy) {
+        $('review-container').hidden = true;
+        $('empty-card').hidden = false;
+        $('empty-desc').textContent =
+          pending.mode === 'approved'
+            ? 'Your last approved updates were published (' +
+              fmtDateTime(pending.lastSyncAt) +
+              '). Click "Get Latest Updates" above anytime to check for new papers and grants.'
+            : 'There are no pending publications, grants, or researchers waiting for approval. Click "Get Latest Updates" above anytime to run a fresh check.';
+      } else {
+        $('review-container').hidden = true;
+        $('empty-card').hidden = true;
+      }
+
+      // Schedule live polling while busy
+      if (pollTimer) clearTimeout(pollTimer);
+      if (apiConfigured && passcode && isBusy) {
+        pollTimer = setTimeout(() => loadLiveStatus(true), 5000);
+      }
+    }
+
+    async function loadLiveStatus(silent) {
+      try {
+        const res = await fetch('/api/admin-sync', {
+          headers: passcode ? { 'X-Admin-Passcode': passcode } : {},
+          cache: 'no-store',
+        });
+
+        // Local astro preview returns 404 for /api/admin-sync
+        if (res.status === 404) {
+          apiConfigured = false;
+          $('auth-panel').hidden = true;
+          $('setup-notice').hidden = false;
+          $('dashboard-root').hidden = false;
+          renderState({
+            configured: false,
+            isSyncing: false,
+            isPublishing: false,
+            hasOpenPr: STATIC_PENDING.mode === 'pending',
+            pending: STATIC_PENDING,
+          });
+          return;
+        }
+
+        const data = await res.json();
+        if (data.configured === false) {
+          apiConfigured = false;
+          $('auth-panel').hidden = true;
+          $('setup-notice').hidden = false;
+          $('dashboard-root').hidden = false;
+          renderState({
+            configured: false,
+            isSyncing: false,
+            isPublishing: false,
+            hasOpenPr: STATIC_PENDING.mode === 'pending',
+            pending: STATIC_PENDING,
+          });
+          return;
+        }
+
+        apiConfigured = true;
+        $('setup-notice').hidden = true;
+
+        if (res.status === 401 || data.authenticated === false) {
+          $('auth-panel').hidden = false;
+          $('dashboard-root').hidden = true;
+          if (passcode && !silent) {
+            $('auth-error').hidden = false;
+            $('auth-error').textContent = 'Incorrect passcode — please try again.';
+          }
+          return;
+        }
+
+        $('auth-panel').hidden = true;
+        $('auth-error').hidden = true;
+        $('dashboard-root').hidden = false;
+        renderState(data);
+      } catch (e) {
+        apiConfigured = false;
+        $('auth-panel').hidden = true;
+        $('setup-notice').hidden = false;
+        $('dashboard-root').hidden = false;
+        renderState({
+          configured: false,
+          isSyncing: false,
+          isPublishing: false,
+          hasOpenPr: STATIC_PENDING.mode === 'pending',
+          pending: STATIC_PENDING,
+        });
+      }
+    }
+
+    async function postAction(payload) {
+      if (!apiConfigured) {
+        showFlash(
+          'Live buttons are in Preview Mode until GITHUB_TOKEN and ADMIN_PASSCODE are added in Cloudflare Pages settings (see box above).',
+          'warn'
+        );
+        return false;
+      }
+      hideFlash();
+      const res = await fetch('/api/admin-sync', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Admin-Passcode': passcode,
+        },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showFlash(data.error || 'Action failed — please try again.', 'error');
+        return false;
+      }
+      return true;
+    }
+
+    // Auth form
+    $('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      passcode = $('passcode-input').value.trim();
+      sessionStorage.setItem(STORAGE_KEY, passcode);
+      $('auth-error').hidden = true;
+      await loadLiveStatus(false);
+    });
+
+    $('signout-btn').addEventListener('click', () => {
+      passcode = '';
+      sessionStorage.removeItem(STORAGE_KEY);
+      if (pollTimer) clearTimeout(pollTimer);
+      $('passcode-input').value = '';
+      $('auth-panel').hidden = false;
+      $('dashboard-root').hidden = true;
+    });
+
+    $('refresh-btn').addEventListener('click', () => {
+      hideFlash();
+      loadLiveStatus(false);
+    });
+
+    $('trigger-sync-btn').addEventListener('click', async () => {
+      const ok = await postAction({ action: 'trigger_sync', days: 45 });
+      if (ok) {
+        showFlash('Sync started! Checking for new papers, grants, and researchers…', 'info');
+        renderState({ ...(currentState || {}), isSyncing: true });
+        setTimeout(() => loadLiveStatus(true), 4000);
+      }
+    });
+
+    $('approve-btn').addEventListener('click', async () => {
+      const exclD = Array.from(excludedPubDois);
+      const exclG = Array.from(excludedGrantTitles);
+      const exclR = Array.from(excludedResearcherSlugs);
+      const note =
+        exclD.length + exclG.length + exclR.length > 0
+          ? 'Publish selected updates to sussexcancer.org and permanently ignore ' +
+            (exclD.length + exclG.length + exclR.length) +
+            ' unchecked item(s)?'
+          : 'Approve and publish all selected updates to sussexcancer.org?';
+      if (!confirm(note)) return;
+
+      const ok = await postAction({
+        action: 'approve',
+        excludedDois: exclD,
+        excludedGrants: exclG,
+        excludedResearchers: exclR,
+      });
+      if (ok) {
+        excludedPubDois.clear();
+        excludedGrantTitles.clear();
+        excludedResearcherSlugs.clear();
+        showFlash('Publishing your approved updates now…', 'info');
+        renderState({ ...(currentState || {}), isPublishing: true });
+        setTimeout(() => loadLiveStatus(true), 4000);
+      }
+    });
+
+    $('dismiss-btn').addEventListener('click', async () => {
+      if (!confirm('Dismiss all pending updates without publishing them?')) return;
+      const ok = await postAction({ action: 'dismiss' });
+      if (ok) {
+        showFlash('Dismissing pending updates…', 'info');
+        renderState({ ...(currentState || {}), isPublishing: true });
+        setTimeout(() => loadLiveStatus(true), 4000);
+      }
+    });
+
+    // Bulk select/deselect buttons
+    document.querySelectorAll('.bulk-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pending = (currentState && currentState.pending) || {};
+        const [kind, mode] = btn.getAttribute('data-bulk').split(':');
+        if (kind === 'pubs') {
+          excludedPubDois.clear();
+          if (mode === 'none') (pending.newPublications || []).forEach((p) => excludedPubDois.add(p.doi || p.title));
+        } else if (kind === 'grants') {
+          excludedGrantTitles.clear();
+          if (mode === 'none') (pending.newGrants || []).forEach((g) => excludedGrantTitles.add(g.title));
+        } else if (kind === 'researchers') {
+          excludedResearcherSlugs.clear();
+          if (mode === 'none') (pending.newResearchers || []).forEach((r) => excludedResearcherSlugs.add(r.slug));
+        }
+        renderReviewLists(pending);
+      });
+    });
+
+    loadLiveStatus(true);
+  })();
+</script>
+
+<style>
+  .hero-actions {
+    margin-top: 1.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .btn--hero-outline {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: var(--scrc-white);
+    border-color: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(4px);
+    cursor: pointer;
+  }
+
+  .btn--hero-outline:hover {
+    background-color: var(--scrc-white);
+    border-color: var(--scrc-white);
+    color: var(--scrc-black);
+  }
+
+  .sync-panel {
+    background: var(--scrc-white);
+    border: 1px solid var(--scrc-border);
+    border-radius: var(--radius-btn);
+    padding: 1.35rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .auth-panel {
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .auth-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .auth-form input {
+    flex: 1 1 220px;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--scrc-border);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+
+  .auth-error {
+    color: #b42318;
+    font-size: 0.88rem;
+    margin: 0.65rem 0 0;
+  }
+
+  .setup-notice {
+    background: #f4fbfa;
+    border: 1px solid var(--scrc-teal);
+    margin-bottom: 1.25rem;
+  }
+
+  .setup-notice code {
+    background: var(--scrc-white);
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+
+  .status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.25rem;
+    border-color: var(--scrc-teal);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .status-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.28rem 0.78rem;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .status-pill--ok {
+    background: #e6f6ef;
+    color: #0f6b47;
+  }
+
+  .status-pill--pending {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .status-pill--loading {
+    background: #e0f2fe;
+    color: #075985;
+  }
+
+  .status-pill--idle {
+    background: var(--scrc-soft);
+    color: var(--scrc-muted);
+  }
+
+  .pr-badge {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--scrc-teal-deep);
+  }
+
+  .status-meta {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--scrc-ink);
+  }
+
+  .status-subnote {
+    margin: 0.2rem 0 0;
+    font-size: 0.82rem;
+    color: var(--scrc-muted);
+  }
+
+  .status-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .btn-link {
+    background: none;
+    border: none;
+    color: var(--scrc-muted);
+    font-family: inherit;
+    font-size: 0.84rem;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0.25rem 0.4rem;
+  }
+
+  .spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    animation: spin 0.75s linear infinite;
+    flex-shrink: 0;
+  }
+
+  .spinner--lg {
+    width: 28px;
+    height: 28px;
+    border-width: 3px;
+    color: var(--scrc-teal-deep);
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .running-inner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .flash-banner {
+    margin-bottom: 1.25rem;
+    font-size: 0.92rem;
+  }
+
+  .flash-banner--info {
+    background: #e0f2fe;
+    border-left: 4px solid #0284c7;
+  }
+
+  .flash-banner--warn {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+  }
+
+  .flash-banner--error {
+    background: #fef2f2;
+    border-left: 4px solid #dc2626;
+    color: #991b1b;
+  }
+
+  .admin-alert {
+    border-left: 4px solid #c97a16;
+    background: #fffaf0;
+    margin-bottom: 1.25rem;
+  }
+
+  .review-section {
+    background: var(--scrc-white);
+    border: 1px solid var(--scrc-border);
+    border-radius: var(--radius-btn);
+    margin-bottom: 1.35rem;
+    overflow: hidden;
+  }
+
+  .review-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding: 1.05rem 1.35rem;
+    background: var(--scrc-mint-soft);
+    border-bottom: 1px solid rgba(100, 146, 141, 0.25);
+  }
+
+  .count-chip {
+    display: inline-block;
+    margin-left: 0.35rem;
+    padding: 0.08rem 0.55rem;
+    border-radius: 999px;
+    background: var(--scrc-teal-deep);
+    color: var(--scrc-white);
+    font-size: 0.78rem;
+    vertical-align: middle;
+  }
+
+  .section-hint {
+    margin: 0.25rem 0 0;
+    font-size: 0.84rem;
+    color: var(--scrc-muted);
+  }
+
+  .bulk-btns {
+    display: flex;
+    gap: 0.45rem;
+  }
+
+  .bulk-btn {
+    padding: 0.28rem 0.65rem;
+    border-radius: 6px;
+    border: 1px solid var(--scrc-border);
+    background: var(--scrc-white);
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    color: var(--scrc-ink);
+  }
+
+  .bulk-btn:hover {
+    border-color: var(--scrc-teal);
+    background: var(--scrc-soft);
+  }
+
+  .review-list {
+    padding: 0.9rem 1.15rem;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .review-list :global(.item-card) {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--scrc-border);
+    border-radius: 8px;
+    background: var(--scrc-white);
+    cursor: pointer;
+    transition: border-color var(--transition), background-color var(--transition), opacity var(--transition);
+  }
+
+  .review-list :global(.item-card:hover) {
+    border-color: var(--scrc-teal);
+  }
+
+  .review-list :global(.item-card.is-excluded) {
+    background: #fafafa;
+    border-style: dashed;
+    opacity: 0.68;
+  }
+
+  .review-list :global(.item-check) {
+    width: 19px;
+    height: 19px;
+    margin-top: 0.15rem;
+    accent-color: var(--scrc-teal-deep);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .review-list :global(.item-body) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .review-list :global(.item-top) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.65rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .review-list :global(.item-title) {
+    font-weight: 600;
+    font-size: 0.96rem;
+    color: var(--scrc-black);
+    line-height: 1.4;
+  }
+
+  .review-list :global(.item-card.is-excluded .item-title) {
+    text-decoration: line-through;
+    color: var(--scrc-muted);
+  }
+
+  .review-list :global(.excl-tag) {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #991b1b;
+  }
+
+  .review-list :global(.item-meta) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.6rem;
+    font-size: 0.84rem;
+    color: var(--scrc-muted);
+    margin-bottom: 0.28rem;
+  }
+
+  .review-list :global(.meta-pill) {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--scrc-soft);
+    color: var(--scrc-ink);
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+
+  .review-list :global(.meta-pill--mint) {
+    background: var(--scrc-mint-soft);
+    color: var(--scrc-teal-deep);
+  }
+
+  .review-list :global(.item-sub) {
+    font-size: 0.84rem;
+    color: var(--scrc-muted);
+  }
+
+  .review-list :global(a) {
+    color: var(--scrc-teal-deep);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .approve-bar {
+    position: sticky;
+    bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1rem;
+    padding: 1.05rem 1.35rem;
+    background: var(--scrc-white);
+    border: 2px solid var(--scrc-teal-deep);
+    border-radius: var(--radius-btn);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    z-index: 10;
+  }
+
+  .approve-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .approve-summary strong {
+    font-size: 0.96rem;
+    color: var(--scrc-black);
+  }
+
+  .approve-summary span {
+    font-size: 0.82rem;
+    color: var(--scrc-muted);
+  }
+
+  .approve-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+</style>

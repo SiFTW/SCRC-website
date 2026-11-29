@@ -1,0 +1,184 @@
+name: Approve or Dismiss Sync PR
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Action mode: approve or dismiss"
+        required: true
+        type: choice
+        options:
+          - approve
+          - dismiss
+      excluded_dois:
+        description: "JSON array of DOIs to exclude before publishing"
+        required: false
+        default: "[]"
+        type: string
+      excluded_grants:
+        description: "JSON array of grant titles to exclude before publishing"
+        required: false
+        default: "[]"
+        type: string
+      excluded_researchers:
+        description: "JSON array of researcher slugs to exclude before publishing"
+        required: false
+        default: "[]"
+        type: string
+      actor:
+        description: "Administrator name/label for audit log"
+        required: false
+        default: "SCRC Administrator"
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  apply-approval:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Approve or dismiss pending sync PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MODE: ${{ inputs.mode }}
+          EXCL_DOIS_JSON: ${{ inputs.excluded_dois }}
+          EXCL_GRANTS_JSON: ${{ inputs.excluded_grants }}
+          EXCL_RES_JSON: ${{ inputs.excluded_researchers }}
+          ACTOR: ${{ inputs.actor }}
+        run: |
+          set -e
+          git config user.name "scrc-publications-bot"
+          git config user.email "actions@github.com"
+
+          PR_NUM=$(gh pr list --head "auto/sync-publications" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$PR_NUM" ]; then
+            echo "No open auto/sync-publications PR found."
+            python3 scripts/update_pending_sync.py --mode up_to_date
+            git add src/data/pending-sync.json src/data/pending-sync.md
+            git commit -m "chore: reset pending sync status (no open PR)" || true
+            git push origin main
+            exit 0
+          fi
+
+          if [ "$MODE" = "dismiss" ]; then
+            gh pr close "$PR_NUM" --delete-branch --comment "Dismissed via SCRC Admin Sync Dashboard by ${ACTOR}."
+            python3 scripts/update_pending_sync.py --mode dismissed --actor "$ACTOR"
+            git add src/data/pending-sync.json src/data/pending-sync.md
+            git commit -m "chore: dismiss sync PR #$PR_NUM via Admin Sync Dashboard" || true
+            git push origin main
+            exit 0
+          fi
+
+          # Approve mode: check out PR branch, apply any checkbox exclusions, rebuild digest, then merge
+          git fetch origin auto/sync-publications
+          git checkout -B auto/sync-publications origin/auto/sync-publications
+
+          python3 - << 'PY'
+          import json, os, re
+
+          def parse_list(env_name):
+              raw = (os.environ.get(env_name) or "[]").strip()
+              try:
+                  val = json.loads(raw)
+                  if isinstance(val, list):
+                      return [str(x).strip() for x in val if str(x).strip()]
+              except Exception:
+                  pass
+              return [x.strip() for x in re.split(r"[,;\n]+", raw) if x.strip()]
+
+          def norm_text(s):
+              return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+
+          excl_dois = parse_list("EXCL_DOIS_JSON")
+          excl_grants = parse_list("EXCL_GRANTS_JSON")
+          excl_res = parse_list("EXCL_RES_JSON")
+          changed = False
+
+          if excl_res:
+              ig_path = "src/data/members-ignored.json"
+              ig = json.load(open(ig_path, encoding="utf-8")) if os.path.exists(ig_path) else {"ignoredOrcids": [], "ignoredNames": []}
+              for slug in excl_res:
+                  p = f"src/content/people/{slug}.md"
+                  name_val = slug.replace("-", " ").lower()
+                  if os.path.exists(p):
+                      txt = open(p, encoding="utf-8").read()
+                      nm = re.search(r'^name:\s*"?([^"\n]+)"?', txt, re.M)
+                      if nm:
+                          name_val = nm.group(1).strip().lower()
+                      om = re.search(r'^orcid:\s*"?([^"\n]+)"?', txt, re.M)
+                      if om and om.group(1).strip().lower() not in ig.get("ignoredOrcids", []):
+                          ig.setdefault("ignoredOrcids", []).append(om.group(1).strip().lower())
+                      os.remove(p)
+                      print(f"Excluded researcher file: {p}")
+                      changed = True
+                  if name_val not in ig.get("ignoredNames", []):
+                      ig.setdefault("ignoredNames", []).append(name_val)
+                      changed = True
+              json.dump(ig, open(ig_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+
+          if excl_dois:
+              ig_p_path = "src/data/publications-ignored.json"
+              ig_p = json.load(open(ig_p_path, encoding="utf-8")) if os.path.exists(ig_p_path) else {"ignoredDois": [], "ignoredTitles": []}
+              for d in excl_dois:
+                  if d not in ig_p.get("ignoredDois", []):
+                      ig_p.setdefault("ignoredDois", []).append(d)
+                      changed = True
+              json.dump(ig_p, open(ig_p_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+
+          if excl_grants:
+              ig_g_path = "src/data/grants-ignored.json"
+              ig_g = json.load(open(ig_g_path, encoding="utf-8")) if os.path.exists(ig_g_path) else {
+                  "description": "Grant titles listed here are excluded from researcher profile pages and will never be re-added by the automated grant sync.",
+                  "ignoredTitles": [],
+              }
+              excl_norms = {norm_text(t) for t in excl_grants if norm_text(t)}
+              for t in excl_grants:
+                  if t not in ig_g.get("ignoredTitles", []):
+                      ig_g.setdefault("ignoredTitles", []).append(t)
+                      changed = True
+              json.dump(ig_g, open(ig_g_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+
+              g_path = "src/data/grants.json"
+              grants = json.load(open(g_path, encoding="utf-8"))
+              kept_g = [g for g in grants if norm_text(g.get("title") or "") not in excl_norms]
+              if len(kept_g) != len(grants):
+                  print(f"Excluded {len(grants) - len(kept_g)} grant(s) from src/data/grants.json")
+                  json.dump(kept_g, open(g_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+                  changed = True
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"had_exclusions={'true' if changed else 'false'}\n")
+              out.write(f"excluded_summary=Excluded {len(excl_dois)} paper(s), {len(excl_grants)} grant(s), {len(excl_res)} researcher(s).\n")
+          PY
+
+          if [ -n "$(git status --porcelain)" ]; then
+            python3 scripts/apply_publication_exclusions.py || true
+            python3 scripts/enrich_publications.py || true
+            python3 scripts/generate_newsletter_digest.py --diff-ref origin/main
+            git add -A
+            git commit -m "chore: apply admin selections before publishing PR #$PR_NUM" || true
+            git push origin auto/sync-publications
+          fi
+
+          git checkout main
+          gh pr merge "$PR_NUM" --squash --delete-branch
+          git fetch origin main
+          git reset --hard origin/main
+          python3 scripts/update_pending_sync.py \
+            --mode approved \
+            --actor "$ACTOR"
+          git add src/data/pending-sync.json src/data/pending-sync.md
+          git commit -m "chore: mark sync PR #$PR_NUM approved & published via Admin Sync Dashboard" || true
+          git push origin main

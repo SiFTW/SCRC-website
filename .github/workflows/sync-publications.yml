@@ -104,7 +104,7 @@ jobs:
             PR_NUM=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
           fi
 
-          # Update Pages CMS preview file on main so non-GitHub administrators can review & approve in CMS
+          # Update Pages CMS & /admin-sync preview files on main
           git checkout main
           git fetch origin main
           git reset --hard origin/main
@@ -112,7 +112,24 @@ jobs:
             --mode pending \
             --summary-file /tmp/sync-summary.md \
             --pr-number "$PR_NUM" \
-            --preview-url "https://github.com/${{ github.repository }}/pull/${PR_NUM}"
-          git add src/data/pending-sync.md
-          git commit -m "chore: update Pages CMS preview for sync PR #$PR_NUM" || true
+            --pr-url "https://github.com/${{ github.repository }}/pull/${PR_NUM}" \
+            --base-ref main \
+            --head-ref "$BRANCH"
+          git add src/data/pending-sync.json src/data/pending-sync.md
+          git commit -m "chore: update sync preview for PR #$PR_NUM" || true
           git push origin main
+
+      - name: Update last checked timestamp when no new changes
+        if: steps.diff.outputs.changed == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          EXISTING_PR=$(gh pr list --head "auto/sync-publications" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$EXISTING_PR" ]; then
+            git config user.name "scrc-publications-bot"
+            git config user.email "actions@github.com"
+            python3 scripts/update_pending_sync.py --mode up_to_date
+            git add src/data/pending-sync.json src/data/pending-sync.md
+            git commit -m "chore: update last sync timestamp (up to date)" || true
+            git push origin main
+          fi

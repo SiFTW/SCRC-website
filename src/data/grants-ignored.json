@@ -1,0 +1,4 @@
+{
+  "description": "Grant titles listed here are excluded from researcher profile pages and will never be re-added by the automated grant sync.",
+  "ignoredTitles": []
+}

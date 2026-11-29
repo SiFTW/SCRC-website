@@ -459,6 +459,11 @@ content:
         type: string
         readonly: true
         description: "Open this link in your browser for step-by-step instructions."
+      - name: adminSyncUrl
+        label: Sync & Preview Dashboard URL (1-Click Updates & Checkboxes)
+        type: string
+        readonly: true
+        description: "Open this link to click 'Get Latest Updates', see live sync progress, check/uncheck items, and publish."
       - name: newsletterDigestUrl
         label: Curated.co Newsletter Digest URL
         type: string

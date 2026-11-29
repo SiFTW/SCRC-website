@@ -137,8 +137,8 @@ jobs:
           python3 scripts/update_pending_sync.py \
             --mode approved \
             --actor "${COMMIT_AUTHOR:-SCRC Administrator}"
-          git add src/data/pending-sync.md
-          git commit -m "chore: mark sync PR #$PR_NUM approved & published via Pages CMS"
+          git add src/data/pending-sync.json src/data/pending-sync.md
+          git commit -m "chore: mark sync PR #$PR_NUM approved & published via Pages CMS" || true
           git push origin main
 
       - name: Dismiss pending sync PR without publishing
@@ -155,8 +155,8 @@ jobs:
             gh pr close "$PR_NUM" --delete-branch --comment "Dismissed via Pages CMS."
           fi
           python3 scripts/update_pending_sync.py --mode dismissed
-          git add src/data/pending-sync.md
-          git commit -m "chore: dismiss pending sync PR via Pages CMS"
+          git add src/data/pending-sync.json src/data/pending-sync.md
+          git commit -m "chore: dismiss pending sync PR via Pages CMS" || true
           git push origin main
 
       - name: Run full publications, grants & newsletter sync now
@@ -208,15 +208,17 @@ jobs:
               --mode pending \
               --summary-file /tmp/sync-summary.md \
               --pr-number "$PR_NUM" \
-              --preview-url "https://github.com/${{ github.repository }}/pull/${PR_NUM}"
-            git add src/data/pending-sync.md
-            git commit -m "chore: update CMS sync preview for PR #$PR_NUM"
+              --pr-url "https://github.com/${{ github.repository }}/pull/${PR_NUM}" \
+              --base-ref main \
+              --head-ref "$BRANCH"
+            git add src/data/pending-sync.json src/data/pending-sync.md
+            git commit -m "chore: update CMS sync preview for PR #$PR_NUM" || true
             git push origin main
           else
             git checkout main
             git reset --hard origin/main
             python3 scripts/update_pending_sync.py --mode up_to_date
-            git add src/data/pending-sync.md
-            git commit -m "chore: no new sync updates found"
+            git add src/data/pending-sync.json src/data/pending-sync.md
+            git commit -m "chore: no new sync updates found" || true
             git push origin main
           fi

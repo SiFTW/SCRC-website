@@ -100,25 +100,16 @@ Every **Monday at 07:00 UTC**, an automated task (`Sync SCRC Publications & Disc
 - **Newly Discovered Researchers (`/people`):** Proposes new directory profile pages when a Sussex/BSMS/Brighton/NHS researcher publishes a cancer paper.
 - **Curated.co Newsletter Digest (`/newsletter-digest` & `newsletter/latest.md`):** Rebuilds the newsletter digest with all new papers, grants, website news, and follow-on funding since your last Curated.co issue.
 
-### Your Weekly 2-Minute Task: Preview & Approve Inside Pages CMS *(No GitHub Account Needed!)*
+### Your Weekly 2-Minute Task: One-Click Review & Approval (`/admin-sync`) *(No GitHub Account Needed!)*
 
-The automation never changes the live website without a human check. Every Monday it populates **Weekly Sync & PR Approval** inside Pages CMS for you to review:
+The automation never changes the live website without a human check. Open **[sussexcancer.org/admin-sync](https://sussexcancer.org/admin-sync)** (sign in with your shared SCRC admin passcode):
 
-1. Open **[app.pagescms.org](https://app.pagescms.org)** and click **Weekly Sync & PR Approval** in the left-hand menu.
-2. Check **Current Sync Status** and read the **Preview of Pending Publications, Grants & Researchers** at the bottom of the screen (listing every proposed new paper, grant, newly discovered researcher, and any follow-on funding alert).
-3. *(Optional)* If you want to skip a proposed researcher or paper before publishing, type their slug in **Exclude Researchers** (e.g. `john-smith`) or DOI in **Exclude Papers by DOI**. They will be skipped and permanently added to the ignore list.
-4. Change the **Action** dropdown to **`Approve & Publish Pending Updates`** (or **`Dismiss Pending Updates`** if you don't want to publish them) and click **Save** (top right).
-5. Wait ~1 minute — `/publications`, researcher profiles, `/funding`, and `/newsletter-digest` all update live automatically!
+1. Check the live status bar at the top — it shows **when the latest update ran** and whether a sync is currently running.
+2. Click **Get Latest Updates** anytime to run a fresh check right away (a live spinner shows progress and refreshes automatically once finished).
+3. Review every proposed **Publication**, **External Grant**, and **New Researcher** on screen — **uncheck any item** you don't want published (unchecked items are automatically excluded and permanently ignored on future syncs).
+4. Click **Approve & Publish Selected Updates** (or **Dismiss Without Publishing**). Everything goes live on `sussexcancer.org` in ~1 minute!
 
-### How to Run the Sync Immediately (Without Waiting for Monday)
-
-If you want fresh publications, grants, or a newly added news post pulled into the newsletter digest right away:
-
-1. Open **Pages CMS → Weekly Sync & PR Approval**.
-2. Change **Action** to **`Run Sync Now (Check for New Papers & Grants)`** and click **Save**.
-3. Wait ~2–3 minutes and refresh the page — any new updates will appear in the preview ready for you to approve!
-
-*(GitHub users can still also review/merge directly under **GitHub → Pull Requests** or trigger the workflow under **GitHub → Actions** if preferred.)*
+*(You can also view the summary inside Pages CMS under **Weekly Sync & PR Approval**, or in GitHub Pull Requests.)*
 
 ### How to Remove a Publication Manually
 

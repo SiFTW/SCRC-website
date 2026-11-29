@@ -1171,6 +1171,21 @@ def main():
     all_raw = elements_grants + nihr_grants + gtr_grants + oa_grants + orcid_grants
     final_grants = merge_grants(all_raw)
 
+    # Filter out grants manually excluded via src/data/grants-ignored.json
+    ignored_grants_path = os.path.join(os.path.dirname(GRANTS_PATH), "grants-ignored.json")
+    if os.path.exists(ignored_grants_path):
+        try:
+            ig_data = json.load(open(ignored_grants_path, encoding="utf-8"))
+            ig_norms = {normalize_title(t) for t in ig_data.get("ignoredTitles", []) if normalize_title(t)}
+            if ig_norms:
+                before_ig = len(final_grants)
+                final_grants = [g for g in final_grants if normalize_title(g.get("title") or "") not in ig_norms]
+                skipped_ig = before_ig - len(final_grants)
+                if skipped_ig:
+                    print(f"      Skipped {skipped_ig} manually ignored grants from grants-ignored.json.")
+        except Exception:
+            pass
+
     # Preserve discoveredDate for existing grants and stamp TODAY_ISO on newly discovered grants
     if os.path.exists(GRANTS_PATH):
         try:
