@@ -61,11 +61,11 @@ content:
         label: Start Date & Time (UTC ISO)
         type: string
         required: true
-        description: Example: 2026-12-03T10:00:00Z
+        description: "Example: 2026-12-03T10:00:00Z"
       - name: endDate
         label: End Date & Time (UTC ISO)
         type: string
-        description: Example: 2026-12-03T11:00:00Z
+        description: "Example: 2026-12-03T11:00:00Z"
       - name: location
         label: Location
         type: string
