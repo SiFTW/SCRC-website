@@ -3,8 +3,12 @@
 # to visually edit News, Events, Stories, People, and site data with zero code.
 
 media:
-  input: public/images/uploads
-  output: /images/uploads
+  input: public/images
+  output: /images
+
+settings:
+  content:
+    merge: true
 
 content:
   - name: news
