@@ -3270,7 +3270,7 @@
   },
   {
     "citation": "Langley, R. E., Gilbert, D. C., & Nankivell, M. (2026). Transdermal Estradiol Patches in Prostate Cancer. Reply. The New England journal of medicine, 395(5), 517-518.",
-    "title": "Transdermal Estradiol Patches in Prostate Cancer. Reply",
+    "title": "Transdermal Estradiol Patches in Prostate Cancer",
     "journal": "The New England journal of medicine",
     "year": 2026,
     "pubDate": "2026-07-01",
@@ -3279,19 +3279,8 @@
     "interests": [
       "Prostate Cancer"
     ],
-    "scrcAuthors": [
-      "duncan-gilbert"
-    ],
-    "authorLinks": [
-      {
-        "slug": "duncan-gilbert",
-        "name": "Duncan Gilbert",
-        "display": "Gilbert, D. C.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": false
-      }
-    ],
+    "scrcAuthors": [],
+    "authorLinks": [],
     "sussexLeadAuthor": false,
     "journalImpactScore": 97
   },
@@ -7196,17 +7185,17 @@
     ],
     "authorLinks": [
       {
-        "slug": "stephen-robinson",
-        "name": "Stephen Robinson",
-        "display": "Robinson, S.",
+        "slug": "kamarul-ahmad-zaki",
+        "name": "Kamarul Ahmad Zaki",
+        "display": "Zaki, K.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
       },
       {
-        "slug": "kamarul-ahmad-zaki",
-        "name": "Kamarul Ahmad Zaki",
-        "display": "Zaki, K.",
+        "slug": "stephen-robinson",
+        "name": "Stephen Robinson",
+        "display": "Robinson, S.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -13553,8 +13542,8 @@
       "Cancer Care"
     ],
     "scrcAuthors": [
-      "luke-hodgson",
-      "todd-leckie"
+      "todd-leckie",
+      "luke-hodgson"
     ],
     "authorLinks": [
       {
@@ -13645,11 +13634,19 @@
       "Structural Biology"
     ],
     "scrcAuthors": [
+      "andrew-mcgown",
       "barny-greenland",
-      "john-spencer",
-      "andrew-mcgown"
+      "john-spencer"
     ],
     "authorLinks": [
+      {
+        "slug": "barny-greenland",
+        "name": "Barny Greenland",
+        "display": "Greenland, B.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
       {
         "slug": "john-spencer",
         "name": "John Spencer",
@@ -13662,14 +13659,6 @@
         "slug": "andrew-mcgown",
         "name": "Andrew McGown",
         "display": "Mcgown, A.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "barny-greenland",
-        "name": "Barny Greenland",
-        "display": "Greenland, B.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -13720,42 +13709,18 @@
       "Biochemistry"
     ],
     "scrcAuthors": [
-      "timothy-chevassut",
-      "leandro-castellano",
-      "aaron-goff",
-      "benjamin-towler",
-      "megan-wagstaff",
       "erika-mancini",
-      "okan-sevim",
       "sarah-newbury",
       "hyun-park",
+      "okan-sevim",
+      "benjamin-towler",
+      "leandro-castellano",
+      "megan-wagstaff",
+      "timothy-chevassut",
+      "aaron-goff",
       "rhys-morgan"
     ],
     "authorLinks": [
-      {
-        "slug": "benjamin-towler",
-        "name": "Benjamin Towler",
-        "display": "Towler, B.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "sarah-newbury",
-        "name": "Sarah Newbury",
-        "display": "Newbury, S.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "erika-mancini",
-        "name": "Erika Mancini",
-        "display": "Mancini, E.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
       {
         "slug": "timothy-chevassut",
         "name": "Timothy Chevassut",
@@ -13765,33 +13730,9 @@
         "isSussex": true
       },
       {
-        "slug": "rhys-morgan",
-        "name": "Rhys Morgan",
-        "display": "Morgan, R.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "hyun-park",
-        "name": "Hyun Park",
-        "display": "Park, H.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "megan-wagstaff",
-        "name": "Megan Wagstaff",
-        "display": "Wagstaff, M.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "okan-sevim",
-        "name": "Okan Sevim",
-        "display": "Sevim, O.",
+        "slug": "leandro-castellano",
+        "name": "Leandro Castellano",
+        "display": "Castellano, L.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -13805,9 +13746,57 @@
         "isSussex": true
       },
       {
-        "slug": "leandro-castellano",
-        "name": "Leandro Castellano",
-        "display": "Castellano, L.",
+        "slug": "benjamin-towler",
+        "name": "Benjamin Towler",
+        "display": "Towler, B.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
+        "slug": "megan-wagstaff",
+        "name": "Megan Wagstaff",
+        "display": "Wagstaff, M.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
+        "slug": "erika-mancini",
+        "name": "Erika Mancini",
+        "display": "Mancini, E.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
+        "slug": "okan-sevim",
+        "name": "Okan Sevim",
+        "display": "Sevim, O.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
+        "slug": "sarah-newbury",
+        "name": "Sarah Newbury",
+        "display": "Newbury, S.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
+        "slug": "hyun-park",
+        "name": "Hyun Park",
+        "display": "Park, H.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
+        "slug": "rhys-morgan",
+        "name": "Rhys Morgan",
+        "display": "Morgan, R.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -13828,9 +13817,9 @@
       "Biochemistry"
     ],
     "scrcAuthors": [
-      "hyun-park",
+      "okan-sevim",
       "rhys-morgan",
-      "okan-sevim"
+      "hyun-park"
     ],
     "authorLinks": [
       {
@@ -13900,24 +13889,24 @@
       "Drug Discovery"
     ],
     "scrcAuthors": [
-      "john-spencer",
+      "damien-crepin",
       "andrew-mcgown",
       "claire-adcock",
-      "damien-crepin"
+      "john-spencer"
     ],
     "authorLinks": [
       {
-        "slug": "andrew-mcgown",
-        "name": "Andrew McGown",
-        "display": "Mcgown, A.",
+        "slug": "john-spencer",
+        "name": "John Spencer",
+        "display": "Spencer, J.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
       },
       {
-        "slug": "john-spencer",
-        "name": "John Spencer",
-        "display": "Spencer, J.",
+        "slug": "andrew-mcgown",
+        "name": "Andrew McGown",
+        "display": "Mcgown, A.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14018,8 +14007,8 @@
       "Drug Discovery"
     ],
     "scrcAuthors": [
-      "john-spencer",
-      "alexander-c-dixon"
+      "alexander-c-dixon",
+      "john-spencer"
     ],
     "authorLinks": [
       {
@@ -14148,17 +14137,17 @@
     ],
     "authorLinks": [
       {
-        "slug": "antony-oliver",
-        "name": "Antony Oliver",
-        "display": "Oliver, A.",
+        "slug": "laurence-pearl",
+        "name": "Laurence Pearl",
+        "display": "Pearl, L.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
       },
       {
-        "slug": "laurence-pearl",
-        "name": "Laurence Pearl",
-        "display": "Pearl, L.",
+        "slug": "antony-oliver",
+        "name": "Antony Oliver",
+        "display": "Oliver, A.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14183,19 +14172,11 @@
       "Microenvironment"
     ],
     "scrcAuthors": [
+      "william-jones",
       "georgios-giamas",
-      "mark-samuels",
-      "william-jones"
+      "mark-samuels"
     ],
     "authorLinks": [
-      {
-        "slug": "william-jones",
-        "name": "William Jones",
-        "display": "Jones, W.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
       {
         "slug": "georgios-giamas",
         "name": "Georgios Giamas",
@@ -14208,6 +14189,14 @@
         "slug": "mark-samuels",
         "name": "Mark Samuels",
         "display": "Samuels, M.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
+        "slug": "william-jones",
+        "name": "William Jones",
+        "display": "Jones, W.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14321,15 +14310,15 @@
       "Biochemistry"
     ],
     "scrcAuthors": [
-      "fabio-simoes",
       "andrea-pepper",
+      "fabio-simoes",
       "eleni-ladikou"
     ],
     "authorLinks": [
       {
-        "slug": "eleni-ladikou",
-        "name": "Eleni Ladikou",
-        "display": "Ladikou, E.",
+        "slug": "fabio-simoes",
+        "name": "Fabio Simoes",
+        "display": "Simoes, F.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14343,9 +14332,9 @@
         "isSussex": true
       },
       {
-        "slug": "fabio-simoes",
-        "name": "Fabio Simoes",
-        "display": "Simoes, F.",
+        "slug": "eleni-ladikou",
+        "name": "Eleni Ladikou",
+        "display": "Ladikou, E.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14458,9 +14447,9 @@
       "Patient Reported Outcomes"
     ],
     "scrcAuthors": [
-      "lesley-fallowfield",
+      "valerie-jenkins",
       "rachel-starkings",
-      "valerie-jenkins"
+      "lesley-fallowfield"
     ],
     "authorLinks": [
       {
@@ -14472,17 +14461,17 @@
         "isSussex": true
       },
       {
-        "slug": "valerie-jenkins",
-        "name": "Valerie Jenkins",
-        "display": "Jenkins, V.",
+        "slug": "rachel-starkings",
+        "name": "Rachel Starkings",
+        "display": "Starkings, R.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
       },
       {
-        "slug": "rachel-starkings",
-        "name": "Rachel Starkings",
-        "display": "Starkings, R.",
+        "slug": "valerie-jenkins",
+        "name": "Valerie Jenkins",
+        "display": "Jenkins, V.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14541,20 +14530,12 @@
       "Clinical Trials"
     ],
     "scrcAuthors": [
-      "melanie-flint",
+      "lusine-sevinyan",
       "peter-williams",
       "thumuluru-kavitha-madhuri",
-      "lusine-sevinyan"
+      "melanie-flint"
     ],
     "authorLinks": [
-      {
-        "slug": "peter-williams",
-        "name": "Peter Williams",
-        "display": "Williams, P.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
       {
         "slug": "melanie-flint",
         "name": "Melanie Flint",
@@ -14564,9 +14545,9 @@
         "isSussex": true
       },
       {
-        "slug": "lusine-sevinyan",
-        "name": "Lusine Sevinyan",
-        "display": "Sevinyan, L.",
+        "slug": "peter-williams",
+        "name": "Peter Williams",
+        "display": "Williams, P.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14575,6 +14556,14 @@
         "slug": "thumuluru-kavitha-madhuri",
         "name": "Thumuluru Kavitha Madhuri",
         "display": "Madhuri, T.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
+        "slug": "lusine-sevinyan",
+        "name": "Lusine Sevinyan",
+        "display": "Sevinyan, L.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14614,9 +14603,9 @@
       "Clinical Trials"
     ],
     "scrcAuthors": [
-      "lesley-fallowfield",
+      "rachel-starkings",
       "valerie-shilling",
-      "rachel-starkings"
+      "lesley-fallowfield"
     ],
     "authorLinks": [
       {
@@ -14681,8 +14670,8 @@
       "Biochemistry"
     ],
     "scrcAuthors": [
-      "melanie-flint",
-      "nicolas-stewart"
+      "nicolas-stewart",
+      "melanie-flint"
     ],
     "authorLinks": [
       {
@@ -14718,17 +14707,17 @@
       "Microenvironment"
     ],
     "scrcAuthors": [
-      "william-jones",
-      "georgios-giamas",
       "mark-samuels",
+      "viviana-vella",
       "stephen-robinson",
-      "viviana-vella"
+      "william-jones",
+      "georgios-giamas"
     ],
     "authorLinks": [
       {
-        "slug": "stephen-robinson",
-        "name": "Stephen Robinson",
-        "display": "Robinson, S.",
+        "slug": "william-jones",
+        "name": "William Jones",
+        "display": "Jones, W.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14742,25 +14731,25 @@
         "isSussex": true
       },
       {
-        "slug": "viviana-vella",
-        "name": "Viviana Vella",
-        "display": "Vella, V.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "william-jones",
-        "name": "William Jones",
-        "display": "Jones, W.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
         "slug": "mark-samuels",
         "name": "Mark Samuels",
         "display": "Samuels, M.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
+        "slug": "stephen-robinson",
+        "name": "Stephen Robinson",
+        "display": "Robinson, S.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
+        "slug": "viviana-vella",
+        "name": "Viviana Vella",
+        "display": "Vella, V.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14878,9 +14867,9 @@
       "Cancer Care"
     ],
     "scrcAuthors": [
+      "ollie-minton",
       "valerie-shilling",
-      "sally-wheelwright",
-      "ollie-minton"
+      "sally-wheelwright"
     ],
     "authorLinks": [
       {
@@ -14892,17 +14881,17 @@
         "isSussex": true
       },
       {
-        "slug": "ollie-minton",
-        "name": "Ollie Minton",
-        "display": "Minton, O.",
+        "slug": "sally-wheelwright",
+        "name": "Sally Wheelwright",
+        "display": "Wheelwright, S.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
       },
       {
-        "slug": "sally-wheelwright",
-        "name": "Sally Wheelwright",
-        "display": "Wheelwright, S.",
+        "slug": "ollie-minton",
+        "name": "Ollie Minton",
+        "display": "Minton, O.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14925,12 +14914,20 @@
       "Clinical Trials"
     ],
     "scrcAuthors": [
-      "helena-harder",
-      "lesley-fallowfield",
+      "rachel-starkings",
       "valerie-shilling",
-      "rachel-starkings"
+      "lesley-fallowfield",
+      "helena-harder"
     ],
     "authorLinks": [
+      {
+        "slug": "helena-harder",
+        "name": "Helena Harder",
+        "display": "Harder, H.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
       {
         "slug": "lesley-fallowfield",
         "name": "Lesley Fallowfield",
@@ -14951,14 +14948,6 @@
         "slug": "rachel-starkings",
         "name": "Rachel Starkings",
         "display": "Starkings, R.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "helena-harder",
-        "name": "Helena Harder",
-        "display": "Harder, H.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -15028,12 +15017,20 @@
       "Public Health"
     ],
     "scrcAuthors": [
-      "helena-harder",
-      "lesley-fallowfield",
+      "rachel-starkings",
       "valerie-shilling",
-      "rachel-starkings"
+      "lesley-fallowfield",
+      "helena-harder"
     ],
     "authorLinks": [
+      {
+        "slug": "helena-harder",
+        "name": "Helena Harder",
+        "display": "Harder, H.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
       {
         "slug": "lesley-fallowfield",
         "name": "Lesley Fallowfield",
@@ -15054,14 +15051,6 @@
         "slug": "rachel-starkings",
         "name": "Rachel Starkings",
         "display": "Starkings, R.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "helena-harder",
-        "name": "Helena Harder",
-        "display": "Harder, H.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -15217,24 +15206,16 @@
       "Patient Reported Outcomes"
     ],
     "scrcAuthors": [
-      "lesley-fallowfield",
-      "rachel-starkings",
+      "valerie-jenkins",
       "shirley-may",
-      "valerie-jenkins"
+      "rachel-starkings",
+      "lesley-fallowfield"
     ],
     "authorLinks": [
       {
         "slug": "lesley-fallowfield",
         "name": "Lesley Fallowfield",
         "display": "Fallowfield, L.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "valerie-jenkins",
-        "name": "Valerie Jenkins",
-        "display": "Jenkins, V.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -15251,6 +15232,14 @@
         "slug": "shirley-may",
         "name": "Shirley May",
         "display": "May, S.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
+        "slug": "valerie-jenkins",
+        "name": "Valerie Jenkins",
+        "display": "Jenkins, V.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -15272,22 +15261,22 @@
       "Computational"
     ],
     "scrcAuthors": [
-      "aimilia-vareli",
-      "simon-mitchell"
+      "simon-mitchell",
+      "aimilia-vareli"
     ],
     "authorLinks": [
       {
-        "slug": "simon-mitchell",
-        "name": "Simon Mitchell",
-        "display": "Mitchell, S.",
+        "slug": "aimilia-vareli",
+        "name": "Aimilia Vareli",
+        "display": "Vareli, A.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
       },
       {
-        "slug": "aimilia-vareli",
-        "name": "Aimilia Vareli",
-        "display": "Vareli, A.",
+        "slug": "simon-mitchell",
+        "name": "Simon Mitchell",
+        "display": "Mitchell, S.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -15366,19 +15355,11 @@
     ],
     "scrcAuthors": [
       "elizabeth-ford",
-      "anjum-memon",
+      "max-cooper",
       "imogen-rogers",
-      "max-cooper"
+      "anjum-memon"
     ],
     "authorLinks": [
-      {
-        "slug": "anjum-memon",
-        "name": "Anjum Memon",
-        "display": "Memon, A.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
       {
         "slug": "elizabeth-ford",
         "name": "Elizabeth Ford",
@@ -15388,9 +15369,9 @@
         "isSussex": true
       },
       {
-        "slug": "max-cooper",
-        "name": "Max Cooper",
-        "display": "Cooper, M.",
+        "slug": "anjum-memon",
+        "name": "Anjum Memon",
+        "display": "Memon, A.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -15399,6 +15380,14 @@
         "slug": "imogen-rogers",
         "name": "Imogen Rogers",
         "display": "Rogers, I.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
+        "slug": "max-cooper",
+        "name": "Max Cooper",
+        "display": "Cooper, M.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -15440,22 +15429,22 @@
       "Public Health"
     ],
     "scrcAuthors": [
-      "hyun-park",
-      "john-jones"
+      "john-jones",
+      "hyun-park"
     ],
     "authorLinks": [
       {
-        "slug": "john-jones",
-        "name": "John Jones",
-        "display": "Jones, J.",
+        "slug": "hyun-park",
+        "name": "Hyun Park",
+        "display": "Park, H.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
       },
       {
-        "slug": "hyun-park",
-        "name": "Hyun Park",
-        "display": "Park, H.",
+        "slug": "john-jones",
+        "name": "John Jones",
+        "display": "Jones, J.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true

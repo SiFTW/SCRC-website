@@ -359,6 +359,37 @@
     "endYear": 2029
   },
   {
+    "title": "miRNA–mRNA Networks as Targets for Novel Immunotherapy in Triple-Negative Breast Cancer",
+    "funder": "Action Against Cancer",
+    "funderRef": "",
+    "amount": null,
+    "currency": "GBP",
+    "startDate": "2026-02-01",
+    "endDate": "2027-01-31",
+    "active": true,
+    "investigators": [
+      {
+        "name": "Leandro Castellano",
+        "slug": "leandro-castellano"
+      },
+      {
+        "name": "Florian Kern"
+      }
+    ],
+    "scrcMembers": [
+      "leandro-castellano"
+    ],
+    "sources": [
+      {
+        "label": "Sussex Elements",
+        "url": "https://profiles.sussex.ac.uk/p437664-leandro-castellano/grants"
+      }
+    ],
+    "startYear": 2026,
+    "endYear": 2027,
+    "discoveredDate": "2026-11-29"
+  },
+  {
     "title": "Investigating Wnt-NF-κB crosstalk in aggressive lymphomas to guide targeted therapy",
     "funder": "",
     "funderRef": "",
@@ -642,6 +673,37 @@
     "endYear": 2030
   },
   {
+    "title": "Centromeric Recombination: friend or foe?",
+    "funder": "WELLCOME TRUST",
+    "funderRef": "307233/Z/23/Z",
+    "amount": 3200000,
+    "currency": "GBP",
+    "startDate": "2024-10-01",
+    "endDate": "2032-09-30",
+    "active": true,
+    "investigators": [
+      {
+        "name": "Evi Soutoglou",
+        "slug": "moycqpc26zye4abr8pevuvrs0dzyyp"
+      }
+    ],
+    "scrcMembers": [
+      "moycqpc26zye4abr8pevuvrs0dzyyp"
+    ],
+    "sources": [
+      {
+        "label": "Sussex Elements",
+        "url": "https://profiles.sussex.ac.uk/p447353-evi-soutoglou/grants"
+      },
+      {
+        "label": "OpenAlex",
+        "url": "https://wellcome.org/grant-funding/people-and-projects/grants-awarded?q=307233/Z/23/Z"
+      }
+    ],
+    "startYear": 2024,
+    "endYear": 2032
+  },
+  {
     "title": "Characterizing and targeting chemo resistant AML cells utilising a novel in vitro model of the bone marrow microenvironment.",
     "funder": "SUSSEX CANCER FUND FOR TREATMENT AND RESEARCH",
     "funderRef": "",
@@ -679,36 +741,36 @@
     "endYear": 2028
   },
   {
-    "title": "Centromeric Recombination: friend or foe?",
-    "funder": "WELLCOME TRUST",
-    "funderRef": "",
+    "title": "Development of LA1011 for high affinity binding to Hsp90 for use towards healthy ageing in patients showing Alzheimer's symptoms",
+    "funder": "Biotechnology and Biological Sciences Research Council",
+    "funderRef": "2916905",
     "amount": null,
     "currency": "GBP",
-    "startDate": "2024-10-01",
-    "endDate": "2032-09-30",
+    "startDate": "2024-09-30",
+    "endDate": "2028-09-29",
     "active": true,
-    "investigators": [
-      {
-        "name": "Evi Soutoglou",
-        "slug": "moycqpc26zye4abr8pevuvrs0dzyyp"
-      }
-    ],
+    "investigators": [],
     "scrcMembers": [
-      "moycqpc26zye4abr8pevuvrs0dzyyp"
+      "chrisostomos-prodromou"
     ],
     "sources": [
       {
+        "label": "UKRI Gateway to Research",
+        "url": "https://gtr.ukri.org/projects?ref=2916905"
+      },
+      {
         "label": "Sussex Elements",
-        "url": "https://profiles.sussex.ac.uk/p447353-evi-soutoglou/grants"
+        "url": "https://profiles.sussex.ac.uk/p265617-chrisostomos-prodromou/grants"
       }
     ],
     "startYear": 2024,
-    "endYear": 2032
+    "endYear": 2028,
+    "discoveredDate": "2026-11-29"
   },
   {
     "title": "B-cells within lymph nodes are exposed to cell-to-cell interactions, and mutliple cytokines.",
     "funder": "Biotechnology and Biological Sciences Research Council",
-    "funderRef": "",
+    "funderRef": "2916618",
     "amount": null,
     "currency": "GBP",
     "startDate": "2024-09-30",
@@ -719,6 +781,10 @@
       "simon-mitchell"
     ],
     "sources": [
+      {
+        "label": "UKRI Gateway to Research",
+        "url": "https://gtr.ukri.org/projects?ref=2916618"
+      },
       {
         "label": "Sussex Elements",
         "url": "https://profiles.sussex.ac.uk/p474229-simon-mitchell/grants"
@@ -850,9 +916,37 @@
     "endYear": 2029
   },
   {
+    "title": "The role of the stable enhancer RNA ERASER in Oestrogen Receptor positive Breast Cancer growth and resistance",
+    "funder": "ACTION AGAINST CANCER",
+    "funderRef": "",
+    "amount": null,
+    "currency": "GBP",
+    "startDate": "2023-10-01",
+    "endDate": "2027-03-31",
+    "active": true,
+    "investigators": [
+      {
+        "name": "Leandro Castellano",
+        "slug": "leandro-castellano"
+      }
+    ],
+    "scrcMembers": [
+      "leandro-castellano"
+    ],
+    "sources": [
+      {
+        "label": "Sussex Elements",
+        "url": "https://profiles.sussex.ac.uk/p437664-leandro-castellano/grants"
+      }
+    ],
+    "startYear": 2023,
+    "endYear": 2027,
+    "discoveredDate": "2026-11-29"
+  },
+  {
     "title": "Using AI and big data to identify a set of biologically validated drug targets for hard-to-treat cancers",
     "funder": "Biotechnology and Biological Sciences Research Council",
-    "funderRef": "",
+    "funderRef": "2886797",
     "amount": null,
     "currency": "GBP",
     "startDate": "2023-09-30",
@@ -864,6 +958,10 @@
     ],
     "sources": [
       {
+        "label": "UKRI Gateway to Research",
+        "url": "https://gtr.ukri.org/projects?ref=2886797"
+      },
+      {
         "label": "Sussex Elements",
         "url": "https://profiles.sussex.ac.uk/p140897-frances-pearl/grants"
       }
@@ -874,11 +972,11 @@
   {
     "title": "The shielding role of the nuclear periphery against the genetic and non-genetic consequences of DNA damage",
     "funder": "EPSRC-ENGINEERING & PHYSICAL SCIENCES RESEARCH COUNCIL",
-    "funderRef": "",
-    "amount": null,
+    "funderRef": "EP/Y027124/1",
+    "amount": 1835155,
     "currency": "GBP",
     "startDate": "2023-08-01",
-    "endDate": "2028-10-31",
+    "endDate": "2029-10-31",
     "active": true,
     "investigators": [
       {
@@ -891,12 +989,16 @@
     ],
     "sources": [
       {
+        "label": "UKRI Gateway to Research",
+        "url": "https://gtr.ukri.org/projects?ref=EP/Y027124/1"
+      },
+      {
         "label": "Sussex Elements",
         "url": "https://profiles.sussex.ac.uk/p447353-evi-soutoglou/grants"
       }
     ],
     "startYear": 2023,
-    "endYear": 2028
+    "endYear": 2029
   },
   {
     "title": "HeartRater:Clinical. Optimizing ADIE therapy for the treatment of anxiety in underserved populations. Follow up to Outline proposal (ref MR/X005755/1)",
@@ -1377,18 +1479,49 @@
     "endYear": 2025
   },
   {
+    "title": "Enhancing Drug Discovery: Revolutionising Permeability Predictions with Dynascreen",
+    "funder": "Innovate UK",
+    "funderRef": "",
+    "amount": null,
+    "currency": "GBP",
+    "startDate": "2025-01-01",
+    "endDate": "2025-03-31",
+    "active": false,
+    "investigators": [
+      {
+        "name": "Chandrasekhar Venkataraman",
+        "slug": "chandrasekhar-venkataraman"
+      }
+    ],
+    "scrcMembers": [
+      "chandrasekhar-venkataraman"
+    ],
+    "sources": [
+      {
+        "label": "Sussex Elements",
+        "url": "https://profiles.sussex.ac.uk/p203407-chandrasekhar-venkataraman/grants"
+      }
+    ],
+    "startYear": 2025,
+    "endYear": 2025,
+    "discoveredDate": "2026-11-29"
+  },
+  {
     "title": "Global involvement of microRNAs in pancreatic cancer immune escape – A potential therapeutic avenue",
-    "funder": "Pancreatic Cancer UK",
+    "funder": "PANCREATIC CANCER UK",
     "funderRef": "",
     "amount": 97309,
     "currency": "GBP",
     "startDate": "2024-12-01",
-    "endDate": "2025-11-01",
+    "endDate": "2026-04-01",
     "active": false,
     "investigators": [
       {
         "name": "Leandro Castellano",
         "slug": "leandro-castellano"
+      },
+      {
+        "name": "Florian Kern"
       }
     ],
     "scrcMembers": [
@@ -1396,12 +1529,16 @@
     ],
     "sources": [
       {
+        "label": "Sussex Elements",
+        "url": "https://profiles.sussex.ac.uk/p437664-leandro-castellano/grants"
+      },
+      {
         "label": "ORCID",
         "url": "https://orcid.org/0000-0002-3059-4829"
       }
     ],
     "startYear": 2024,
-    "endYear": 2025
+    "endYear": 2026
   },
   {
     "title": "Developing a BRAIN metastasis extracellular vesicle based liquid biopsy, BRAINCELL",
