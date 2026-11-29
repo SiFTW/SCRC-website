@@ -1,0 +1,106 @@
+name: Add Themed Meeting
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: "Pages CMS context & form inputs as JSON (auto-filled by Pages CMS)"
+        required: false
+        type: string
+      template:
+        description: "Meeting Group (only needed when running manually in GitHub Actions)"
+        required: false
+        type: choice
+        options:
+          - blood
+          - brain
+          - breast
+          - fatigue
+          - computational
+      date:
+        description: "Meeting Date (YYYY-MM-DD, e.g. 2027-01-14)"
+        required: false
+        type: string
+      start_time:
+        description: "Start Time in 24h UK time (leave blank for usual default)"
+        required: false
+        type: string
+      end_time:
+        description: "End Time in 24h UK time (leave blank for usual default)"
+        required: false
+        type: string
+      location:
+        description: "Location (leave blank for usual default)"
+        required: false
+        type: string
+      extra_notes:
+        description: "Extra Speaker / Agenda Details (optional)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  create-themed-meeting:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Create themed meeting Markdown file
+        id: create
+        env:
+          PAGES_PAYLOAD: ${{ inputs.payload }}
+          IN_TEMPLATE: ${{ inputs.template }}
+          IN_DATE: ${{ inputs.date }}
+          IN_START: ${{ inputs.start_time }}
+          IN_END: ${{ inputs.end_time }}
+          IN_LOCATION: ${{ inputs.location }}
+          IN_NOTES: ${{ inputs.extra_notes }}
+        run: |
+          python3 - << 'PY'
+          import json, os, subprocess, sys
+
+          payload_raw = (os.environ.get("PAGES_PAYLOAD") or "").strip()
+          inputs = {}
+          if payload_raw:
+              parsed = json.loads(payload_raw)
+              inputs = parsed.get("inputs") or {}
+
+          template = (inputs.get("template") or os.environ.get("IN_TEMPLATE") or "").strip()
+          date = (inputs.get("date") or os.environ.get("IN_DATE") or "").strip()
+          start_time = (inputs.get("start_time") or os.environ.get("IN_START") or "").strip()
+          end_time = (inputs.get("end_time") or os.environ.get("IN_END") or "").strip()
+          location = (inputs.get("location") or os.environ.get("IN_LOCATION") or "").strip()
+          extra_notes = (inputs.get("extra_notes") or os.environ.get("IN_NOTES") or "").strip()
+
+          if not template or not date:
+              print("ERROR: Both Meeting Group (template) and Meeting Date (date) are required.", file=sys.stderr)
+              sys.exit(1)
+
+          cmd = [
+              sys.executable,
+              "scripts/create_themed_event.py",
+              "--template", template,
+              "--date", date,
+              "--start-time", start_time,
+              "--end-time", end_time,
+              "--location", location,
+              "--extra-notes", extra_notes,
+          ]
+          subprocess.run(cmd, check=True)
+          PY
+
+      - name: Commit and push new event
+        run: |
+          git config user.name "scrc-events-bot"
+          git config user.email "actions@github.com"
+          git add "${{ steps.create.outputs.file_path }}"
+          git commit -m "Add themed meeting: ${{ steps.create.outputs.event_title }} (${{ steps.create.outputs.meeting_date }})"
+          git push

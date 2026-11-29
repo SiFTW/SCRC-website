@@ -67,26 +67,41 @@ jobs:
                   f"---\n\n{content}\n"
               )
           elif "content:event" in labels:
-              title = get("event title", f"Event {num}")
+              theme = get("research theme", "general").strip().lower()
+              tpl = {}
+              if os.path.exists("src/data/event-templates.json"):
+                  for t in json.load(open("src/data/event-templates.json", encoding="utf-8")):
+                      if t.get("key") == theme:
+                          tpl = t
+                          break
+              title = get("event title", "") or tpl.get("title") or f"Event {num}"
               start = get("start date", "2027-01-01T10:00:00Z")
               end = get("end date", start) or start
-              location = get("location", "")
-              theme = get("research theme", "general")
-              excerpt = get("short summary", "")
-              content = get("full event details", "")
-              slug = slugify(title)
-              tags = [theme] if theme and theme != "general" else []
+              location = get("location", "") or tpl.get("location", "")
+              excerpt = get("short summary", "") or tpl.get("excerpt", "")
+              content = get("full event details", "") or tpl.get("body", "")
+              image = tpl.get("image", "")
+              categories = tpl.get("categories", [])
+              tags = tpl.get("tags") or ([theme] if theme and theme != "general" else [])
+              date_prefix = start[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", start) else ""
+              slug = slugify(f"{date_prefix}-{title}" if date_prefix else title)
               out_path = f"src/content/events/{slug}.md"
-              md = (
-                  f"---\n"
-                  f"title: {json.dumps(title)}\n"
-                  f"startDate: {start}\n"
-                  f"endDate: {end}\n"
-                  f"location: {json.dumps(location)}\n"
-                  f"excerpt: {json.dumps(excerpt)}\n"
-                  f"tags: {json.dumps(tags)}\n"
-                  f"---\n\n{content}\n"
-              )
+              fm_lines = [
+                  "---",
+                  f"title: {json.dumps(title)}",
+                  f"startDate: {start}",
+                  f"endDate: {end}",
+                  f"location: {json.dumps(location)}",
+                  f"excerpt: {json.dumps(excerpt)}",
+                  "featured: false",
+              ]
+              if image:
+                  fm_lines.append(f"image: {json.dumps(image)}")
+              if categories:
+                  fm_lines.append(f"categories: {json.dumps(categories)}")
+              fm_lines.append(f"tags: {json.dumps(tags)}")
+              fm_lines.append("---")
+              md = "\n".join(fm_lines) + f"\n\n{content}\n"
           else:
               raise SystemExit("Issue does not have content:news or content:event label.")
 

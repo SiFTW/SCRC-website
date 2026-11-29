@@ -49,6 +49,41 @@ content:
     label: Events
     type: collection
     path: src/content/events
+    filename: "{year}-{month}-{day}-{primary}.md"
+    actions:
+      - name: add-themed-meeting
+        label: Add Themed Meeting
+        workflow: add-themed-meeting.yml
+        scope: collection
+        ref: current
+        fields:
+          - name: template
+            label: Meeting Group
+            type: select
+            required: true
+            default: blood
+            options:
+              - { label: "Sussex Blood Cancer Research (10:00-11:00 · BSMS)", value: blood }
+              - { label: "Sussex Brain Tumour Research (15:00-16:00 · JMS Kroto Room)", value: brain }
+              - { label: "SCRC Breast & Gynae (10:00-11:00 · BSMS)", value: breast }
+              - { label: "SCRC Fatigue Research (14:00-15:00 · Microsoft Teams)", value: fatigue }
+              - { label: "SCRC Computational Cancer Research (09:30-10:30 · BSMS)", value: computational }
+          - name: date
+            label: "Meeting Date (YYYY-MM-DD, e.g. 2027-01-14)"
+            type: text
+            required: true
+          - name: start_time
+            label: "Start Time (24h UK time, leave blank for usual time)"
+            type: text
+          - name: end_time
+            label: "End Time (24h UK time, leave blank for usual time)"
+            type: text
+          - name: location
+            label: "Location (leave blank for usual default)"
+            type: text
+          - name: extra_notes
+            label: "Extra Speaker / Agenda Details (optional)"
+            type: textarea
     view:
       fields: [title, startDate, location]
       primary: title
@@ -249,3 +284,54 @@ content:
       - name: extraLinkLabel
         label: Extra Link Text (optional)
         type: string
+
+  - name: event_templates
+    label: Event Templates (Themed Meetings)
+    type: file
+    path: src/data/event-templates.json
+    list: true
+    fields:
+      - name: key
+        label: Template Key (do not change)
+        type: string
+        required: true
+      - name: label
+        label: Group Name
+        type: string
+        required: true
+      - name: slugPrefix
+        label: URL Slug Prefix
+        type: string
+        required: true
+      - name: title
+        label: Default Event Title
+        type: string
+        required: true
+      - name: defaultStartTime
+        label: "Default Start Time (24h UK, e.g. 10:00)"
+        type: string
+        required: true
+      - name: defaultEndTime
+        label: "Default End Time (24h UK, e.g. 11:00)"
+        type: string
+        required: true
+      - name: location
+        label: Default Location
+        type: string
+      - name: image
+        label: Default Event Image
+        type: image
+      - name: excerpt
+        label: Default Short Summary
+        type: text
+      - name: categories
+        label: Default Categories
+        type: string
+        list: true
+      - name: tags
+        label: Default Theme Tags
+        type: string
+        list: true
+      - name: body
+        label: Default Description (HTML / Text)
+        type: text

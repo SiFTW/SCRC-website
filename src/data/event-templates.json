@@ -1,0 +1,72 @@
+[
+  {
+    "key": "blood",
+    "label": "Sussex Blood Cancer Research",
+    "slugPrefix": "scrc-blood-cancer-meeting",
+    "title": "Sussex Blood Cancer Research meeting",
+    "defaultStartTime": "10:00",
+    "defaultEndTime": "11:00",
+    "location": "Meeting Room, BSMS Medical Research Building, Brighton, England, BN1 9PS",
+    "image": "/images/events/f8f03fvwmae8t8j-d8bf50ce.jpg",
+    "excerpt": "Sussex Blood Cancer Research meets on the first Thursday of every month. These meetings discuss the latest innovations linking molecular and cell biology with new treatments for blood cancer. Sussex BCR is directed by Dr Rhys Morgan, and Prof Chris Pepper.",
+    "categories": ["themes"],
+    "tags": ["blood"],
+    "body": "<p>Sussex Blood Cancer Research meets on the first Thursday of every month. These meetings discuss the latest innovations linking molecular and cell biology with new treatments for blood cancer. Sussex BCR is directed by <a href=\"https://profiles.sussex.ac.uk/p455013-rhys-morgan\" target=\"_blank\">Dr Rhys Morgan</a>, and <a href=\"https://www.bsms.ac.uk/about/contact-us/staff/professor-chris-pepper.aspx\" target=\"_blank\">Prof Chris Pepper</a>.</p>"
+  },
+  {
+    "key": "brain",
+    "label": "Sussex Brain Tumour Research",
+    "slugPrefix": "scrc-brain-tumour-meeting",
+    "title": "Sussex Brain Tumour Research group meeting",
+    "defaultStartTime": "15:00",
+    "defaultEndTime": "16:00",
+    "location": "JMS Building, 2B4 Kroto Room, Brighton, England, BN1 9PX",
+    "image": "/images/events/btrg-9-c936cf8e.webp",
+    "excerpt": "Sussex Brain Tumour Research meets to discuss the latest brain tumour research. These meetings are organised by Dr Stephen Robinson.",
+    "categories": ["themes"],
+    "tags": ["brain"],
+    "body": "<p>Sussex Brain Tumour Research meets to discuss the latest brain tumour research.</p><p>These meetings are organised by <a href=\"https://www.uhsussex.nhs.uk/research-and-innovation/current-research/spotlight-sessions/dr-stephen-robinson/\" target=\"_blank\">Dr Stephen Robinson</a>.</p>"
+  },
+  {
+    "key": "breast",
+    "label": "SCRC Breast & Gynae",
+    "slugPrefix": "scrc-breast-gynae-meeting",
+    "title": "SCRC Breast & Gynae group meeting",
+    "defaultStartTime": "10:00",
+    "defaultEndTime": "11:00",
+    "location": "BSMS meeting room, Brighton, England, BN1 9PS",
+    "image": "/images/events/kls_000001_11854_1_t247_155028-d1f1f031.png",
+    "excerpt": "The SCRC Breast & Gynaecological Cancers Group meets every last Thursday of the month, in-person and on Teams led by Prof Melanie Flint.",
+    "categories": ["themes"],
+    "tags": ["BandG"],
+    "body": "<p>The SCRC Breast &amp; Gynaecological Cancers Group meets every last Thursday of the month, in-person and on Teams led by Prof <a href=\"https://research.brighton.ac.uk/en/persons/melanie-flint\" target=\"_blank\">Melanie Flint</a>.</p>"
+  },
+  {
+    "key": "fatigue",
+    "label": "SCRC Fatigue Research",
+    "slugPrefix": "scrc-fatigue-meeting",
+    "title": "SCRC Fatigue Research group meeting",
+    "defaultStartTime": "14:00",
+    "defaultEndTime": "15:00",
+    "location": "Microsoft Teams",
+    "image": "/images/events/whatsapp-image-2025-05-19-at-17-30-1-b76c0e66.jpeg",
+    "excerpt": "SCRC Fatigue Research meets regularly to discuss research on cancer-related fatigue. This group is led by Dr Sally Wheelwright.",
+    "categories": ["themes"],
+    "tags": ["fatigue"],
+    "body": "<p>SCRC Fatigue Research meets regularly to discuss research on cancer-related fatigue. This group is led by <a href=\"https://shore-c.sussex.ac.uk/staff-page.php?sid=4\" target=\"_blank\">Dr Sally Wheelwright</a>.</p>"
+  },
+  {
+    "key": "computational",
+    "label": "SCRC Computational Cancer Research",
+    "slugPrefix": "scrc-computational-meeting",
+    "title": "SCRC Computational Cancer Research group meeting",
+    "defaultStartTime": "09:30",
+    "defaultEndTime": "10:30",
+    "location": "BSMS meeting room, Brighton, England, BN1 9PS",
+    "image": "/images/events/genericbackground-copy-56dff83e.webp",
+    "excerpt": "SCRC Computational Cancer Research group meets regularly to discuss artificial intelligence, machine learning, systems biology, and other data-driven challenges in cancer research. This group is led by Dr Frances Pearl.",
+    "categories": ["themes"],
+    "tags": ["computational"],
+    "body": "<p>SCRC Computational Cancer Research group meets regularly to discuss artificial intelligence, machine learning, systems biology, and other data-driven challenges in cancer research. This group is led by <a href=\"https://profiles.sussex.ac.uk/p140897-frances-pearl\" target=\"_blank\">Dr Frances Pearl</a>.</p>"
+  }
+]

@@ -21,7 +21,19 @@ A plain-English guide to keeping the Sussex Cancer Research Centre website and C
 
 Events appear automatically on **[sussexcancer.org/events](https://sussexcancer.org/events)**. Upcoming events show at the top, and once an event's date passes it moves to **Past Events** automatically.
 
-### Easiest Method: Pages CMS (Visual Editor)
+### Fastest Way for Themed Meetings (Blood, Brain, Breast & Gynae, Fatigue, Computational)
+
+For regular SCRC themed group meetings, you don't need to re-type titles, descriptions, tags, or re-select images:
+
+1. Open **[app.pagescms.org](https://app.pagescms.org)** → select **`SiFTW/SCRC-website`** → click **Events** in the left-hand menu.
+2. Click the **Add Themed Meeting** button at the top of the Events page.
+3. Choose the **Meeting Group** from the dropdown (Blood, Brain, Breast & Gynae, Fatigue, or Computational) and enter the **Meeting Date** (e.g. `2027-01-14`).
+4. Leave **Start Time**, **End Time**, and **Location** blank to use that group's usual defaults — or type a new time (in normal 24-hour UK time; summer BST/GMT conversion happens automatically!) or room if changed. Optionally add speaker/agenda notes.
+5. Click **Run** — the complete event (including the group's default image, summary, description, and theme tag) is created automatically in ~15 seconds and appears on `sussexcancer.org/events` in ~1 minute. You can also open it in **Events** afterwards to tweak any detail.
+
+> **Tip:** If a group's regular room, usual time, image, or description ever changes permanently, you can update its defaults anytime in Pages CMS under **Event Templates (Themed Meetings)**.
+
+### Adding a Custom / One-Off Event in Pages CMS (Visual Editor)
 
 1. Open **[app.pagescms.org](https://app.pagescms.org)**, sign in with GitHub, and select **`SiFTW/SCRC-website`**.
 2. Click **Events** in the left-hand menu.
