@@ -1,7 +1,7 @@
 # SCRC Newsletter Digest — 29 November 2026
 
 > **Curated.co-ready Markdown** covering **all updates since Issue 21 (17 November 2026)**.  
-> Highlights: **3** follow-on awards · **0** website news items · **5** external grants · **5** publications (**5** highlights).  
+> Highlights: **3** follow-on awards · **0** website news items · **4** external grants · **5** publications (**5** highlights).  
 > Copy any individual section below straight into Curated.co, or use the interactive copy helper at [sussexcancer.org/newsletter-digest](https://sussexcancer.org/newsletter-digest).
 
 ---
@@ -38,8 +38,6 @@ Congratulations to SCRC researchers across Sussex who have recently secured new 
   **Action Against Cancer** · [Leandro Castellano](https://sussexcancer.org/directory/leandro-castellano) · Feb 2026 – Jan 2027 · [View on Sussex Elements](https://profiles.sussex.ac.uk/p437664-leandro-castellano/grants)
 - **Enhancing Drug Discovery: Revolutionising Permeability Predictions with Dynascreen**  
   **Innovate UK** · [Chandrasekhar Venkataraman](https://sussexcancer.org/directory/chandrasekhar-venkataraman) · Jan 2025 – Mar 2025 · [View on Sussex Elements](https://profiles.sussex.ac.uk/p203407-chandrasekhar-venkataraman/grants)
-- **Development of LA1011 for high affinity binding to Hsp90 for use towards healthy ageing in patients showing Alzheimer's symptoms**  
-  **Biotechnology and Biological Sciences Research Council** · [Chrisostomos Prodromou](https://sussexcancer.org/directory/chrisostomos-prodromou) · Sep 2024 – Sep 2028 · [View on UKRI Gateway to Research](https://gtr.ukri.org/projects?ref=2916905)
 - **The role of the stable enhancer RNA ERASER in Oestrogen Receptor positive Breast Cancer growth and resistance**  
   **Action Against Cancer** · [Leandro Castellano](https://sussexcancer.org/directory/leandro-castellano) · Oct 2023 – Mar 2027 · [View on Sussex Elements](https://profiles.sussex.ac.uk/p437664-leandro-castellano/grants)
 - **The Living With Metastatic Breast Cancer 3 (LIMBER3) study**  

@@ -741,33 +741,6 @@
     "endYear": 2028
   },
   {
-    "title": "Development of LA1011 for high affinity binding to Hsp90 for use towards healthy ageing in patients showing Alzheimer's symptoms",
-    "funder": "Biotechnology and Biological Sciences Research Council",
-    "funderRef": "2916905",
-    "amount": null,
-    "currency": "GBP",
-    "startDate": "2024-09-30",
-    "endDate": "2028-09-29",
-    "active": true,
-    "investigators": [],
-    "scrcMembers": [
-      "chrisostomos-prodromou"
-    ],
-    "sources": [
-      {
-        "label": "UKRI Gateway to Research",
-        "url": "https://gtr.ukri.org/projects?ref=2916905"
-      },
-      {
-        "label": "Sussex Elements",
-        "url": "https://profiles.sussex.ac.uk/p265617-chrisostomos-prodromou/grants"
-      }
-    ],
-    "startYear": 2024,
-    "endYear": 2028,
-    "discoveredDate": "2026-11-29"
-  },
-  {
     "title": "B-cells within lymph nodes are exposed to cell-to-cell interactions, and mutliple cytokines.",
     "funder": "Biotechnology and Biological Sciences Research Council",
     "funderRef": "2916618",
