@@ -2,17 +2,16 @@
 
 A plain-English guide to keeping the Sussex Cancer Research Centre website and Curated.co newsletter up to date — **no coding required**.
 
-> **How the website works in 2 sentences:** All content lives safely in GitHub (`SiFTW/SCRC-website`), and you can edit it visually through **Pages CMS** (similar to WordPress or Google Docs). Whenever you click **Save** (or merge a weekly update), the live website at **[sussexcancer.org](https://sussexcancer.org)** updates automatically in about **1 minute**.
+> **How the website works in 2 sentences:** All content lives safely in GitHub (`SiFTW/SCRC-website`), and you can edit everything visually through **Pages CMS** and approve weekly updates on **`/admin-sync`** — **no GitHub account required**. Whenever you click **Save** or **Approve & Publish**, the live website at **[sussexcancer.org](https://sussexcancer.org)** updates automatically in about **1 minute**.
 
 ---
 
 ## Essential Links to Bookmark
 
-- **Visual Website Editor (Pages CMS):** [app.pagescms.org](https://app.pagescms.org) *(sign in with your invited email address — no GitHub account required — or sign in with GitHub and select `SiFTW/SCRC-website`)*
-- **Newsletter Digest Copy Helper:** [sussexcancer.org/newsletter-digest](https://sussexcancer.org/newsletter-digest) *(unlisted page for administrators)*
+- **Visual Website Editor (Pages CMS):** [app.pagescms.org](https://app.pagescms.org) *(sign in with your invited email address — no GitHub account required — to add/edit Events, News, People, Stories, Jobs, and remove publications)*
+- **Sync & Preview Updates Dashboard:** [sussexcancer.org/admin-sync](https://sussexcancer.org/admin-sync) *(unlock with your shared SCRC admin passcode to click **Get Latest Updates**, check/uncheck new papers, grants, or researchers, and publish live in 1 click)*
+- **Newsletter Digest Copy Helper:** [sussexcancer.org/newsletter-digest](https://sussexcancer.org/newsletter-digest) *(1-click copy-ready Markdown for Curated.co)*
 - **Curated.co Newsletter:** [sussexcancer.curated.co](https://sussexcancer.curated.co/)
-- **Weekly Sync Pull Requests (Review & Merge):** [github.com/SiFTW/SCRC-website/pulls](https://github.com/SiFTW/SCRC-website/pulls)
-- **Run Sync Manually (GitHub Actions):** [github.com/SiFTW/SCRC-website/actions](https://github.com/SiFTW/SCRC-website/actions)
 - **Web Version of This Guide:** [sussexcancer.org/admin-guide](https://sussexcancer.org/admin-guide) *(printable)*
 
 ---
@@ -93,7 +92,7 @@ News posts appear on **[sussexcancer.org/news](https://sussexcancer.org/news)**,
 
 ### The Good News: This Runs Automatically Every Monday
 
-Every **Monday at 07:00 UTC**, an automated task (`Sync SCRC Publications & Discover Researchers`) checks public research databases and prepares a preview for you right inside **Pages CMS**:
+Every **Monday at 07:00 UTC**, an automated task (`Sync SCRC Publications & Discover Researchers`) checks public research databases and prepares a preview for you on **[sussexcancer.org/admin-sync](https://sussexcancer.org/admin-sync)**:
 
 - **Publications (`/publications`):** Finds new cancer-relevant papers from **Europe PMC** and **ORCID** for SCRC members and researchers affiliated with University of Sussex, BSMS, University of Brighton, and local NHS Trusts. Automatically updates **Featured Papers**, clickable SCRC author links, Research Interest filters, and the **Field-Weighted Citation Impact (FWCI)** subtitle.
 - **Recent Grants (on researcher profile pages):** Harvests active and 2024+ cancer-relevant grants (with £ amounts and external links where available) from **Sussex Elements**, **UKRI Gateway to Research**, **NIHR**, **OpenAlex**, and **ORCID**.
@@ -138,7 +137,7 @@ You no longer need to hunt through journals, grant portals, or recent news posts
 
 ### Step-by-Step: Copying Content into Curated.co
 
-1. *(Optional)* If you just published a new News article today and want it inside the digest immediately, run the **Sync** workflow in GitHub Actions (see Section 3) and merge the PR.
+1. *(Optional)* If you published a new News article today and want it inside the digest right away, open **[sussexcancer.org/admin-sync](https://sussexcancer.org/admin-sync)**, click **Get Latest Updates**, and click **Approve & Publish Selected Updates** once ready.
 2. Open the unlisted administrator page: **[sussexcancer.org/newsletter-digest](https://sussexcancer.org/newsletter-digest)**.
 3. Confirm the time window at the top:
    - By default, **Since Last Newsletter** is selected. The website automatically reads your Curated.co RSS feed (`sussexcancer.curated.co/issues.rss`) to detect the exact date of your last sent issue, so it shows **everything new since that issue** — and automatically omits follow-on grants or same-day news articles that were already sent.
@@ -163,16 +162,19 @@ You no longer need to hunt through journals, grant portals, or recent news posts
 
 ## Quick Routine Checklist
 
-- **Weekly (Mondays, ~2 mins):** Check **GitHub → Pull Requests** and merge the automated publications, grants & newsletter digest PR.
-- **Whenever there is news, an event, a vacancy, or a new member:** Add or edit it in **Pages CMS** (`app.pagescms.org`) and click **Save**.
-- **Before sending a Curated.co newsletter:** Open **`sussexcancer.org/newsletter-digest`**, copy the sections you want, paste into Curated.co, and send!
+- **Weekly (Mondays, ~2 mins):** Open **[sussexcancer.org/admin-sync](https://sussexcancer.org/admin-sync)**, review any newly found papers, grants, or researchers (uncheck anything you want to exclude), and click **Approve & Publish Selected Updates**.
+- **Whenever there is news, an event, a vacancy, or a new member:** Add or edit it in **Pages CMS** (`app.pagescms.org`) — using **Quick Add Themed Meeting** for regular group meetings — and click **Save**.
+- **Before sending a Curated.co newsletter:** Open **[sussexcancer.org/newsletter-digest](https://sussexcancer.org/newsletter-digest)**, copy the sections you want, paste into Curated.co, and send!
 
 ---
 
 ## Frequently Asked Questions
 
+**Do I need a GitHub account to keep the website up to date?**
+No! Everything — adding events (including 1-click themed meetings), publishing news, removing publications, fetching and approving weekly updates on `/admin-sync`, and copying the newsletter digest — works using just your invited **Pages CMS** email login and your shared SCRC admin passcode.
+
 **How long does it take for changes to appear on the live website?**
-Usually **30 to 60 seconds** after clicking **Save** in Pages CMS or **Merge pull request** in GitHub. Refresh the page if you don't see it immediately.
+Usually **30 to 60 seconds** after clicking **Save** in Pages CMS or **Approve & Publish** on `/admin-sync`. Refresh the page if you don't see it immediately.
 
 **What if I make a typo or mistake?**
 No need to worry — just open the item again in Pages CMS, fix it, and click **Save**. Every previous version is automatically kept in GitHub's history, so nothing can ever be permanently lost.

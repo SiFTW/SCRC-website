@@ -26,16 +26,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         >
           Open Pages CMS Editor ↗
         </a>
+        <a href="/admin-sync" class="btn btn--hero-outline">
+          Sync &amp; Preview Updates
+        </a>
         <a href="/newsletter-digest" class="btn btn--hero-outline">
           Open Newsletter Digest
-        </a>
-        <a
-          href="https://github.com/SiFTW/SCRC-website/pulls"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn--hero-outline"
-        >
-          Weekly Sync PRs ↗
         </a>
         <button type="button" onclick="window.print()" class="btn btn--hero-outline no-print">
           Print / Save PDF
@@ -51,9 +46,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <h2 style="margin-top:0; font-size:1.35rem;">How the website works (in 2 sentences)</h2>
         <p style="margin-bottom:0;">
           All website content lives safely in GitHub (<code>SiFTW/SCRC-website</code>), and you can
-          edit it visually through <strong>Pages CMS</strong> (just like WordPress or Google Docs).
-          Whenever you click <strong>Save</strong> — or merge a weekly automated sync — the live site
-          at <strong>sussexcancer.org</strong> updates automatically in about <strong>1 minute</strong>.
+          manage everything visually through <strong>Pages CMS</strong> and the{' '}
+          <a href="/admin-sync"><strong>/admin-sync</strong></a> dashboard —{' '}
+          <strong>no GitHub account required</strong>. Whenever you click <strong>Save</strong> or{' '}
+          <strong>Approve &amp; Publish</strong>, the live site at <strong>sussexcancer.org</strong>
+          updates automatically in about <strong>1 minute</strong>.
         </p>
       </div>
 
@@ -62,7 +59,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="bookmark-grid">
         <a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer" class="bookmark-card">
           <strong>Pages CMS (Visual Editor) ↗</strong>
-          <span>Add or edit Events, News, People, Stories, Jobs &amp; Banner. Sign in via your invited email (no GitHub account needed) or GitHub.</span>
+          <span>Add or edit Events (including 1-click Themed Meetings), News, People, Stories, Jobs, and remove publications. Sign in with your invited email.</span>
+        </a>
+        <a href="/admin-sync" class="bookmark-card">
+          <strong>Sync &amp; Preview Updates →</strong>
+          <span>Click <em>Get Latest Updates</em>, see live sync progress, check/uncheck proposed papers, grants &amp; researchers, and publish in 1 click.</span>
         </a>
         <a href="/newsletter-digest" class="bookmark-card">
           <strong>Newsletter Digest Helper →</strong>
@@ -71,18 +72,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <a href="https://sussexcancer.curated.co/" target="_blank" rel="noopener noreferrer" class="bookmark-card">
           <strong>Curated.co Newsletter ↗</strong>
           <span>Your newsletter platform where you paste the copied Markdown blocks and send issues.</span>
-        </a>
-        <a href="https://github.com/SiFTW/SCRC-website/pulls" target="_blank" rel="noopener noreferrer" class="bookmark-card">
-          <strong>GitHub Pull Requests ↗</strong>
-          <span>Review and merge Monday's automatic Publications, Grants &amp; Newsletter sync in 2 minutes.</span>
-        </a>
-        <a href="https://github.com/SiFTW/SCRC-website/actions" target="_blank" rel="noopener noreferrer" class="bookmark-card">
-          <strong>GitHub Actions (Manual Sync) ↗</strong>
-          <span>Trigger the Publications, Grants &amp; Newsletter sync immediately anytime without waiting for Monday.</span>
-        </a>
-        <a href="https://github.com/SiFTW/SCRC-website/blob/main/ADMIN-GUIDE.md" target="_blank" rel="noopener noreferrer" class="bookmark-card">
-          <strong>GitHub Copy of This Guide ↗</strong>
-          <span>Read or share <code>ADMIN-GUIDE.md</code> directly inside the GitHub repository.</span>
         </a>
       </div>
 
@@ -249,8 +238,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <h2>How to Update Publications, Grants &amp; Researcher Profiles</h2>
       <p>
         Publications, external grants, newly discovered researchers, and the newsletter digest are
-        <strong>collected automatically every Monday at 07:00 UTC</strong> and placed inside{' '}
-        <strong>Pages CMS</strong> for one-click review and approval — <strong>no GitHub account required</strong>.
+        <strong>collected automatically every Monday at 07:00 UTC</strong> and placed on your{' '}
+        <a href="/admin-sync"><strong>Sync &amp; Preview Dashboard (/admin-sync)</strong></a> for
+        one-click review and approval — <strong>no GitHub account required</strong>.
       </p>
 
       <div class="grid grid--2" style="margin:1.35rem 0;">
@@ -327,9 +317,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <ol class="step-list">
           <li>
             <em>(Optional)</em> If you published a brand-new News post today and want it inside the
-            digest right away, click <strong>Run workflow</strong> in{' '}
-            <a href="https://github.com/SiFTW/SCRC-website/actions" target="_blank" rel="noopener noreferrer">GitHub Actions ↗</a>{' '}
-            and merge the PR (otherwise Monday's automatic run picks it up).
+            digest right away, open <a href="/admin-sync"><strong>/admin-sync</strong></a>, click{' '}
+            <strong>Get Latest Updates</strong>, and approve the update once ready (otherwise Monday's
+            automatic run picks it up).
           </li>
           <li>
             Open the unlisted admin helper page: <a href="/newsletter-digest"><strong>sussexcancer.org/newsletter-digest</strong></a>.
@@ -398,15 +388,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="callout callout--mint">
           <h3>Every Monday (2 mins)</h3>
           <p style="margin:0; font-size:0.93rem;">
-            Check GitHub Pull Requests and merge the automatic publications, grants, and newsletter
-            digest sync.
+            Open <a href="/admin-sync"><strong>/admin-sync</strong></a>, uncheck any paper, grant, or
+            researcher you want to exclude, and click <strong>Approve &amp; Publish</strong>.
           </p>
         </div>
         <div class="callout">
           <h3>As Needed</h3>
           <p style="margin:0; font-size:0.93rem;">
-            Add Events, News, People, Stories, or Jobs visually in <strong>Pages CMS</strong> and
-            click Save.
+            Add Events (including 1-click Themed Meetings), News, People, Stories, or Jobs in{' '}
+            <strong>Pages CMS</strong> and click Save.
           </p>
         </div>
         <div class="callout">
@@ -420,11 +410,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       <div class="faq-list">
         <details class="alt-method" open>
+          <summary>Do I need a GitHub account to manage the website?</summary>
+          <div class="alt-method-body">
+            <strong>No!</strong> Everything — adding events (including 1-click themed meetings),
+            publishing news, removing publications, fetching and approving weekly updates on{' '}
+            <a href="/admin-sync">/admin-sync</a>, and copying the newsletter digest — works with
+            just your invited <strong>Pages CMS</strong> email login and your shared SCRC admin passcode.
+          </div>
+        </details>
+        <details class="alt-method">
           <summary>How long until my edit appears on sussexcancer.org?</summary>
           <div class="alt-method-body">
             Usually <strong>30 to 60 seconds</strong> after clicking <strong>Save</strong> in Pages CMS
-            or <strong>Merge pull request</strong> in GitHub. Refresh the page if you don't see it
-            straight away.
+            or <strong>Approve &amp; Publish</strong> on <a href="/admin-sync">/admin-sync</a>. Refresh
+            the page if you don't see it straight away.
           </div>
         </details>
         <details class="alt-method">

@@ -20,3 +20,11 @@ curatedUrl: "https://sussexcancer.curated.co/"
   <li><strong>Add a News article:</strong> Open <strong>News Articles</strong> → <strong>Add an entry</strong> → click <strong>Save</strong>. Mentioning any SCRC member's full name automatically links their profile.</li>
   <li><strong>Remove an existing publication manually:</strong> Open <strong>Remove Publications (Ignore List)</strong> → paste its DOI link or full title → click <strong>Save</strong>.</li>
 </ul>
+
+<h3>Simple Maintenance Routine (No GitHub Account Needed)</h3>
+
+<ul>
+  <li><strong>Weekly (Mondays, ~2 mins):</strong> Open <a href="https://sussexcancer.org/admin-sync" target="_blank">sussexcancer.org/admin-sync</a>, review any newly found papers, grants, or researchers (uncheck anything to exclude), and click <strong>Approve &amp; Publish Selected Updates</strong>.</li>
+  <li><strong>As needed:</strong> Add Events, News, People, Stories, or Jobs right here in Pages CMS and click <strong>Save</strong> (live in ~1 minute).</li>
+  <li><strong>Before each newsletter:</strong> Open <a href="https://sussexcancer.org/newsletter-digest" target="_blank">sussexcancer.org/newsletter-digest</a>, click <strong>Copy Markdown</strong> on the sections you want, and paste straight into Curated.co.</li>
+</ul>
