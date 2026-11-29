@@ -19,3 +19,9 @@ Thumbs.db
 # Python
 __pycache__/
 *.pyc
+
+# Cloudflare Wrangler local state & secrets
+.wrangler/
+.dev.vars
+.dev.vars.*
+
