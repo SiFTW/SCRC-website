@@ -137,6 +137,97 @@ content:
         label: Full Event Description
         type: rich-text
 
+  - name: quick_add_meeting
+    label: Quick Add Themed Meeting
+    type: file
+    path: src/data/quick-add-meeting.json
+    fields:
+      - name: lastResult
+        label: Status
+        type: string
+        readonly: true
+      - name: template
+        label: Meeting Group
+        type: select
+        required: true
+        default: blood
+        options:
+          values:
+            - { value: blood, label: "Sussex Blood Cancer Research (10:00–11:00 · BSMS)" }
+            - { value: brain, label: "Sussex Brain Tumour Research (15:00–16:00 · JMS Kroto Room)" }
+            - { value: breast, label: "SCRC Breast & Gynae (10:00–11:00 · BSMS)" }
+            - { value: fatigue, label: "SCRC Fatigue Research (14:00–15:00 · Microsoft Teams)" }
+            - { value: computational, label: "SCRC Computational Cancer Research (09:30–10:30 · BSMS)" }
+      - name: date
+        label: Meeting Date
+        type: string
+        description: "Format: YYYY-MM-DD (e.g. 2027-01-14)"
+      - name: startTime
+        label: Start Time (optional)
+        type: string
+        description: "24h UK time (e.g. 10:00). Leave blank to use this group's usual start time."
+      - name: endTime
+        label: End Time (optional)
+        type: string
+        description: "24h UK time (e.g. 11:00). Leave blank to use this group's usual end time."
+      - name: location
+        label: Location (optional)
+        type: string
+        description: "Leave blank to use this group's usual room or Teams link."
+      - name: extraNotes
+        label: Extra Speaker / Agenda Notes (optional)
+        type: text
+      - name: createEvent
+        label: Create Event on Save
+        type: boolean
+        default: false
+        description: "Turn ON and click Save (top right) to create the pre-filled themed meeting automatically."
+
+  - name: weekly_sync
+    label: Weekly Sync & PR Approval
+    type: file
+    path: src/data/pending-sync.md
+    fields:
+      - name: status
+        label: Current Sync Status
+        type: string
+        readonly: true
+      - name: lastUpdated
+        label: Last Updated
+        type: string
+        readonly: true
+      - name: prNumber
+        label: Pull Request
+        type: string
+        readonly: true
+      - name: previewUrl
+        label: Review Link
+        type: string
+        readonly: true
+      - name: action
+        label: Action (pick an option and click Save)
+        type: select
+        default: none
+        options:
+          values:
+            - { value: none, label: "None (Just Viewing)" }
+            - { value: approve, label: "Approve & Publish Pending Updates" }
+            - { value: run_sync, label: "Run Sync Now (Check for New Papers & Grants)" }
+            - { value: dismiss, label: "Dismiss Pending Updates (Do Not Publish)" }
+        description: "Choose an action above and click Save (top right). No GitHub account needed!"
+      - name: excludeResearchers
+        label: Optional — Exclude Researchers Before Approving
+        type: string
+        description: "Comma-separated researcher slugs to skip (e.g. john-smith). Leave blank to include all."
+      - name: excludeDois
+        label: Optional — Exclude Papers by DOI Before Approving
+        type: string
+        description: "Comma-separated DOIs to exclude. Leave blank to include all."
+      - name: body
+        label: Preview of Pending Publications, Grants & Researchers
+        type: rich-text
+        readonly: true
+
   - name: stories
     label: Lived Experience Stories
     type: collection

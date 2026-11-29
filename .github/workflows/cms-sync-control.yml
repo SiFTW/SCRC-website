@@ -1,0 +1,228 @@
+name: CMS Sync Review & Approval
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/data/pending-sync.md'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  handle-cms-action:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Parse requested action from src/data/pending-sync.md
+        id: parse
+        run: |
+          python3 - << 'PY'
+          import os, re, json
+
+          raw = open("src/data/pending-sync.md", encoding="utf-8").read()
+          m = re.match(r"^---\s*\n(.*?)\n---", raw, re.S)
+          fm = m.group(1) if m else ""
+
+          def get(key):
+              mm = re.search(rf"^{re.escape(key)}:\s*(.+)$", fm, re.M)
+              if not mm:
+                  return ""
+              val = mm.group(1).strip()
+              if (val.startswith('"') and val.endswith('"')) or (val.startswith("'") and val.endswith("'")):
+                  try:
+                      return json.loads(val) if val.startswith('"') else val[1:-1]
+                  except Exception:
+                      return val.strip("\"'")
+              return val
+
+          action = get("action").strip().lower()
+          excl_res = get("excludeResearchers").strip()
+          excl_dois = get("excludeDois").strip()
+          print(f"Detected CMS action={action!r}, excludeResearchers={excl_res!r}, excludeDois={excl_dois!r}")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"action={action}\n")
+              out.write(f"exclude_researchers={excl_res}\n")
+              out.write(f"exclude_dois={excl_dois}\n")
+          PY
+
+      - name: Set up Python
+        if: steps.parse.outputs.action != '' && steps.parse.outputs.action != 'none'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js
+        if: steps.parse.outputs.action == 'run_sync'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Approve & merge pending sync PR
+        if: steps.parse.outputs.action == 'approve'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXCLUDE_RESEARCHERS: ${{ steps.parse.outputs.exclude_researchers }}
+          EXCLUDE_DOIS: ${{ steps.parse.outputs.exclude_dois }}
+          COMMIT_AUTHOR: ${{ github.event.head_commit.author.name }}
+        run: |
+          set -e
+          git config user.name "scrc-publications-bot"
+          git config user.email "actions@github.com"
+
+          PR_NUM=$(gh pr list --head "auto/sync-publications" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$PR_NUM" ]; then
+            echo "No open auto/sync-publications PR found."
+            python3 scripts/update_pending_sync.py --mode up_to_date
+            git add src/data/pending-sync.md
+            git commit -m "chore: reset pending-sync status (no open sync PR)" || true
+            git push origin main
+            exit 0
+          fi
+
+          # Apply any optional exclusions requested in Pages CMS before merging
+          if [ -n "$EXCLUDE_RESEARCHERS" ] || [ -n "$EXCLUDE_DOIS" ]; then
+            git fetch origin auto/sync-publications
+            git checkout -B auto/sync-publications origin/auto/sync-publications
+            python3 - << 'PY'
+            import json, os, re
+
+            excl_r = [x.strip() for x in re.split(r"[,;\n]+", os.environ.get("EXCLUDE_RESEARCHERS", "")) if x.strip()]
+            excl_d = [x.strip().lower() for x in re.split(r"[,;\n]+", os.environ.get("EXCLUDE_DOIS", "")) if x.strip()]
+
+            if excl_r:
+                ig_path = "src/data/members-ignored.json"
+                ig = json.load(open(ig_path, encoding="utf-8")) if os.path.exists(ig_path) else {"names": [], "orcids": []}
+                if isinstance(ig, list):
+                    ig = {"names": ig, "orcids": []}
+                for slug in excl_r:
+                    p = f"src/content/people/{slug}.md"
+                    if os.path.exists(p):
+                        os.remove(p)
+                        print(f"Removed excluded researcher file: {p}")
+                    if slug not in ig.get("names", []):
+                        ig.setdefault("names", []).append(slug)
+                json.dump(ig, open(ig_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+
+            if excl_d:
+                pubs_path = "src/data/publications.json"
+                pubs = json.load(open(pubs_path, encoding="utf-8"))
+                kept = []
+                for pub in pubs:
+                    doi = (pub.get("doiUrl") or "").lower()
+                    if any(ed in doi for ed in excl_d):
+                        print(f"Removed excluded publication: {doi}")
+                        continue
+                    kept.append(pub)
+                json.dump(kept, open(pubs_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+
+                ig_p_path = "src/data/publications-ignored.json"
+                ig_p = json.load(open(ig_p_path, encoding="utf-8")) if os.path.exists(ig_p_path) else []
+                for ed in excl_d:
+                    if ed not in ig_p:
+                        ig_p.append(ed)
+                json.dump(ig_p, open(ig_p_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+            PY
+            python3 scripts/generate_newsletter_digest.py --diff-ref main
+            git add -A
+            git commit -m "chore: apply CMS exclusions before approving sync PR" || true
+            git push origin auto/sync-publications
+            git checkout main
+          fi
+
+          gh pr merge "$PR_NUM" --squash --delete-branch
+          git fetch origin main
+          git reset --hard origin/main
+          python3 scripts/update_pending_sync.py \
+            --mode approved \
+            --actor "${COMMIT_AUTHOR:-SCRC Administrator}"
+          git add src/data/pending-sync.md
+          git commit -m "chore: mark sync PR #$PR_NUM approved & published via Pages CMS"
+          git push origin main
+
+      - name: Dismiss pending sync PR without publishing
+        if: steps.parse.outputs.action == 'dismiss'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          git config user.name "scrc-publications-bot"
+          git config user.email "actions@github.com"
+
+          PR_NUM=$(gh pr list --head "auto/sync-publications" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$PR_NUM" ]; then
+            gh pr close "$PR_NUM" --delete-branch --comment "Dismissed via Pages CMS."
+          fi
+          python3 scripts/update_pending_sync.py --mode dismissed
+          git add src/data/pending-sync.md
+          git commit -m "chore: dismiss pending sync PR via Pages CMS"
+          git push origin main
+
+      - name: Run full publications, grants & newsletter sync now
+        if: steps.parse.outputs.action == 'run_sync'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: |
+          set -e
+          git config user.name "scrc-publications-bot"
+          git config user.email "actions@github.com"
+
+          python3 scripts/sync_publications.py \
+            --days 45 \
+            --summary-out /tmp/sync-summary.md
+          python3 scripts/enrich_publications.py
+          python3 scripts/sync_grants.py
+          python3 scripts/generate_newsletter_digest.py \
+            --diff-ref HEAD \
+            --append-pr-summary /tmp/sync-summary.md
+
+          if [ -n "$(git status --porcelain -- src/data/publications.json src/data/publication-metrics.json src/data/grants.json src/data/newsletter-digest.json src/content/people/ newsletter/)" ]; then
+            npm ci
+            npm run build
+
+            BRANCH="auto/sync-publications"
+            git checkout -B "$BRANCH"
+            git add src/data/publications.json src/data/publication-metrics.json src/data/grants.json src/data/newsletter-digest.json src/content/people/ newsletter/
+            git commit -m "chore: sync recent SCRC publications, grants, newsletter digest, and discovered researchers"
+            git push --force origin "$BRANCH"
+
+            EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+            if [ -n "$EXISTING_PR" ]; then
+              gh pr edit "$EXISTING_PR" --body-file /tmp/sync-summary.md
+              PR_NUM="$EXISTING_PR"
+            else
+              gh pr create \
+                --title "Sync new SCRC cancer publications & discovered researchers" \
+                --body-file /tmp/sync-summary.md \
+                --base main \
+                --head "$BRANCH"
+              PR_NUM=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+            fi
+
+            git checkout main
+            git reset --hard origin/main
+            python3 scripts/update_pending_sync.py \
+              --mode pending \
+              --summary-file /tmp/sync-summary.md \
+              --pr-number "$PR_NUM" \
+              --preview-url "https://github.com/${{ github.repository }}/pull/${PR_NUM}"
+            git add src/data/pending-sync.md
+            git commit -m "chore: update CMS sync preview for PR #$PR_NUM"
+            git push origin main
+          else
+            git checkout main
+            git reset --hard origin/main
+            python3 scripts/update_pending_sync.py --mode up_to_date
+            git add src/data/pending-sync.md
+            git commit -m "chore: no new sync updates found"
+            git push origin main
+          fi

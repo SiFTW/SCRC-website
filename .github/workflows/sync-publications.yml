@@ -93,11 +93,26 @@ jobs:
           EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
           if [ -n "$EXISTING_PR" ]; then
             gh pr edit "$EXISTING_PR" --body-file /tmp/sync-summary.md
-            echo "Updated existing PR #$EXISTING_PR"
+            PR_NUM="$EXISTING_PR"
+            echo "Updated existing PR #$PR_NUM"
           else
             gh pr create \
               --title "Sync new SCRC cancer publications & discovered researchers" \
               --body-file /tmp/sync-summary.md \
               --base main \
               --head "$BRANCH"
+            PR_NUM=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
           fi
+
+          # Update Pages CMS preview file on main so non-GitHub administrators can review & approve in CMS
+          git checkout main
+          git fetch origin main
+          git reset --hard origin/main
+          python3 scripts/update_pending_sync.py \
+            --mode pending \
+            --summary-file /tmp/sync-summary.md \
+            --pr-number "$PR_NUM" \
+            --preview-url "https://github.com/${{ github.repository }}/pull/${PR_NUM}"
+          git add src/data/pending-sync.md
+          git commit -m "chore: update Pages CMS preview for sync PR #$PR_NUM" || true
+          git push origin main

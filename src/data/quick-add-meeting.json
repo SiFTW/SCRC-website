@@ -1,0 +1,10 @@
+{
+  "template": "blood",
+  "date": "",
+  "startTime": "",
+  "endTime": "",
+  "location": "",
+  "extraNotes": "",
+  "createEvent": false,
+  "lastResult": "Ready — choose a Meeting Group, enter a Date (YYYY-MM-DD), turn on 'Create Event on Save', and click Save."
+}

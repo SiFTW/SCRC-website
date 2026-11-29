@@ -114,9 +114,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <ol class="step-list">
           <li>
             Open <a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer">app.pagescms.org</a>
-            → select <strong>SiFTW/SCRC-website</strong> → click <strong>Events</strong>.
+            and click <strong>Quick Add Themed Meeting</strong> in the left-hand sidebar.
+            <em>(Works with an email-only login — no GitHub account needed!)</em>
           </li>
-          <li>Click the <strong>Add Themed Meeting</strong> button at the top of the Events page.</li>
           <li>
             Choose the <strong>Meeting Group</strong> from the dropdown and enter the <strong>Meeting Date</strong>
             (e.g. <code>2027-01-14</code>).
@@ -127,8 +127,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             (GMT/BST conversion is automatic!). Optionally add speaker/agenda notes.
           </li>
           <li>
-            Click <strong>Run</strong> — the event is created automatically with the group's image,
-            summary, tags, and description in ~15 seconds and appears live in ~1 minute.
+            Turn ON <strong>Create Event on Save</strong> and click <strong>Save</strong> (top right).
+            The complete event (image, summary, tags, and description) is created in ~15 seconds and
+            appears live in ~1 minute.
           </li>
         </ol>
         <p style="margin:0.85rem 0 0; font-size:0.88rem; color:var(--scrc-muted);">
@@ -141,10 +142,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <h3>Adding a Custom / One-Off Event in Pages CMS</h3>
         <ol class="step-list">
           <li>
-            Open <a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer">app.pagescms.org</a>,
-            sign in with GitHub, and select <strong>SiFTW/SCRC-website</strong>.
+            Open <a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer">app.pagescms.org</a>
+            and click <strong>Events</strong> in the left-hand menu.
           </li>
-          <li>Click <strong>Events</strong> in the left-hand menu.</li>
           <li>Click <strong>Add an entry</strong> (or click an existing event to edit it).</li>
           <li>
             Fill in the fields:
@@ -249,8 +249,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <h2>How to Update Publications, Grants &amp; Researcher Profiles</h2>
       <p>
         Publications, external grants, newly discovered researchers, and the newsletter digest are
-        <strong>collected automatically every Monday at 07:00 UTC</strong> — you don't need to search
-        PubMed, Elements, or UKRI by hand.
+        <strong>collected automatically every Monday at 07:00 UTC</strong> and placed inside{' '}
+        <strong>Pages CMS</strong> for one-click review and approval — <strong>no GitHub account required</strong>.
       </p>
 
       <div class="grid grid--2" style="margin:1.35rem 0;">
@@ -264,15 +264,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </ul>
         </div>
         <div class="callout callout--mint">
-          <h3>Your Weekly 2-Minute Job</h3>
+          <h3>Your Weekly 2-Minute Job (In Pages CMS)</h3>
           <ol style="margin-bottom:0; padding-left:1.25rem;">
-            <li>Open <a href="https://github.com/SiFTW/SCRC-website/pulls" target="_blank" rel="noopener noreferrer">GitHub Pull Requests ↗</a> on Monday (or when notified).</li>
-            <li>Click the PR titled <strong>Sync new SCRC cancer publications &amp; discovered researchers</strong>.</li>
-            <li>Skim the list of new papers, grants, proposed researchers, and any follow-on funding alerts.</li>
-            <li>Click <strong>Merge pull request → Confirm merge</strong>.</li>
+            <li>Open <a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer">Pages CMS ↗</a> and click <strong>Weekly Sync &amp; PR Approval</strong>.</li>
+            <li>Read the formatted preview of all new papers, grants, researchers, and follow-on funding alerts.</li>
+            <li><em>(Optional)</em> Enter any researcher slug or paper DOI you want to exclude.</li>
+            <li>Change <strong>Action</strong> to <strong>Approve &amp; Publish Pending Updates</strong> and click <strong>Save</strong>.</li>
           </ol>
           <p style="margin-top:0.85rem; margin-bottom:0; font-size:0.9rem;">
-            Everything goes live across the website in ~1 minute!
+            Everything goes live across the website in ~1 minute — zero GitHub login needed!
           </p>
         </div>
       </div>
@@ -280,10 +280,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="guide-card">
         <h3>Running the Sync Immediately (Without Waiting for Monday)</h3>
         <ol class="step-list">
-          <li>Open <a href="https://github.com/SiFTW/SCRC-website/actions" target="_blank" rel="noopener noreferrer">GitHub Actions ↗</a>.</li>
-          <li>Click <strong>Sync SCRC Publications &amp; Discover Researchers</strong> in the left sidebar.</li>
-          <li>Click the <strong>Run workflow</strong> dropdown button (on the right) → click the green <strong>Run workflow</strong> button.</li>
-          <li>Wait ~2–3 minutes for the green tick, then open <a href="https://github.com/SiFTW/SCRC-website/pulls" target="_blank" rel="noopener noreferrer">Pull Requests ↗</a> and click <strong>Merge pull request</strong>.</li>
+          <li>Open <strong>Pages CMS → Weekly Sync &amp; PR Approval</strong>.</li>
+          <li>Change <strong>Action</strong> to <strong>Run Sync Now (Check for New Papers &amp; Grants)</strong> and click <strong>Save</strong>.</li>
+          <li>Wait ~2–3 minutes and refresh the page — any new updates will appear in the preview ready to approve.</li>
         </ol>
       </div>
 

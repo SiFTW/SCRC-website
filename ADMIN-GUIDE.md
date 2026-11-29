@@ -25,20 +25,19 @@ Events appear automatically on **[sussexcancer.org/events](https://sussexcancer.
 
 For regular SCRC themed group meetings, you don't need to re-type titles, descriptions, tags, or re-select images:
 
-1. Open **[app.pagescms.org](https://app.pagescms.org)** → select **`SiFTW/SCRC-website`** → click **Events** in the left-hand menu.
-2. Click the **Add Themed Meeting** button at the top of the Events page.
-3. Choose the **Meeting Group** from the dropdown (Blood, Brain, Breast & Gynae, Fatigue, or Computational) and enter the **Meeting Date** (e.g. `2027-01-14`).
-4. Leave **Start Time**, **End Time**, and **Location** blank to use that group's usual defaults — or type a new time (in normal 24-hour UK time; summer BST/GMT conversion happens automatically!) or room if changed. Optionally add speaker/agenda notes.
-5. Click **Run** — the complete event (including the group's default image, summary, description, and theme tag) is created automatically in ~15 seconds and appears on `sussexcancer.org/events` in ~1 minute. You can also open it in **Events** afterwards to tweak any detail.
+1. Open **[app.pagescms.org](https://app.pagescms.org)** and click **Quick Add Themed Meeting** in the left-hand menu. *(Works for all email-invited editors — no GitHub account required!)*
+2. Choose the **Meeting Group** from the dropdown (Blood, Brain, Breast & Gynae, Fatigue, or Computational) and enter the **Meeting Date** (e.g. `2027-01-14`).
+3. Leave **Start Time**, **End Time**, and **Location** blank to use that group's usual defaults — or type a new time (in normal 24-hour UK time; summer BST/GMT conversion happens automatically!) or room if changed. Optionally add speaker/agenda notes.
+4. Switch **Create Event on Save** to **On** and click **Save** (top right).
+5. Within ~15 seconds, the complete event (including the group's default image, summary, description, and theme tag) is created automatically and appears on `sussexcancer.org/events` in ~1 minute. You can also open it under **Events** afterwards to tweak any detail.
 
 > **Tip:** If a group's regular room, usual time, image, or description ever changes permanently, you can update its defaults anytime in Pages CMS under **Event Templates (Themed Meetings)**.
 
 ### Adding a Custom / One-Off Event in Pages CMS (Visual Editor)
 
-1. Open **[app.pagescms.org](https://app.pagescms.org)**, sign in with GitHub, and select **`SiFTW/SCRC-website`**.
-2. Click **Events** in the left-hand menu.
-3. Click **Add an entry** (to create a new event) or click an existing event to edit it.
-4. Fill in the form fields:
+1. Open **[app.pagescms.org](https://app.pagescms.org)** and click **Events** in the left-hand menu.
+2. Click **Add an entry** (to create a new event) or click an existing event to edit it.
+3. Fill in the form fields:
    - **Event Title:** e.g. `Blood Cancer Research Themed Meeting`
    - **Start Date & Time (UTC ISO):** Use the format `YYYY-MM-DDTHH:MM:00Z`
      - Example: `2027-02-10T10:00:00Z` means **10 February 2027 at 10:00 AM** (UTC/GMT).
@@ -52,7 +51,7 @@ For regular SCRC themed group meetings, you don't need to re-type titles, descri
    - **Event Image:** Upload a poster or photo directly from your computer.
    - **Theme Tags *(optional)*:** Add tags such as `blood`, `brain`, `fatigue`, `computational`, or `breast`.
    - **Full Event Description:** Write full details, agenda, speaker names, and links using the rich-text editor.
-5. Click **Save** (top right). Your event will appear on `sussexcancer.org/events` within ~1 minute.
+4. Click **Save** (top right). Your event will appear on `sussexcancer.org/events` within ~1 minute.
 
 ### Alternative Method: GitHub Event Form
 
@@ -94,34 +93,32 @@ News posts appear on **[sussexcancer.org/news](https://sussexcancer.org/news)**,
 
 ### The Good News: This Runs Automatically Every Monday
 
-Every **Monday at 07:00 UTC**, an automated task (`Sync SCRC Publications & Discover Researchers`) checks public research databases and prepares an update for you:
+Every **Monday at 07:00 UTC**, an automated task (`Sync SCRC Publications & Discover Researchers`) checks public research databases and prepares a preview for you right inside **Pages CMS**:
 
 - **Publications (`/publications`):** Finds new cancer-relevant papers from **Europe PMC** and **ORCID** for SCRC members and researchers affiliated with University of Sussex, BSMS, University of Brighton, and local NHS Trusts. Automatically updates **Featured Papers**, clickable SCRC author links, Research Interest filters, and the **Field-Weighted Citation Impact (FWCI)** subtitle.
 - **Recent Grants (on researcher profile pages):** Harvests active and 2024+ cancer-relevant grants (with £ amounts and external links where available) from **Sussex Elements**, **UKRI Gateway to Research**, **NIHR**, **OpenAlex**, and **ORCID**.
 - **Newly Discovered Researchers (`/people`):** Proposes new directory profile pages when a Sussex/BSMS/Brighton/NHS researcher publishes a cancer paper.
 - **Curated.co Newsletter Digest (`/newsletter-digest` & `newsletter/latest.md`):** Rebuilds the newsletter digest with all new papers, grants, website news, and follow-on funding since your last Curated.co issue.
 
-### Your Weekly 2-Minute Task: Review & Merge
+### Your Weekly 2-Minute Task: Preview & Approve Inside Pages CMS *(No GitHub Account Needed!)*
 
-The automation never changes the live website without a human check. Instead, it opens a **Pull Request** (a draft batch of updates) for you to approve:
+The automation never changes the live website without a human check. Every Monday it populates **Weekly Sync & PR Approval** inside Pages CMS for you to review:
 
-1. Open **[github.com/SiFTW/SCRC-website/pulls](https://github.com/SiFTW/SCRC-website/pulls)**.
-2. Click the Pull Request titled **`Sync new SCRC cancer publications & discovered researchers`**.
-3. Read the summary list in the description:
-   - Check the proposed new publications and newly discovered researchers.
-   - Check any **Action Needed** note flagging possible new follow-on funding to an SCRC pump-primed project.
-4. *(Optional)* If a proposed researcher shouldn't be added yet, click **Files changed**, find their file under `src/content/people/`, and delete it from the PR (or ask a maintainer to add them to `src/data/members-ignored.json` so they aren't suggested again).
-5. Click the green **Merge pull request** button → **Confirm merge**.
-6. Wait ~1 minute — `/publications`, researcher profiles, `/funding`, and `/newsletter-digest` are all updated live!
+1. Open **[app.pagescms.org](https://app.pagescms.org)** and click **Weekly Sync & PR Approval** in the left-hand menu.
+2. Check **Current Sync Status** and read the **Preview of Pending Publications, Grants & Researchers** at the bottom of the screen (listing every proposed new paper, grant, newly discovered researcher, and any follow-on funding alert).
+3. *(Optional)* If you want to skip a proposed researcher or paper before publishing, type their slug in **Exclude Researchers** (e.g. `john-smith`) or DOI in **Exclude Papers by DOI**. They will be skipped and permanently added to the ignore list.
+4. Change the **Action** dropdown to **`Approve & Publish Pending Updates`** (or **`Dismiss Pending Updates`** if you don't want to publish them) and click **Save** (top right).
+5. Wait ~1 minute — `/publications`, researcher profiles, `/funding`, and `/newsletter-digest` all update live automatically!
 
 ### How to Run the Sync Immediately (Without Waiting for Monday)
 
 If you want fresh publications, grants, or a newly added news post pulled into the newsletter digest right away:
 
-1. Open **[github.com/SiFTW/SCRC-website/actions](https://github.com/SiFTW/SCRC-website/actions)**.
-2. Click **Sync SCRC Publications & Discover Researchers** in the left sidebar.
-3. Click the **Run workflow** dropdown button (on the right) → click the green **Run workflow** button.
-4. Wait ~2–3 minutes for the green tick to appear, then go to **Pull Requests** and merge the PR as above.
+1. Open **Pages CMS → Weekly Sync & PR Approval**.
+2. Change **Action** to **`Run Sync Now (Check for New Papers & Grants)`** and click **Save**.
+3. Wait ~2–3 minutes and refresh the page — any new updates will appear in the preview ready for you to approve!
+
+*(GitHub users can still also review/merge directly under **GitHub → Pull Requests** or trigger the workflow under **GitHub → Actions** if preferred.)*
 
 ### Editing People Profiles & Adding ORCIDs
 
