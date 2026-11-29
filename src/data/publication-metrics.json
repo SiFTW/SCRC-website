@@ -2,11 +2,11 @@
   "sinceYear": 2024,
   "publicationCount": 539,
   "scoredPublicationCount": 449,
-  "fwci": 5.41,
-  "fwciDisplay": "5.41",
-  "multiplierDisplay": "5.4",
-  "totalCitations": 4635,
+  "fwci": 5.19,
+  "fwciDisplay": "5.19",
+  "multiplierDisplay": "5.2",
+  "totalCitations": 4660,
   "method": "OpenAlex Field-Weighted Citation Impact (FWCI)",
   "source": "OpenAlex",
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-29"
 }
