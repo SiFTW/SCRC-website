@@ -68,6 +68,7 @@ jobs:
             python3 scripts/update_pending_sync.py --mode up_to_date
             git add src/data/pending-sync.json src/data/pending-sync.md
             git commit -m "chore: reset pending sync status (no open PR)" || true
+            git pull --rebase origin main
             git push origin main
             exit 0
           fi
@@ -77,13 +78,79 @@ jobs:
             python3 scripts/update_pending_sync.py --mode dismissed --actor "$ACTOR"
             git add src/data/pending-sync.json src/data/pending-sync.md
             git commit -m "chore: dismiss sync PR #$PR_NUM via Admin Sync Dashboard" || true
+            git pull --rebase origin main
             git push origin main
             exit 0
           fi
 
-          # Approve mode: check out PR branch, apply any checkbox exclusions, rebuild digest, then merge
-          git fetch origin auto/sync-publications
+          # Approve mode: check out PR branch and bring it cleanly up to date with origin/main first
+          git fetch origin main auto/sync-publications
           git checkout -B auto/sync-publications origin/auto/sync-publications
+
+          if ! git merge origin/main --no-edit; then
+            echo "Resolving merge conflicts between auto/sync-publications and origin/main..."
+            python3 - << 'PY_MERGE'
+          import json, subprocess
+
+          def git_out(*args):
+              return subprocess.check_output(["git", *args], text=True)
+
+          def git_show_stage(stage, path):
+              try:
+                  return subprocess.check_output(["git", "show", f":{stage}:{path}"], text=True)
+              except subprocess.CalledProcessError:
+                  return None
+
+          def merge_json_lists(ours_raw, theirs_raw, list_keys):
+              ours = json.loads(ours_raw) if ours_raw else {}
+              theirs = json.loads(theirs_raw) if theirs_raw else {}
+              merged = dict(theirs)
+              for k, v in ours.items():
+                  if k not in list_keys and k not in merged:
+                      merged[k] = v
+              for k in list_keys:
+                  seen = []
+                  for src in (theirs.get(k) or [], ours.get(k) or []):
+                      for item in src:
+                          if item not in seen:
+                              seen.append(item)
+                  merged[k] = seen
+              return merged
+
+          IGNORE_FILES = {
+              "src/data/grants-ignored.json": ["ignoredTitles"],
+              "src/data/publications-ignored.json": ["ignoredDois", "ignoredTitles"],
+              "src/data/members-ignored.json": ["ignoredOrcids", "ignoredNames"],
+          }
+
+          conflicts = [
+              line.strip()
+              for line in git_out("diff", "--name-only", "--diff-filter=U").splitlines()
+              if line.strip()
+          ]
+          for path in conflicts:
+              if path in IGNORE_FILES:
+                  merged = merge_json_lists(
+                      git_show_stage(2, path),
+                      git_show_stage(3, path),
+                      IGNORE_FILES[path],
+                  )
+                  with open(path, "w", encoding="utf-8") as fh:
+                      json.dump(merged, fh, indent=2, ensure_ascii=False)
+                      fh.write("\n")
+                  subprocess.check_call(["git", "add", path])
+                  print(f"Union-merged ignore list: {path}")
+              elif path in ("src/data/grants.json", "src/data/publications.json") or path.startswith("src/content/people/"):
+                  subprocess.check_call(["git", "checkout", "--ours", "--", path])
+                  subprocess.check_call(["git", "add", path])
+                  print(f"Kept PR data version: {path}")
+              else:
+                  subprocess.check_call(["git", "checkout", "--theirs", "--", path])
+                  subprocess.check_call(["git", "add", path])
+                  print(f"Kept main version (will regenerate if derived): {path}")
+          PY_MERGE
+            git commit --no-edit
+          fi
 
           python3 - << 'PY'
           import json, os, re
@@ -126,7 +193,9 @@ jobs:
                   if name_val not in ig.get("ignoredNames", []):
                       ig.setdefault("ignoredNames", []).append(name_val)
                       changed = True
-              json.dump(ig, open(ig_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+              with open(ig_path, "w", encoding="utf-8") as fh:
+                  json.dump(ig, fh, indent=2, ensure_ascii=False)
+                  fh.write("\n")
 
           if excl_dois:
               ig_p_path = "src/data/publications-ignored.json"
@@ -135,27 +204,35 @@ jobs:
                   if d not in ig_p.get("ignoredDois", []):
                       ig_p.setdefault("ignoredDois", []).append(d)
                       changed = True
-              json.dump(ig_p, open(ig_p_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+              with open(ig_p_path, "w", encoding="utf-8") as fh:
+                  json.dump(ig_p, fh, indent=2, ensure_ascii=False)
+                  fh.write("\n")
 
+          # Always enforce grants-ignored.json against grants.json (covers new exclusions + merged main exclusions)
+          ig_g_path = "src/data/grants-ignored.json"
+          ig_g = json.load(open(ig_g_path, encoding="utf-8")) if os.path.exists(ig_g_path) else {
+              "description": "Grant titles listed here are excluded from researcher profile pages and will never be re-added by the automated grant sync.",
+              "ignoredTitles": [],
+          }
           if excl_grants:
-              ig_g_path = "src/data/grants-ignored.json"
-              ig_g = json.load(open(ig_g_path, encoding="utf-8")) if os.path.exists(ig_g_path) else {
-                  "description": "Grant titles listed here are excluded from researcher profile pages and will never be re-added by the automated grant sync.",
-                  "ignoredTitles": [],
-              }
-              excl_norms = {norm_text(t) for t in excl_grants if norm_text(t)}
               for t in excl_grants:
                   if t not in ig_g.get("ignoredTitles", []):
                       ig_g.setdefault("ignoredTitles", []).append(t)
                       changed = True
-              json.dump(ig_g, open(ig_g_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+              with open(ig_g_path, "w", encoding="utf-8") as fh:
+                  json.dump(ig_g, fh, indent=2, ensure_ascii=False)
+                  fh.write("\n")
 
+          all_ignored_grant_norms = {norm_text(t) for t in ig_g.get("ignoredTitles", []) if norm_text(t)}
+          if all_ignored_grant_norms:
               g_path = "src/data/grants.json"
               grants = json.load(open(g_path, encoding="utf-8"))
-              kept_g = [g for g in grants if norm_text(g.get("title") or "") not in excl_norms]
+              kept_g = [g for g in grants if norm_text(g.get("title") or "") not in all_ignored_grant_norms]
               if len(kept_g) != len(grants):
                   print(f"Excluded {len(grants) - len(kept_g)} grant(s) from src/data/grants.json")
-                  json.dump(kept_g, open(g_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+                  with open(g_path, "w", encoding="utf-8") as fh:
+                      json.dump(kept_g, fh, indent=2, ensure_ascii=False)
+                      fh.write("\n")
                   changed = True
 
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
@@ -163,14 +240,32 @@ jobs:
               out.write(f"excluded_summary=Excluded {len(excl_dois)} paper(s), {len(excl_grants)} grant(s), {len(excl_res)} researcher(s).\n")
           PY
 
-          if [ -n "$(git status --porcelain)" ]; then
-            python3 scripts/apply_publication_exclusions.py || true
+          # Enforce publication ignore list and refresh derived newsletter digest cleanly
+          python3 scripts/apply_publication_exclusions.py || true
+          if [ "$EXCL_DOIS_JSON" != "[]" ] || [ "$EXCL_RES_JSON" != "[]" ]; then
             python3 scripts/enrich_publications.py || true
-            python3 scripts/generate_newsletter_digest.py --diff-ref origin/main
+          fi
+          python3 scripts/generate_newsletter_digest.py --diff-ref origin/main
+
+          if [ -n "$(git status --porcelain)" ]; then
             git add -A
             git commit -m "chore: apply admin selections before publishing PR #$PR_NUM" || true
+          fi
+
+          # Always push if branch moved ahead of origin (e.g. merged origin/main or applied selections)
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/auto/sync-publications)" ]; then
             git push origin auto/sync-publications
           fi
+
+          # Wait briefly for GitHub to recompute PR mergeability after pushing
+          for i in $(seq 1 12); do
+            STATE=$(gh pr view "$PR_NUM" --json mergeable --jq '.mergeable // "UNKNOWN"')
+            echo "PR #$PR_NUM mergeable state (attempt $i): $STATE"
+            if [ "$STATE" = "MERGEABLE" ]; then
+              break
+            fi
+            sleep 2
+          done
 
           git checkout main
           gh pr merge "$PR_NUM" --squash --delete-branch
@@ -181,4 +276,5 @@ jobs:
             --actor "$ACTOR"
           git add src/data/pending-sync.json src/data/pending-sync.md
           git commit -m "chore: mark sync PR #$PR_NUM approved & published via Admin Sync Dashboard" || true
+          git pull --rebase origin main
           git push origin main

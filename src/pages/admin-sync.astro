@@ -575,6 +575,14 @@ import initialPending from '../data/pending-sync.json';
         $('empty-card').hidden = true;
       }
 
+      // Show error notice if last publish attempt failed while PR is still open
+      if (!isBusy && hasPending && state.latestApproveConclusion === 'failure') {
+        showFlash(
+          'The last publish attempt failed on GitHub Actions, so these updates have not been published yet. Click "Approve & Publish Selected Updates" to retry.',
+          'err'
+        );
+      }
+
       // Schedule live polling while busy
       if (pollTimer) clearTimeout(pollTimer);
       if (apiConfigured && passcode && isBusy) {
