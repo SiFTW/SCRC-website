@@ -1,6 +1,6 @@
 ---
 status: "Pending Approval (#1) — 0 papers, 4 grants, 0 researchers"
-lastUpdated: "2026-11-29 19:28 UTC"
+lastUpdated: "2026-11-29 19:35 UTC"
 prNumber: "#1"
 previewUrl: "https://github.com/SiFTW/SCRC-website/pull/1"
 action: "none"
