@@ -1,6 +1,13 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import featured from '../data/featured-people.json';
 import site from '../data/site.json';
+import { resolveFeaturedGroup } from '../lib/people';
+
+const allPeople = await getCollection('people');
+const bySlug = new Map(allPeople.map((p) => [p.id, p]));
+const livedExperience = resolveFeaturedGroup(featured.livedExperience, bySlug);
 ---
 
 <BaseLayout
@@ -26,7 +33,7 @@ import site from '../data/site.json';
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.25rem;">
             <a href="/lived-experience-stories" class="btn btn--primary">Lived Experience Stories</a>
-            <a href="/experts" class="btn btn--white">Experts by Experience</a>
+            <a href="/experts/" class="btn btn--white">Experts by Experience</a>
           </div>
         </div>
         <div class="split-media">
@@ -40,7 +47,48 @@ import site from '../data/site.json';
     </div>
   </section>
 
-  <section class="section section--white">
+  <section class="section section--white" id="experts-by-experience">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Lived Experience Panel</span>
+          <h2>Meet our Experts by Experience</h2>
+          <p>
+            Our Experts by Experience meet regularly to help shape centre management and guide our
+            priorities across Sussex.
+          </p>
+          <p>
+            They review grant applications and provide vital input into research projects at all
+            stages — from shaping early research ideas and study design through to helping share
+            findings with the wider community.
+          </p>
+          <a href="/experts/" class="btn btn--primary" style="margin-top:0.5rem;">
+            Meet our Experts by Experience →
+          </a>
+        </div>
+
+        <a href="/experts/" class="experts-mosaic" aria-label="Meet our Experts by Experience">
+          {livedExperience.map((person) => (
+            <div class="expert-tile">
+              <div class="expert-tile-photo">
+                {person.image ? (
+                  <img src={person.image} alt={person.name} loading="lazy" />
+                ) : (
+                  <span class="expert-tile-initials" aria-hidden="true">{person.initials}</span>
+                )}
+              </div>
+              <div class="expert-tile-meta">
+                <strong>{person.name}</strong>
+                <span>{person.role}</span>
+              </div>
+            </div>
+          ))}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
     <div class="container">
       <div class="split">
         <div class="split-media">
@@ -71,7 +119,7 @@ import site from '../data/site.json';
     </div>
   </section>
 
-  <section class="section section--soft">
+  <section class="section section--bright">
     <div class="container container--narrow" style="text-align:center;">
       <h2>The best cancer research happens in partnership with those impacted by cancer.</h2>
       <p class="lead">
@@ -84,3 +132,83 @@ import site from '../data/site.json';
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .experts-mosaic {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.9rem;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .expert-tile {
+    background: var(--scrc-soft);
+    border: 1px solid var(--scrc-border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  }
+
+  .experts-mosaic:hover .expert-tile {
+    border-color: rgba(0, 128, 128, 0.35);
+  }
+
+  .expert-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .expert-tile-photo {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--scrc-teal-deep) 0%, var(--scrc-teal) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .expert-tile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+  }
+
+  .expert-tile-initials {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--scrc-mint);
+    letter-spacing: 0.04em;
+  }
+
+  .expert-tile-meta {
+    padding: 0.55rem 0.65rem 0.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .expert-tile-meta strong {
+    font-size: 0.85rem;
+    line-height: 1.25;
+    color: var(--scrc-black);
+  }
+
+  .expert-tile-meta span {
+    font-size: 0.72rem;
+    line-height: 1.3;
+    color: var(--scrc-muted);
+  }
+
+  @media (max-width: 640px) {
+    .experts-mosaic {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
