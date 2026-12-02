@@ -2,6 +2,7 @@
 import site from '../data/site.json';
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isHome = currentPath === '/';
 ---
 
 {site.announcement.enabled && (
@@ -11,10 +12,12 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 )}
 
 <header class="site-header" id="top">
-  <div class="container header-inner">
-    <a href="/" class="header-logo" aria-label={site.siteName}>
-      <img src="/images/brand/scrc-logo.png" alt={site.siteName} width="180" height="50" />
-    </a>
+  <div class={`container header-inner${isHome ? ' header-inner--home' : ''}`}>
+    {!isHome && (
+      <a href="/" class="header-logo" aria-label={site.siteName}>
+        <img src="/images/brand/scrc-logo.png" alt={site.siteName} width="180" height="50" />
+      </a>
+    )}
 
     <nav class="header-nav" aria-label="Primary navigation">
       {site.navigation.map((item) => (
@@ -52,7 +55,6 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     </nav>
 
     <div class="header-actions">
-      <a href="/#involved" class="btn btn--primary btn--sm btn-desktop-only">Get Involved</a>
       <button
         type="button"
         class="mobile-menu-btn"

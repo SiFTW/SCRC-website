@@ -9,7 +9,7 @@
     "membersInterest": "Blood Cancers",
     "eventsTheme": "blood",
     "leadName": "Dr Rhys Morgan",
-    "leadUrl": "https://profiles.sussex.ac.uk/p455013-rhys-morgan"
+    "leadUrl": "/directory/rhys-morgan"
   },
   {
     "title": "Patient-reported outcome measures",
@@ -21,7 +21,7 @@
     "membersInterest": "Patient Reported Outcomes",
     "eventsTheme": "",
     "leadName": "Prof Dame Lesley Fallowfield",
-    "leadUrl": "https://shore-c.sussex.ac.uk/staff-page.php?sid=1"
+    "leadUrl": "/directory/lesley-fallowfield"
   },
   {
     "title": "Genome Damage and Stability Centre",
@@ -33,7 +33,7 @@
     "membersInterest": "Genome Damage",
     "eventsTheme": "",
     "leadName": "Prof Tony Carr",
-    "leadUrl": "https://profiles.sussex.ac.uk/p19644-tony-carr"
+    "leadUrl": "/directory/tony-carr"
   },
   {
     "title": "Sussex Brain Tumour Research",
@@ -45,7 +45,7 @@
     "membersInterest": "Brain Cancer",
     "eventsTheme": "brain",
     "leadName": "Dr Stephen Robinson",
-    "leadUrl": "https://www.uhsussex.nhs.uk/research-and-innovation/current-research/spotlight-sessions/dr-stephen-robinson/"
+    "leadUrl": "/directory/stephen-robinson"
   },
   {
     "title": "Fatigue Research",
@@ -57,7 +57,7 @@
     "membersInterest": "Fatigue",
     "eventsTheme": "fatigue",
     "leadName": "Dr Sally Wheelwright",
-    "leadUrl": "https://shore-c.sussex.ac.uk/staff-page.php?sid=4"
+    "leadUrl": "/directory/sally-wheelwright"
   },
   {
     "title": "Breast and Gynaecological Cancer Research",
@@ -69,7 +69,7 @@
     "membersInterest": "Breast and Gynae",
     "eventsTheme": "breast",
     "leadName": "Prof Melanie Flint",
-    "leadUrl": "https://research.brighton.ac.uk/en/persons/melanie-flint"
+    "leadUrl": "/directory/melanie-flint"
   },
   {
     "title": "Computational Cancer Research",
@@ -81,6 +81,6 @@
     "membersInterest": "Computational",
     "eventsTheme": "computational",
     "leadName": "Dr Frances Pearl",
-    "leadUrl": "https://profiles.sussex.ac.uk/p140897-frances-pearl"
+    "leadUrl": "/directory/frances-pearl"
   }
 ]

@@ -25,6 +25,24 @@ function formatDate(d: Date) {
       <p class="lead">
         Research breakthroughs, funding calls, awards, and community updates from across Sussex.
       </p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.35rem;">
+        <a
+          href={site.externalLinks.newsletterArchive}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--mint"
+        >
+          Subscribe to our Newsletter ↗
+        </a>
+        <a
+          href={site.externalLinks.joinFormUrl}
+          target={site.externalLinks.joinFormUrl.startsWith('http') ? '_blank' : undefined}
+          rel={site.externalLinks.joinFormUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+          class="btn btn--white"
+        >
+          Join the SCRC{site.externalLinks.joinFormUrl.startsWith('http') ? ' ↗' : ''}
+        </a>
+      </div>
     </div>
   </section>
 

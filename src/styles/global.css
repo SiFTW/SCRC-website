@@ -212,6 +212,16 @@ strong, b {
   min-height: 78px;
 }
 
+.header-inner--home {
+  justify-content: center;
+}
+
+@media (max-width: 960px) {
+  .header-inner--home {
+    justify-content: flex-end;
+  }
+}
+
 .header-logo {
   display: inline-flex;
   align-items: center;

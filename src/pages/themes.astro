@@ -30,7 +30,13 @@ import themes from '../data/themes.json';
             <p class="lead" style="margin-bottom:1.25rem;">{theme.description}</p>
             <p style="font-size:0.95rem; margin-bottom:1.5rem;">
               <strong>Theme Lead:</strong>{' '}
-              <a href={theme.leadUrl} target="_blank" rel="noopener noreferrer">{theme.leadName}</a>
+              <a
+                href={theme.leadUrl}
+                target={theme.leadUrl.startsWith('http') ? '_blank' : undefined}
+                rel={theme.leadUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+              >
+                {theme.leadName}
+              </a>
             </p>
             <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
               {theme.websiteUrl && (

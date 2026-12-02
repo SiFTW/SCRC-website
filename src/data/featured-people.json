@@ -55,6 +55,11 @@
   ],
   "management": [
     {
+      "slug": "beatrice-ramunno",
+      "name": "Beatrice Ramunno",
+      "role": "Centre Administrator"
+    },
+    {
       "slug": "frances-pearl",
       "name": "Frances Pearl",
       "role": "Computational Cancer Research Lead"
