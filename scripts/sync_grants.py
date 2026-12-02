@@ -1171,6 +1171,24 @@ def main():
     all_raw = elements_grants + nihr_grants + gtr_grants + oa_grants + orcid_grants
     final_grants = merge_grants(all_raw)
 
+    # Preserve manually curated grants (e.g. University of Brighton / NHS grants not in public feeds)
+    if os.path.exists(GRANTS_PATH):
+        try:
+            prev_for_manual = json.load(open(GRANTS_PATH, encoding="utf-8"))
+        except Exception:
+            prev_for_manual = []
+        existing_titles = {normalize_title(g.get("title") or "") for g in final_grants}
+        preserved_manual = 0
+        for pg in prev_for_manual:
+            if pg.get("manual"):
+                nt = normalize_title(pg.get("title") or "")
+                if nt and nt not in existing_titles:
+                    final_grants.append(pg)
+                    existing_titles.add(nt)
+                    preserved_manual += 1
+        if preserved_manual:
+            print(f"      Preserved {preserved_manual} manually added grant(s) from existing grants.json.")
+
     # Filter out grants manually excluded via src/data/grants-ignored.json
     ignored_grants_path = os.path.join(os.path.dirname(GRANTS_PATH), "grants-ignored.json")
     if os.path.exists(ignored_grants_path):

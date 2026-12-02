@@ -1890,5 +1890,71 @@
     ],
     "startYear": 2023,
     "endYear": 2026
+  },
+  {
+    "title": "Corcept - 3 year continuation",
+    "funder": "Corcept Therapeutics",
+    "funderRef": "",
+    "amount": null,
+    "currency": "GBP",
+    "startDate": "",
+    "endDate": "",
+    "active": true,
+    "manual": true,
+    "investigators": [
+      {
+        "name": "Melanie Flint",
+        "slug": "melanie-flint",
+        "role": "PI"
+      },
+      {
+        "name": "N. Heidari",
+        "role": "PI"
+      },
+      {
+        "name": "G. Rajendran",
+        "role": "PI"
+      }
+    ],
+    "scrcMembers": [
+      "melanie-flint"
+    ],
+    "sources": [
+      {
+        "label": "University of Brighton",
+        "url": "https://research.brighton.ac.uk/en/persons/melanie-flint/projects/"
+      }
+    ],
+    "startYear": null,
+    "endYear": null
+  },
+  {
+    "title": "Glucocorticoid Receptor Modulation in Gynaecological Cancers",
+    "funder": "Corcept Therapeutics",
+    "funderRef": "",
+    "amount": null,
+    "currency": "GBP",
+    "startDate": "",
+    "endDate": "",
+    "active": true,
+    "manual": true,
+    "investigators": [
+      {
+        "name": "Melanie Flint",
+        "slug": "melanie-flint",
+        "role": "PI"
+      }
+    ],
+    "scrcMembers": [
+      "melanie-flint"
+    ],
+    "sources": [
+      {
+        "label": "University of Brighton",
+        "url": "https://research.brighton.ac.uk/en/persons/melanie-flint/projects/"
+      }
+    ],
+    "startYear": null,
+    "endYear": null
   }
 ]
