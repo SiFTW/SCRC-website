@@ -224,7 +224,7 @@ def load_member_lookup(people_dir: str):
     }
 
 
-def match_author_obj(author_dict: dict, lookup: dict):
+def match_author_obj(author_dict: dict, lookup: dict, is_sussex: bool = False):
     orcid = ""
     aid = author_dict.get("authorId") or {}
     if aid.get("type") == "ORCID" and aid.get("value"):
@@ -239,9 +239,14 @@ def match_author_obj(author_dict: dict, lookup: dict):
         last_tok = re.split(r"[\s-]+", last)[-1]
         if len(first_tok) > 1 and f"{first_tok} {last_tok}" in lookup["by_name"]:
             return lookup["by_name"][f"{first_tok} {last_tok}"]
-        cands = lookup["by_surname_initial"].get(f"{last_tok}:{first_tok[:1]}") or []
-        if len(cands) == 1:
-            return cands[0]
+        # Only fall back to surname + first initial if the author is affiliated with Sussex/BSMS/Brighton/NHS
+        # (and if a full first name is present, require a prefix match such as Tim/Timothy)
+        if is_sussex:
+            cands = lookup["by_surname_initial"].get(f"{last_tok}:{first_tok[:1]}") or []
+            if len(cands) == 1:
+                cand = cands[0]
+                if len(first_tok) == 1 or cand["first"].startswith(first_tok) or first_tok.startswith(cand["first"]):
+                    return cand
     return None
 
 
@@ -268,7 +273,7 @@ def extract_author_metadata(epmc_rec: dict, lookup: dict):
             if x.get("affiliation")
         ]
         is_sussex = any(SUSSEX_AFF_RE.search(af) for af in affs)
-        matched = match_author_obj(a, lookup)
+        matched = match_author_obj(a, lookup, is_sussex=is_sussex)
 
         if (is_first or is_last) and is_sussex:
             sussex_lead = True

@@ -6357,8 +6357,7 @@
     ],
     "scrcAuthors": [
       "jan-bush",
-      "ollie-minton",
-      "markus-taylor"
+      "ollie-minton"
     ],
     "authorLinks": [
       {
@@ -6373,14 +6372,6 @@
         "slug": "ollie-minton",
         "name": "Ollie Minton",
         "display": "Minton, O.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": false
-      },
-      {
-        "slug": "markus-taylor",
-        "name": "Markus Taylor",
-        "display": "Taylor, M.",
         "isFirst": false,
         "isLast": false,
         "isSussex": false
