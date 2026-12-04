@@ -32,8 +32,8 @@
     "websiteUrl": "https://www.sussex.ac.uk/gdsc",
     "membersInterest": "Genome Damage",
     "eventsTheme": "",
-    "leadName": "Prof Tony Carr",
-    "leadUrl": "/directory/tony-carr"
+    "leadName": "Prof Keith Caldecott",
+    "leadUrl": "/directory/keith-caldecott"
   },
   {
     "title": "Sussex Brain Tumour Research",
@@ -82,5 +82,17 @@
     "eventsTheme": "computational",
     "leadName": "Dr Frances Pearl",
     "leadUrl": "/directory/frances-pearl"
+  },
+  {
+    "title": "Drug Discovery",
+    "subtitle": "Sussex Drug Discovery Centre (SDDC)",
+    "description": "Translating novel cancer targets into candidate therapeutics through medicinal chemistry, structural biology, and cancer pharmacology.",
+    "image": "/images/pages/abstract-chemical-formulas_0-ecbd930d.jpg",
+    "websiteLabel": "Sussex Drug Discovery Centre Website",
+    "websiteUrl": "https://www.sussex.ac.uk/sddc/",
+    "membersInterest": "Drug Discovery",
+    "eventsTheme": "",
+    "leadName": "Prof Erika Mancini",
+    "leadUrl": "/directory/erika-mancini"
   }
 ]
