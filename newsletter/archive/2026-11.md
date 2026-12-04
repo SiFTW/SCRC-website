@@ -1,4 +1,4 @@
-# SCRC Newsletter Digest — 29 November 2026
+# SCRC Newsletter Digest — 30 November 2026
 
 > **Curated.co-ready Markdown** covering **all updates since Issue 21 (17 November 2026)**.  
 > Highlights: **3** follow-on awards · **0** website news items · **4** external grants · **5** publications (**5** highlights).  
@@ -34,14 +34,14 @@ No new website news articles published since the last newsletter (17 November 20
 
 Congratulations to SCRC researchers across Sussex who have recently secured new external grant funding:
 
+- **The Living With Metastatic Breast Cancer 3 (LIMBER3) study**  
+  [Valerie Shilling](https://sussexcancer.org/directory/valerie-shilling) · Feb 2027 – Jan 2029 · [View on Sussex Elements](https://profiles.sussex.ac.uk/p126957-valerie-shilling/grants)
 - **miRNA–mRNA Networks as Targets for Novel Immunotherapy in Triple-Negative Breast Cancer**  
   **Action Against Cancer** · [Leandro Castellano](https://sussexcancer.org/directory/leandro-castellano) · Feb 2026 – Jan 2027 · [View on Sussex Elements](https://profiles.sussex.ac.uk/p437664-leandro-castellano/grants)
 - **Enhancing Drug Discovery: Revolutionising Permeability Predictions with Dynascreen**  
   **Innovate UK** · [Chandrasekhar Venkataraman](https://sussexcancer.org/directory/chandrasekhar-venkataraman) · Jan 2025 – Mar 2025 · [View on Sussex Elements](https://profiles.sussex.ac.uk/p203407-chandrasekhar-venkataraman/grants)
 - **The role of the stable enhancer RNA ERASER in Oestrogen Receptor positive Breast Cancer growth and resistance**  
   **Action Against Cancer** · [Leandro Castellano](https://sussexcancer.org/directory/leandro-castellano) · Oct 2023 – Mar 2027 · [View on Sussex Elements](https://profiles.sussex.ac.uk/p437664-leandro-castellano/grants)
-- **The Living With Metastatic Breast Cancer 3 (LIMBER3) study**  
-  [Valerie Shilling](https://sussexcancer.org/directory/valerie-shilling) · Feb 2027 – Jan 2029 · [View on Sussex Elements](https://profiles.sussex.ac.uk/p126957-valerie-shilling/grants)
 
 Browse researcher profiles and active grants in the [SCRC Directory](https://sussexcancer.org/people).
 
