@@ -3,14 +3,14 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const allEvents = await getCollection('events');
-const now = Date.now() - 86400000;
+const now = Date.now();
 
 const upcoming = allEvents
-  .filter((e) => e.data.startDate.getTime() >= now)
+  .filter((e) => (e.data.endDate || e.data.startDate).getTime() >= now)
   .sort((a, b) => a.data.startDate.getTime() - b.data.startDate.getTime());
 
 const past = allEvents
-  .filter((e) => e.data.startDate.getTime() < now)
+  .filter((e) => (e.data.endDate || e.data.startDate).getTime() < now)
   .sort((a, b) => b.data.startDate.getTime() - a.data.startDate.getTime());
 
 const themeFilters = [
@@ -80,14 +80,17 @@ function formatTimeRange(start: Date, end?: Date) {
       </div>
 
       <h2 style="margin-bottom:1.5rem;">Upcoming Events</h2>
-      {upcoming.length === 0 ? (
-        <div class="callout callout--mint" style="margin-bottom:3rem;">
-          <p style="margin:0;">New upcoming events will be announced shortly. Check back soon or <a href="/#involved">join our newsletter</a>.</p>
-        </div>
-      ) : (
-        <div class="grid grid--2" style="margin-bottom:3.5rem;">
+      <div class="callout callout--mint" id="upcoming-empty" style="margin-bottom:3rem;" hidden={upcoming.length > 0}>
+        <p style="margin:0;">New upcoming events will be announced shortly. Check back soon or <a href="/#involved">join our newsletter</a>.</p>
+      </div>
+      {upcoming.length > 0 && (
+        <div class="grid grid--2" id="upcoming-events-grid" style="margin-bottom:3.5rem;">
           {upcoming.map((ev) => (
-            <article class="card event-card" data-themes={inferThemeKeys(ev)}>
+            <article
+              class="card event-card"
+              data-themes={inferThemeKeys(ev)}
+              data-event-end={(ev.data.endDate || ev.data.startDate).toISOString()}
+            >
               {ev.data.image && (
                 <a href={`/events-details/${ev.id}`} class="card-media">
                   <img src={ev.data.image} alt={ev.data.title} loading="lazy" />
@@ -128,7 +131,7 @@ function formatTimeRange(start: Date, end?: Date) {
       {past.length > 0 && (
         <>
           <h2 style="margin-bottom:1.5rem;">Past Events</h2>
-          <div class="grid grid--3">
+          <div class="grid grid--3" id="past-events-grid">
             {past.map((ev) => (
               <article class="card event-card" data-themes={inferThemeKeys(ev)}>
                 {ev.data.image && (
@@ -158,6 +161,29 @@ function formatTimeRange(start: Date, end?: Date) {
 </BaseLayout>
 
 <script>
+  // Automatically move any event whose end time has passed from Upcoming to Past
+  const upcomingGrid = document.getElementById('upcoming-events-grid');
+  const pastGrid = document.getElementById('past-events-grid');
+  const upcomingEmpty = document.getElementById('upcoming-empty');
+  if (upcomingGrid) {
+    const nowMs = Date.now();
+    const upcomingCards = Array.from(upcomingGrid.querySelectorAll<HTMLElement>('[data-event-end]'));
+    upcomingCards.forEach((card) => {
+      const endMs = Date.parse(card.dataset.eventEnd || '');
+      if (!Number.isNaN(endMs) && endMs < nowMs) {
+        if (pastGrid) {
+          pastGrid.prepend(card);
+        } else {
+          card.remove();
+        }
+      }
+    });
+    if (upcomingGrid.children.length === 0) {
+      upcomingGrid.style.display = 'none';
+      if (upcomingEmpty) upcomingEmpty.hidden = false;
+    }
+  }
+
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-filter]'));
   const cards = Array.from(document.querySelectorAll<HTMLElement>('.event-card'));
 

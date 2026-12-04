@@ -8,10 +8,10 @@
     "defaultEndTime": "11:00",
     "location": "Meeting Room, BSMS Medical Research Building, Brighton, England, BN1 9PS",
     "image": "/images/events/f8f03fvwmae8t8j-d8bf50ce.jpg",
-    "excerpt": "Sussex Blood Cancer Research meets on the first Thursday of every month. These meetings discuss the latest innovations linking molecular and cell biology with new treatments for blood cancer. Sussex BCR is directed by Dr Rhys Morgan, and Prof Chris Pepper.",
+    "excerpt": "Sussex Blood Cancer Research meets on the first Thursday of every month. These meetings discuss the latest innovations linking molecular and cell biology with new treatments for blood cancer. Sussex BCR is directed by Dr Rhys Morgan and Prof Chris Pepper.",
     "categories": ["themes"],
     "tags": ["blood"],
-    "body": "<p>Sussex Blood Cancer Research meets on the first Thursday of every month. These meetings discuss the latest innovations linking molecular and cell biology with new treatments for blood cancer. Sussex BCR is directed by <a href=\"https://profiles.sussex.ac.uk/p455013-rhys-morgan\" target=\"_blank\">Dr Rhys Morgan</a>, and <a href=\"https://www.bsms.ac.uk/about/contact-us/staff/professor-chris-pepper.aspx\" target=\"_blank\">Prof Chris Pepper</a>.</p>"
+    "body": "<p>Sussex Blood Cancer Research meets on the first Thursday of every month. These meetings discuss the latest innovations linking molecular and cell biology with new treatments for blood cancer. Sussex BCR is directed by <a href=\"/directory/rhys-morgan\">Dr Rhys Morgan</a> and <a href=\"/directory/chris-pepper\">Prof Chris Pepper</a>.</p>"
   },
   {
     "key": "brain",
@@ -25,7 +25,7 @@
     "excerpt": "Sussex Brain Tumour Research meets to discuss the latest brain tumour research. These meetings are organised by Dr Stephen Robinson.",
     "categories": ["themes"],
     "tags": ["brain"],
-    "body": "<p>Sussex Brain Tumour Research meets to discuss the latest brain tumour research.</p><p>These meetings are organised by <a href=\"https://www.uhsussex.nhs.uk/research-and-innovation/current-research/spotlight-sessions/dr-stephen-robinson/\" target=\"_blank\">Dr Stephen Robinson</a>.</p>"
+    "body": "<p>Sussex Brain Tumour Research meets to discuss the latest brain tumour research.</p><p>These meetings are organised by <a href=\"/directory/stephen-robinson\">Dr Stephen Robinson</a>.</p>"
   },
   {
     "key": "breast",
@@ -36,10 +36,10 @@
     "defaultEndTime": "11:00",
     "location": "BSMS meeting room, Brighton, England, BN1 9PS",
     "image": "/images/events/kls_000001_11854_1_t247_155028-d1f1f031.png",
-    "excerpt": "The SCRC Breast & Gynaecological Cancers Group meets every last Thursday of the month, in-person and on Teams led by Prof Melanie Flint.",
+    "excerpt": "The SCRC Breast & Gynaecological Cancers Group usually meets on the last Thursday of each month, in person and on Teams, led by Prof Melanie Flint.",
     "categories": ["themes"],
     "tags": ["BandG"],
-    "body": "<p>The SCRC Breast &amp; Gynaecological Cancers Group meets every last Thursday of the month, in-person and on Teams led by Prof <a href=\"https://research.brighton.ac.uk/en/persons/melanie-flint\" target=\"_blank\">Melanie Flint</a>.</p>"
+    "body": "<p>The SCRC Breast &amp; Gynaecological Cancers Group usually meets on the last Thursday of each month, in person and on Teams, led by <a href=\"/directory/melanie-flint\">Prof Melanie Flint</a>.</p>"
   },
   {
     "key": "fatigue",

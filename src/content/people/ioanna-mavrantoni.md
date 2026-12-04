@@ -2,7 +2,7 @@
 name: "Ioanna Mavrantoni"
 summary: "Clinician / Researcher (University Hospitals Sussex NHS Foundation Trust)"
 managementGroup: false
-interests: ["Breast and Gynae", "Patient Reported Outcomes"]
+interests: ["Breast and Gynae", "Patient-reported Outcomes"]
 orcid: "0009-0008-9612-4513"
 ---
 

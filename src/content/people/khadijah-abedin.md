@@ -2,7 +2,7 @@
 name: "Khadijah Abedin"
 summary: "Researcher (University of Sussex)"
 managementGroup: false
-interests: ["Patient Reported Outcomes"]
+interests: ["Patient-reported Outcomes"]
 orcid: "0009-0004-6960-3106"
 ---
 

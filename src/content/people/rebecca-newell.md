@@ -2,7 +2,7 @@
 name: "Rebecca Newell"
 summary: "Researcher (Brighton and Sussex Medical School)"
 managementGroup: false
-interests: ["Palliative care"]
+interests: ["Palliative Care"]
 orcid: "0009-0004-2575-7381"
 ---
 

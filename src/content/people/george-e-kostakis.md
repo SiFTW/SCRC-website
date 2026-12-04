@@ -2,7 +2,7 @@
 name: "George E Kostakis"
 summary: "Researcher (University of Sussex)"
 managementGroup: false
-interests: ["Lung cancer"]
+interests: ["Lung Cancer"]
 orcid: "0000-0002-4316-4369"
 ---
 

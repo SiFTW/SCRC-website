@@ -2,7 +2,7 @@
 name: "Lucia Macken"
 summary: "Clinician / Researcher (University Hospitals Sussex NHS Foundation Trust)"
 managementGroup: false
-interests: ["Patient Reported Outcomes", "Palliative care"]
+interests: ["Patient-reported Outcomes", "Palliative Care"]
 orcid: "0000-0003-4324-0138"
 ---
 

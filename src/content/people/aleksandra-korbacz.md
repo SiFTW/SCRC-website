@@ -2,7 +2,7 @@
 name: "Aleksandra Korbacz"
 summary: "Psycho-oncologist in training (King's College London)"
 managementGroup: false
-interests: ["Computational", "Psychology", "Patient Reported Outcomes"]
+interests: ["Computational", "Psychology", "Patient-reported Outcomes"]
 image: "/images/people/aleksandra-korbacz-30d06fdc.jpg"
 ---
 

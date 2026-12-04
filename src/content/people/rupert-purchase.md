@@ -2,7 +2,7 @@
 name: "Rupert Purchase"
 summary: "Researcher (University of Sussex)"
 managementGroup: false
-interests: ["Lung cancer"]
+interests: ["Lung Cancer"]
 orcid: "0000-0003-4020-4764"
 ---
 

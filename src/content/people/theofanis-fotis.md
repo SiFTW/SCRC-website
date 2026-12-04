@@ -2,7 +2,7 @@
 name: "Theofanis Fotis"
 summary: "Researcher (University of Brighton)"
 managementGroup: false
-interests: ["Patient Reported Outcomes", "Palliative care"]
+interests: ["Patient-reported Outcomes", "Palliative Care"]
 orcid: "0000-0002-8885-040X"
 ---
 

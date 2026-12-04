@@ -5,4 +5,4 @@ managementGroup: false
 interests: ["Clinical Sciences"]
 ---
 
-<p>Adam Ajis is affiliated with University Hospitals Sussex NHS Trust Worthing, Worthing, West Sussex, United Kingdom..</p>
+<p>Adam Ajis is affiliated with University Hospitals Sussex NHS Foundation Trust Worthing, Worthing, West Sussex, United Kingdom..</p>

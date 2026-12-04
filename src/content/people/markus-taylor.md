@@ -16,6 +16,6 @@ image: "/images/people/markus-taylor.jpg"
 
 <p>
   <strong>Contact &amp; Links:</strong><br />
-  Email: <a href="mailto:Scarmail101@gmail.com">Scarmail101@gmail.com</a><br />
+  Email: <a href="mailto:scarmail101@gmail.com">scarmail101@gmail.com</a><br />
   Instagram: <a href="https://www.instagram.com/markus__taylor__studio/" target="_blank" rel="noopener noreferrer">@markus__taylor__studio ↗</a>
 </p>

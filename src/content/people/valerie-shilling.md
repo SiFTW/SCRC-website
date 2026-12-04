@@ -2,7 +2,7 @@
 name: "Valerie Shilling"
 summary: "Senior Research Fellow (Brighton and Sussex Medical School)"
 managementGroup: false
-interests: ["Psychology", "Quality of Life", "Patient Reported Outcomes"]
+interests: ["Psychology", "Quality of Life", "Patient-reported Outcomes"]
 image: "/images/people/valerie-shilling-a162cc2e.jpg"
 orcid: "0000-0002-5610-0321"
 ---

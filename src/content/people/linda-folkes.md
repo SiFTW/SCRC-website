@@ -2,7 +2,7 @@
 name: "Linda Folkes"
 summary: "Public Research Champion Lead (NHS Healthcare)"
 managementGroup: false
-interests: ["Clinical Trials", "Patient Reported Outcomes"]
+interests: ["Clinical Trials", "Patient-reported Outcomes"]
 image: "/images/people/photoholder-7ea1bf40.jpg"
 ---
 

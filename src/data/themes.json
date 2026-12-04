@@ -18,7 +18,7 @@
     "image": "/images/pages/teamwithnwandreh-32ba36bb.jpg",
     "websiteLabel": "SHORE-C Website",
     "websiteUrl": "https://shore-c.sussex.ac.uk/",
-    "membersInterest": "Patient Reported Outcomes",
+    "membersInterest": "Patient-reported Outcomes",
     "eventsTheme": "",
     "leadName": "Prof Dame Lesley Fallowfield",
     "leadUrl": "/directory/lesley-fallowfield"
@@ -26,7 +26,7 @@
   {
     "title": "Genome Damage and Stability Centre",
     "subtitle": "Genome Damage Research",
-    "description": "Internationally recognised centre providing a dynamic and collaborative environment for state-of-the-art research into links between DNA and cancer.",
+    "description": "Internationally recognised centre providing a dynamic and collaborative environment for state-of-the-art research into links between genome instability and cancer.",
     "image": "/images/pages/gohudmjxuaezl8k-34ddc514.jpg",
     "websiteLabel": "GDSC Website",
     "websiteUrl": "https://www.sussex.ac.uk/gdsc",
@@ -50,7 +50,7 @@
   {
     "title": "Fatigue Research",
     "subtitle": "The Fatigue Research Group",
-    "description": "Patient-centric research into cancer and treatment-related fatigue.",
+    "description": "Patient-centred research into cancer and treatment-related fatigue.",
     "image": "/images/pages/whatsapp-image-2025-05-19-at-17-30-1-02372553.jpeg",
     "websiteLabel": "",
     "websiteUrl": "",
@@ -74,7 +74,7 @@
   {
     "title": "Computational Cancer Research",
     "subtitle": "The Computational Cancer Research Group",
-    "description": "Using AI, computational, and mathematical sciences to understand cancer and make treatments more personalised.",
+    "description": "Using artificial intelligence, computational science and mathematics to understand cancer and make treatments more personalised.",
     "image": "/images/pages/genericbackground-copy-f4edbeb6.jpg",
     "websiteLabel": "",
     "websiteUrl": "",

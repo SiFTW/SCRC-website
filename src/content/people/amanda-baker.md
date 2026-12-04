@@ -1,6 +1,6 @@
 ---
 name: "Amanda Baker"
-summary: "Physiotherapist (University Hospitals Sussex NHS Trust)"
+summary: "Physiotherapist (University Hospitals Sussex NHS Foundation Trust)"
 managementGroup: false
 interests: []
 image: "/images/people/photoholder-745838d7.jpg"

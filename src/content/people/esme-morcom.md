@@ -2,7 +2,7 @@
 name: "Esme Morcom"
 summary: ""
 managementGroup: false
-interests: ["Fatigue", "Wellbeing", "Psychology", "Quality of Life", "Patient Reported Outcomes"]
+interests: ["Fatigue", "Wellbeing", "Psychology", "Quality of Life", "Patient-reported Outcomes"]
 image: "/images/people/img_7594-dada1c7d.jpg"
 orcid: "0009-0006-6840-3377"
 ---

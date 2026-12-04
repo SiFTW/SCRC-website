@@ -6,4 +6,4 @@ interests: ["Clinical Trials"]
 orcid: "0000-0002-2610-310X"
 ---
 
-<p>Sarah Ryan is affiliated with University Hospitals Sussex NHS Trust, Brighton, UK..</p>
+<p>Sarah Ryan is affiliated with University Hospitals Sussex NHS Foundation Trust, Brighton, UK..</p>

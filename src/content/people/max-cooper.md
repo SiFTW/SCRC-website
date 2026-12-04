@@ -2,7 +2,7 @@
 name: "Max Cooper"
 summary: "Researcher (Brighton and Sussex Medical School)"
 managementGroup: false
-interests: ["Clinical Trials", "Lung cancer"]
+interests: ["Clinical Trials", "Lung Cancer"]
 orcid: "0000-0002-6754-2336"
 ---
 

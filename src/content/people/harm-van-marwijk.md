@@ -2,7 +2,7 @@
 name: "Harm van Marwijk"
 summary: "Researcher (Brighton and Sussex Medical School)"
 managementGroup: false
-interests: ["Clinical Trials", "Lung cancer"]
+interests: ["Clinical Trials", "Lung Cancer"]
 orcid: "0000-0001-6206-485X"
 ---
 

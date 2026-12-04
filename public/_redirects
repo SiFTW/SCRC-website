@@ -11,3 +11,13 @@
 /fatigue-events /events?theme=fatigue 301
 /computational-events /events?theme=computational 301
 /breast-gynae-events /events?theme=breast 301
+
+# LyMIT 2027 short links
+/lymit /events-details/lymit-2027 301
+/lymit26 /events-details/lymit-2027 301
+/lymit2026 /events-details/lymit-2027 301
+/lymit2027 /events-details/lymit-2027 301
+/lymi27 /events-details/lymit-2027 301
+/lymit27 /events-details/lymit-2027 301
+/events-details/lymit-2026 /events-details/lymit-2027 301
+

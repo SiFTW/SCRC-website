@@ -13,7 +13,7 @@ const allEvents = (await getCollection('events')).sort(
   (a, b) => a.data.startDate.getTime() - b.data.startDate.getTime()
 );
 const upcomingEvents = allEvents
-  .filter((e) => e.data.startDate.getTime() >= now.getTime() - 86400000)
+  .filter((e) => (e.data.endDate || e.data.startDate).getTime() >= now.getTime())
   .slice(0, 4);
 const featuredEvents = upcomingEvents.length > 0 ? upcomingEvents : allEvents.slice(-3).reverse();
 
@@ -28,14 +28,14 @@ const hubs = [
   },
   {
     title: 'Lived Experience of Cancer',
-    description: 'Get involved, engage with research, and clinical trials.',
+    description: 'Get involved in research and clinical trials.',
     href: '/lived-experience',
     cta: 'Get Involved',
     image: '/images/news/img_0504-2cf7a1c4.png',
     alt: 'People with lived experience shaping cancer research',
   },
   {
-    title: 'Support For Researchers',
+    title: 'Support for Researchers',
     description: 'Funding, mentorship, facilities, and vacancies.',
     href: '/research',
     cta: 'For Our Researchers',
@@ -44,7 +44,7 @@ const hubs = [
   },
   {
     title: 'Support Cancer Research',
-    description: 'Your support changes lives in Sussex and the world.',
+    description: 'Your support changes lives in Sussex and around the world.',
     href: '/donate',
     cta: 'Support us',
     image: '/images/homev2/hub-support.jpg',
@@ -193,9 +193,12 @@ function formatDay(d: Date) {
         <a href="/events" class="btn btn--primary btn--sm">View All Events →</a>
       </div>
 
-      <div class="grid grid--2">
+      <div class="grid grid--2" id="home-upcoming-events">
         {featuredEvents.map((ev) => (
-          <article class="card">
+          <article
+            class="card"
+            data-event-end={(ev.data.endDate || ev.data.startDate).toISOString()}
+          >
             {ev.data.image && (
               <a href={`/events-details/${ev.id}`} class="card-media">
                 <img src={ev.data.image} alt={ev.data.title} loading="lazy" />
@@ -221,6 +224,16 @@ function formatDay(d: Date) {
           </article>
         ))}
       </div>
+      <script>
+        const homeEvents = document.getElementById('home-upcoming-events');
+        if (homeEvents) {
+          const nowMs = Date.now();
+          Array.from(homeEvents.querySelectorAll<HTMLElement>('[data-event-end]')).forEach((el) => {
+            const endMs = Date.parse(el.dataset.eventEnd || '');
+            if (!Number.isNaN(endMs) && endMs < nowMs) el.style.display = 'none';
+          });
+        }
+      </script>
     </div>
   </section>
 

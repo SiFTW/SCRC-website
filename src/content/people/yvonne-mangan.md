@@ -2,7 +2,7 @@
 name: "Yvonne Mangan"
 summary: "Clinician / Researcher (University Hospitals Sussex NHS Foundation Trust)"
 managementGroup: false
-interests: ["Lung cancer"]
+interests: ["Lung Cancer"]
 orcid: "0009-0007-0972-1380"
 ---
 

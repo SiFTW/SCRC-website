@@ -2,7 +2,7 @@
 name: "Richard Simcock"
 summary: "Clinician / Researcher (University Hospitals Sussex NHS Foundation Trust)"
 managementGroup: false
-interests: ["Breast and Gynae", "Patient Reported Outcomes", "Clinical Trials"]
+interests: ["Breast and Gynae", "Patient-reported Outcomes", "Clinical Trials"]
 orcid: "0000-0002-9828-4114"
 ---
 

@@ -2,7 +2,7 @@
 name: "Michail Klimovskij"
 summary: "Clinician / Researcher (East Sussex Healthcare NHS Trust)"
 managementGroup: false
-interests: ["Patient Reported Outcomes"]
+interests: ["Patient-reported Outcomes"]
 orcid: "0000-0001-6358-2747"
 ---
 

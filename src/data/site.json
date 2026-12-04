@@ -9,8 +9,8 @@
     "href": "/donate"
   },
   "email": {
-    "general": "Hello@SussexCancer.org",
-    "donate": "Donate@SussexCancer.org"
+    "general": "hello@sussexcancer.org",
+    "donate": "donate@sussexcancer.org"
   },
   "externalLinks": {
     "newsletterArchive": "https://sussexcancer.curated.co/",
@@ -25,44 +25,117 @@
     "posterAbstractFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfcP5S_qGOBoWjjx9KYpeGVMgJYz_1sAfW5XZrL1IN3M3fO0A/viewform"
   },
   "social": [
-    { "label": "X (Twitter)", "href": "https://twitter.com/Sussex_Cancer", "icon": "twitter" },
-    { "label": "LinkedIn", "href": "https://www.linkedin.com/company/sussexcancer", "icon": "linkedin" },
-    { "label": "Facebook", "href": "https://www.facebook.com/sussexCancer", "icon": "facebook" },
-    { "label": "Instagram", "href": "https://www.instagram.com/Sussex_Cancer", "icon": "instagram" }
+    {
+      "label": "X (Twitter)",
+      "href": "https://twitter.com/Sussex_Cancer",
+      "icon": "twitter"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/company/sussexcancer",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/sussexCancer",
+      "icon": "facebook"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/Sussex_Cancer",
+      "icon": "instagram"
+    }
   ],
   "navigation": [
-    { "label": "Home", "href": "/" },
+    {
+      "label": "Home",
+      "href": "/"
+    },
     {
       "label": "Research",
       "children": [
-        { "label": "Researcher Hub", "href": "/research" },
-        { "label": "News", "href": "/news" },
-        { "label": "Events", "href": "/events" },
-        { "label": "Themes", "href": "/themes" },
-        { "label": "People", "href": "/people" },
-        { "label": "Publications", "href": "/publications" },
-        { "label": "Apply for Funding", "href": "/funding" },
-        { "label": "Resources", "href": "/resources" },
-        { "label": "Mentorship", "href": "/mentor" },
-        { "label": "Jobs", "href": "/jobs" }
+        {
+          "label": "Researcher Hub",
+          "href": "/research"
+        },
+        {
+          "label": "News",
+          "href": "/news"
+        },
+        {
+          "label": "Events",
+          "href": "/events"
+        },
+        {
+          "label": "Themes",
+          "href": "/themes"
+        },
+        {
+          "label": "People",
+          "href": "/people"
+        },
+        {
+          "label": "Publications",
+          "href": "/publications"
+        },
+        {
+          "label": "Apply for Funding",
+          "href": "/funding"
+        },
+        {
+          "label": "Resources",
+          "href": "/resources"
+        },
+        {
+          "label": "Mentorship",
+          "href": "/mentor"
+        },
+        {
+          "label": "Jobs",
+          "href": "/jobs"
+        }
       ]
     },
     {
       "label": "Lived Experience",
       "children": [
-        { "label": "Lived Experience Hub", "href": "/lived-experience" },
-        { "label": "Experts by Experience", "href": "/experts" },
-        { "label": "Engagement", "href": "/engagement" },
-        { "label": "Lived Experience Stories", "href": "/lived-experience-stories" }
+        {
+          "label": "Lived Experience Hub",
+          "href": "/lived-experience"
+        },
+        {
+          "label": "Experts by Experience",
+          "href": "/experts"
+        },
+        {
+          "label": "Engagement",
+          "href": "/engagement"
+        },
+        {
+          "label": "Lived Experience Stories",
+          "href": "/lived-experience-stories"
+        }
       ]
     },
     {
       "label": "About",
       "children": [
-        { "label": "Contact Us", "href": "/contact-us" },
-        { "label": "Press", "href": "/press" },
-        { "label": "Thank You", "href": "/thankyou" },
-        { "label": "Donate", "href": "/donate" }
+        {
+          "label": "Contact Us",
+          "href": "/contact-us"
+        },
+        {
+          "label": "Press",
+          "href": "/press"
+        },
+        {
+          "label": "Thank You",
+          "href": "/thankyou"
+        },
+        {
+          "label": "Donate",
+          "href": "/donate"
+        }
       ]
     }
   ]

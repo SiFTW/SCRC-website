@@ -2,7 +2,7 @@
 name: "Shahaduz Zaman"
 summary: "Researcher (Brighton and Sussex Medical School)"
 managementGroup: false
-interests: ["Palliative care"]
+interests: ["Palliative Care"]
 orcid: "0000-0003-1340-1869"
 ---
 

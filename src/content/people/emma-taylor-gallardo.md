@@ -1,6 +1,6 @@
 ---
 name: "Emma Taylor-Gallardo"
-summary: "Junior doctor in Haematology and Oncology (University Hospitals Sussex NHS Trust)"
+summary: "Junior doctor in Haematology and Oncology (University Hospitals Sussex NHS Foundation Trust)"
 managementGroup: false
 interests: ["Public Health", "Cancer Care"]
 image: "/images/people/emma-t-3e303c24.jpg"

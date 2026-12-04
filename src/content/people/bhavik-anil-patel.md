@@ -2,7 +2,7 @@
 name: "Bhavik Anil Patel"
 summary: "Researcher (University of Brighton)"
 managementGroup: false
-interests: ["Patient Reported Outcomes", "Lung cancer"]
+interests: ["Patient-reported Outcomes", "Lung Cancer"]
 orcid: "0000-0002-8773-3850"
 ---
 

@@ -1,5 +1,9 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const memberCount = (await getCollection('people')).length;
+const roundedMembers = Math.floor(memberCount / 10) * 10;
 
 const resources = [
   {
@@ -19,21 +23,21 @@ const resources = [
   {
     title: 'Mentorship',
     description:
-      'The Sussex Cancer Research Centre’s mentorship programme pairs early career researchers with cancer research leaders across our member institutions.',
+      'The Sussex Cancer Research Centre’s mentorship programme pairs early-career researchers with cancer research leaders across our member institutions.',
     href: '/mentor',
     cta: 'Get an SCRC mentor or volunteer',
   },
   {
     title: 'Resources and Equipment',
     description:
-      'From sequencing to surveys, we have leading experts ready to collaborate with access to cutting-edge facilities, ethical approval support, and tissue banking.',
+      'From sequencing to surveys, we have leading experts ready to collaborate with access to cutting-edge facilities, support with ethical approval, and tissue banking.',
     href: '/resources',
     cta: 'View our shared resources',
   },
   {
     title: 'People Directory',
     description:
-      'Explore our directory of over 200 researchers, clinicians, and lived-experience partners across BSMS, University of Sussex, University of Brighton, and NHS Trusts.',
+      `Explore our directory of over ${roundedMembers} members — researchers, clinicians, and lived-experience partners across BSMS, University of Sussex, University of Brighton, and NHS trusts.`,
     href: '/people#directory',
     cta: 'View our directory of researchers',
   },

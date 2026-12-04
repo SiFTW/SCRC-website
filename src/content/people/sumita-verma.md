@@ -2,7 +2,7 @@
 name: "Sumita Verma"
 summary: "Researcher (Brighton and Sussex Medical School)"
 managementGroup: false
-interests: ["Patient Reported Outcomes", "Palliative care"]
+interests: ["Patient-reported Outcomes", "Palliative Care"]
 orcid: "0000-0001-7021-8409"
 ---
 

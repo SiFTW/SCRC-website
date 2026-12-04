@@ -2,7 +2,7 @@
 name: "Qi Ying Lean"
 summary: "Researcher (SHORE-C, Brighton and Sussex Medical School)"
 managementGroup: false
-interests: ["Patient Reported Outcomes"]
+interests: ["Patient-reported Outcomes"]
 orcid: "0000-0003-0331-8607"
 ---
 
