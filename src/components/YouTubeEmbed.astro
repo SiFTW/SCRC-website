@@ -1,0 +1,50 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  caption?: string;
+}
+
+const { id, title, caption } = Astro.props;
+
+function extractYouTubeId(input: string): string {
+  const trimmed = input.trim();
+  if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
+    return trimmed;
+  }
+  try {
+    const url = new URL(trimmed);
+    if (url.hostname === 'youtu.be') {
+      return url.pathname.replace(/^\//, '').split('/')[0] ?? trimmed;
+    }
+    const vParam = url.searchParams.get('v');
+    if (vParam) {
+      return vParam;
+    }
+    const match = url.pathname.match(/\/(?:embed|shorts|live)\/([a-zA-Z0-9_-]{11})/);
+    if (match?.[1]) {
+      return match[1];
+    }
+  } catch {
+    // Fall back to raw value if not a full URL
+  }
+  return trimmed;
+}
+
+const videoId = extractYouTubeId(id);
+const embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0`;
+---
+
+<figure class="video-card">
+  <div class="video-frame">
+    <iframe
+      src={embedUrl}
+      title={title}
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+  </div>
+  {caption && <figcaption class="video-caption">{caption}</figcaption>}
+</figure>
