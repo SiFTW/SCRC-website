@@ -39,7 +39,7 @@ tags: ["blood", "lymit"]
   <li><strong>Rail Information:</strong> <a href="https://www.nationalrail.co.uk" target="_blank" rel="noopener noreferrer">www.nationalrail.co.uk ↗</a></li>
   <li><strong>Delegate Deals:</strong> <a href="https://www.visitbrighton.com/special-offers/delegate-deals-o2311" target="_blank" rel="noopener noreferrer">VisitBrighton Delegate Deals ↗</a></li>
   <li><strong>Local Bus Information:</strong> <a href="https://www.buses.co.uk" target="_blank" rel="noopener noreferrer">www.buses.co.uk ↗</a></li>
-  <li><strong>Nearest Car Park:</strong> Regency Square car park</li>
+  <li><strong>Nearest Car Park:</strong> <a href="https://www.brighton-hove.gov.uk/directory-entry/regency-square-car-park" target="_blank" rel="noopener noreferrer">Regency Square car park ↗</a></li>
 </ul>
 
 <h2>Accommodation</h2>
