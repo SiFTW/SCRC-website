@@ -120,7 +120,7 @@
     "sources": [
       {
         "label": "Sussex Elements",
-        "url": "https://profiles.sussex.ac.uk/p437470-andrew-mcgown/grants"
+        "url": "https://profiles.sussex.ac.uk/p355699-erika-mancini/grants"
       }
     ],
     "startYear": 2026,
@@ -390,41 +390,6 @@
     "discoveredDate": "2026-11-29"
   },
   {
-    "title": "Investigating Wnt-NF-κB crosstalk in aggressive lymphomas to guide targeted therapy",
-    "funder": "",
-    "funderRef": "",
-    "amount": null,
-    "currency": "GBP",
-    "startDate": "2025-12-01",
-    "endDate": "2026-11-30",
-    "active": true,
-    "investigators": [
-      {
-        "name": "Emily Vareli"
-      },
-      {
-        "name": "Rhys Morgan",
-        "slug": "rhys-morgan"
-      },
-      {
-        "name": "Simon Mitchell",
-        "slug": "simon-mitchell"
-      }
-    ],
-    "scrcMembers": [
-      "rhys-morgan",
-      "simon-mitchell"
-    ],
-    "sources": [
-      {
-        "label": "Sussex Elements",
-        "url": "https://profiles.sussex.ac.uk/p455013-rhys-morgan/grants"
-      }
-    ],
-    "startYear": 2025,
-    "endYear": 2026
-  },
-  {
     "title": "Targeting beta-catenin post-transcriptional activity in acute myeloid leukaemia (AML)",
     "funder": "Blood Cancer UK Research",
     "funderRef": "",
@@ -627,6 +592,9 @@
       {
         "name": "Keith Caldecott",
         "slug": "keith-caldecott"
+      },
+      {
+        "name": "Amit Gautam"
       }
     ],
     "scrcMembers": [
@@ -990,6 +958,24 @@
       {
         "name": "Stephen Bremner",
         "slug": "stephen-bremner"
+      },
+      {
+        "name": "Hugo Critchley"
+      },
+      {
+        "name": "Lisa Quadt"
+      },
+      {
+        "name": "Jessica Anne Eccles"
+      },
+      {
+        "name": "Sarah Garfinkel"
+      },
+      {
+        "name": "Samantha Jane Robertson"
+      },
+      {
+        "name": "Clara Strauss"
       }
     ],
     "scrcMembers": [
@@ -1076,6 +1062,9 @@
       {
         "name": "Evi Soutoglou",
         "slug": "moycqpc26zye4abr8pevuvrs0dzyyp"
+      },
+      {
+        "name": "Jerome Dejardin"
       }
     ],
     "scrcMembers": [
@@ -1127,6 +1116,24 @@
       {
         "name": "Susan Sandeman",
         "slug": "susan-sandeman"
+      },
+      {
+        "name": "Giselda Bucca"
+      },
+      {
+        "name": "Jacqueline Forss"
+      },
+      {
+        "name": "Paul Harris"
+      },
+      {
+        "name": "Marco Marengo"
+      },
+      {
+        "name": "Simon Otter"
+      },
+      {
+        "name": "Valeria Perugini"
       }
     ],
     "scrcMembers": [
@@ -1246,6 +1253,9 @@
       {
         "name": "Keith Caldecott",
         "slug": "keith-caldecott"
+      },
+      {
+        "name": "Kevin Staras"
       }
     ],
     "scrcMembers": [
@@ -1259,6 +1269,41 @@
     ],
     "startYear": 2022,
     "endYear": 2028
+  },
+  {
+    "title": "Investigating Wnt-NF-κB crosstalk in aggressive lymphomas to guide targeted therapy",
+    "funder": "",
+    "funderRef": "",
+    "amount": null,
+    "currency": "GBP",
+    "startDate": "2025-12-01",
+    "endDate": "2026-11-30",
+    "active": false,
+    "investigators": [
+      {
+        "name": "Emily Vareli"
+      },
+      {
+        "name": "Rhys Morgan",
+        "slug": "rhys-morgan"
+      },
+      {
+        "name": "Simon Mitchell",
+        "slug": "simon-mitchell"
+      }
+    ],
+    "scrcMembers": [
+      "rhys-morgan",
+      "simon-mitchell"
+    ],
+    "sources": [
+      {
+        "label": "Sussex Elements",
+        "url": "https://profiles.sussex.ac.uk/p455013-rhys-morgan/grants"
+      }
+    ],
+    "startYear": 2025,
+    "endYear": 2026
   },
   {
     "title": "Developing personalised prognostic models for glioblastoma patients through computational modelling.",

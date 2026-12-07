@@ -1,7 +1,7 @@
 # SCRC Newsletter Digest — 7 December 2026
 
 > **Curated.co-ready Markdown** covering **all updates since Issue 21 (17 November 2026)**.  
-> Highlights: **3** follow-on awards · **1** website news items · **4** external grants · **5** publications (**5** highlights).  
+> Highlights: **3** follow-on awards · **1** website news items · **4** external grants · **11** publications (**8** highlights).  
 > Copy any individual section below straight into Curated.co, or use the interactive copy helper at [sussexcancer.org/newsletter-digest](https://sussexcancer.org/newsletter-digest).
 
 ---
@@ -63,15 +63,21 @@ Browse researcher profiles and active grants in the [SCRC Directory](https://sus
 
 Congratulations to all SCRC teams publishing impactful cancer research! Here are selected recent highlights since the last newsletter (17 November 2026) — browse the complete list on the [SCRC Publications page](https://sussexcancer.org/publications).
 
-1. **Salpyran ligands at the interface of copper chemistry and biology: structure-function relationships, metal selectivity, redox control, and biological interactions**  
+1. **Frailty-adjusted dosing versus standard dosing of ixazomib, lenalidomide and dexamethasone induction therapy for patients with newly diagnosed multiple myeloma (UKMRA-Myeloma XIV [FiTNEss] trial): primary analysis of a multicentre, open-label, randomised, phase 3 trial**  
+   *The Lancet. Haematology* (December 2026) · SCRC authors: [John Jones](https://sussexcancer.org/directory/john-jones) · [Read paper](https://doi.org/10.1016/s2352-3026(26)00276-0)
+2. **Salpyran ligands at the interface of copper chemistry and biology: structure-function relationships, metal selectivity, redox control, and biological interactions**  
    *Dalton Transactions* (November 2026) · SCRC authors: [Ahmed Elzein](https://sussexcancer.org/directory/ahmed-elzein), [Nikolaos Sideris](https://sussexcancer.org/directory/nikolaos-sideris), [Alexander C Dixon](https://sussexcancer.org/directory/alexander-c-dixon), [Jack Devonport](https://sussexcancer.org/directory/jack-devonport), [Nsikak B Essien](https://sussexcancer.org/directory/nsikak-b-essien), and 8 more SCRC researchers · [Read paper](https://doi.org/10.1039/d6dt02297a)
-2. **Cross-specialty Triple M syndrome clinical practice guide: immune checkpoint inhibitor associated myasthenia-myositis-myocarditis overlap syndrome**  
-   *BMJ Oncology* (November 2026) · SCRC authors: [Antony Carr](https://sussexcancer.org/directory/antony-carr), [Anna Olsson-Brown](https://sussexcancer.org/directory/anna-olsson-brown) · [Read paper](https://doi.org/10.1136/bmjonc-2026-001365)
-3. **TTF-1 and PD-L1 interplay as prognostic biomarkers in first-line metastatic lung adenocarcinoma: a multicentre real-world study**  
+3. **Interventions and antibiotic use at the end of life: a hospital palliative care team analysis**  
+   *BMJ Supportive & Palliative Care* (November 2026) · SCRC authors: [Michael Lear](https://sussexcancer.org/directory/michael-lear), [Ellie Mcliesh](https://sussexcancer.org/directory/ellie-mcliesh), [Joanne Munns](https://sussexcancer.org/directory/joanne-munns), [Emily Savage](https://sussexcancer.org/directory/emily-savage), [Ollie Minton](https://sussexcancer.org/directory/ollie-minton) · [Read paper](https://doi.org/10.1136/spcare-2026-006224)
+4. **DNA damage and repair ability in mouse oocytes: a systematic review**  
+   *Molecular Human Reproduction* (December 2026) · SCRC authors: [Keith T Jones](https://sussexcancer.org/directory/keith-t-jones) · [Read paper](https://doi.org/10.1093/molehr/gaag068)
+5. **Cross-specialty Triple M syndrome clinical practice guide: immune checkpoint inhibitor associated myasthenia-myositis-myocarditis overlap syndrome**  
+   *BMJ Oncology* (November 2026) · SCRC authors: [Anna Olsson-Brown](https://sussexcancer.org/directory/anna-olsson-brown) · [Read paper](https://doi.org/10.1136/bmjonc-2026-001365)
+6. **TTF-1 and PD-L1 interplay as prognostic biomarkers in first-line metastatic lung adenocarcinoma: a multicentre real-world study**  
    *The Oncologist* (November 2026) · SCRC authors: [Ruwani Mawella](https://sussexcancer.org/directory/ruwani-mawella), [Kamarul Ahmad Zaki](https://sussexcancer.org/directory/kamarul-ahmad-zaki), [Giuseppe Luigi Banna](https://sussexcancer.org/directory/giuseppe-luigi-banna) · [Read paper](https://doi.org/10.1093/oncolo/oyag469)
-4. **Survival Outcomes of Sequential Therapies in Malignant Pleural Mesothelioma: A Real-World Analysis of Second-Line Treatment With Nivolumab or Carboplatin-Pemetrexed**  
+7. **Survival Outcomes of Sequential Therapies in Malignant Pleural Mesothelioma: A Real-World Analysis of Second-Line Treatment With Nivolumab or Carboplatin-Pemetrexed**  
    *JCO Oncology Practice* (November 2026) · SCRC authors: [Yvonne Mangan](https://sussexcancer.org/directory/yvonne-mangan), [Kamarul Ahmad Zaki](https://sussexcancer.org/directory/kamarul-ahmad-zaki), [Giuseppe Luigi Banna](https://sussexcancer.org/directory/giuseppe-luigi-banna) · [Read paper](https://doi.org/10.1200/op-26-00765)
-5. **Towards optimal use of antithrombotic therapy of people with cancer at the end of life: protocol for the clustered randomised controlled trial evaluating the 'CoClarity' shared decision support tool**  
+8. **Towards optimal use of antithrombotic therapy of people with cancer at the end of life: protocol for the clustered randomised controlled trial evaluating the 'CoClarity' shared decision support tool**  
    *BMJ Open* (November 2026) · SCRC authors: [Ollie Minton](https://sussexcancer.org/directory/ollie-minton) · [Read paper](https://doi.org/10.1136/bmjopen-2026-117674)
 
 See all peer-reviewed SCRC papers at [sussexcancer.org/publications](https://sussexcancer.org/publications).
@@ -82,13 +88,19 @@ See all peer-reviewed SCRC papers at [sussexcancer.org/publications](https://sus
 
 *Complete publication list for this period*
 
-All **5** peer-reviewed cancer-relevant SCRC publications since the last newsletter (17 November 2026):
+All **11** peer-reviewed cancer-relevant SCRC publications since the last newsletter (17 November 2026):
 
+- **DNA damage and repair ability in mouse oocytes: a systematic review** — *Molecular Human Reproduction* (Dec 2026) · [Keith T Jones](https://sussexcancer.org/directory/keith-t-jones) · [Read paper](https://doi.org/10.1093/molehr/gaag068)
+- **Frailty-adjusted dosing versus standard dosing of ixazomib, lenalidomide and dexamethasone induction therapy for patients with newly diagnosed multiple myeloma (UKMRA-Myeloma XIV [FiTNEss] trial): primary analysis of a multicentre, open-label, randomised, phase 3 trial** — *The Lancet. Haematology* (Dec 2026) · [John Jones](https://sussexcancer.org/directory/john-jones) · [Read paper](https://doi.org/10.1016/s2352-3026(26)00276-0)
+- **Antithrombotic and Hematological Risk Exposures in Dermatological Surgery: A Systematic Review and Meta-Analysis** — *Dermatologic Surgery* (Nov 2026) · [Maha Theeb](https://sussexcancer.org/directory/maha-theeb) · [Read paper](https://doi.org/10.1097/dss.0000000000005496)
+- **Structural and functional signatures distinguish gain- and loss-of-function cancer mutations across diverse protein families** — *bioRxiv* (Nov 2026) · [Biniam Haile](https://sussexcancer.org/directory/biniam-haile), [Frances Pearl](https://sussexcancer.org/directory/frances-pearl) · [Read paper](https://doi.org/10.64898/2026.11.26.769491)
+- **Interventions and antibiotic use at the end of life: a hospital palliative care team analysis** — *BMJ Supportive & Palliative Care* (Nov 2026) · [Michael Lear](https://sussexcancer.org/directory/michael-lear), [Ellie Mcliesh](https://sussexcancer.org/directory/ellie-mcliesh), [Joanne Munns](https://sussexcancer.org/directory/joanne-munns), [Emily Savage](https://sussexcancer.org/directory/emily-savage), [Ollie Minton](https://sussexcancer.org/directory/ollie-minton) · [Read paper](https://doi.org/10.1136/spcare-2026-006224)
 - **TTF-1 and PD-L1 interplay as prognostic biomarkers in first-line metastatic lung adenocarcinoma: a multicentre real-world study** — *The Oncologist* (Nov 2026) · [Ruwani Mawella](https://sussexcancer.org/directory/ruwani-mawella), [Kamarul Ahmad Zaki](https://sussexcancer.org/directory/kamarul-ahmad-zaki), [Giuseppe Luigi Banna](https://sussexcancer.org/directory/giuseppe-luigi-banna) · [Read paper](https://doi.org/10.1093/oncolo/oyag469)
 - **Salpyran ligands at the interface of copper chemistry and biology: structure-function relationships, metal selectivity, redox control, and biological interactions** — *Dalton Transactions* (Nov 2026) · [Ahmed Elzein](https://sussexcancer.org/directory/ahmed-elzein), [Nikolaos Sideris](https://sussexcancer.org/directory/nikolaos-sideris), [Alexander C Dixon](https://sussexcancer.org/directory/alexander-c-dixon), [Jack Devonport](https://sussexcancer.org/directory/jack-devonport), [Nsikak B Essien](https://sussexcancer.org/directory/nsikak-b-essien), and 8 more SCRC researchers · [Read paper](https://doi.org/10.1039/d6dt02297a)
 - **Survival Outcomes of Sequential Therapies in Malignant Pleural Mesothelioma: A Real-World Analysis of Second-Line Treatment With Nivolumab or Carboplatin-Pemetrexed** — *JCO Oncology Practice* (Nov 2026) · [Yvonne Mangan](https://sussexcancer.org/directory/yvonne-mangan), [Kamarul Ahmad Zaki](https://sussexcancer.org/directory/kamarul-ahmad-zaki), [Giuseppe Luigi Banna](https://sussexcancer.org/directory/giuseppe-luigi-banna) · [Read paper](https://doi.org/10.1200/op-26-00765)
-- **Cross-specialty Triple M syndrome clinical practice guide: immune checkpoint inhibitor associated myasthenia-myositis-myocarditis overlap syndrome** — *BMJ Oncology* (Nov 2026) · [Antony Carr](https://sussexcancer.org/directory/antony-carr), [Anna Olsson-Brown](https://sussexcancer.org/directory/anna-olsson-brown) · [Read paper](https://doi.org/10.1136/bmjonc-2026-001365)
+- **Cross-specialty Triple M syndrome clinical practice guide: immune checkpoint inhibitor associated myasthenia-myositis-myocarditis overlap syndrome** — *BMJ Oncology* (Nov 2026) · [Anna Olsson-Brown](https://sussexcancer.org/directory/anna-olsson-brown) · [Read paper](https://doi.org/10.1136/bmjonc-2026-001365)
 - **Towards optimal use of antithrombotic therapy of people with cancer at the end of life: protocol for the clustered randomised controlled trial evaluating the 'CoClarity' shared decision support tool** — *BMJ Open* (Nov 2026) · [Ollie Minton](https://sussexcancer.org/directory/ollie-minton) · [Read paper](https://doi.org/10.1136/bmjopen-2026-117674)
+- **Retifanlimab for anal cancer in people living with HIV: an analysis from prospective immunotherapy studies with prespecified HIV-focused endpoints** — *ESMO Gastrointestinal Oncology* (Nov 2026) · [Duncan Gilbert](https://sussexcancer.org/directory/duncan-gilbert) · [Read paper](https://doi.org/10.1016/j.esmogo.2026.100441)
 
 ---
 
