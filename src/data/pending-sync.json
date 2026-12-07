@@ -1,24 +1,140 @@
 {
   "mode": "pending",
-  "status": "Pending Approval (#2) — 0 papers, 0 grants, 0 researchers",
-  "lastSyncAt": "2026-11-30T19:51:17Z",
-  "lastSyncDisplay": "2026-11-30 19:51 UTC",
+  "status": "Pending Approval (#2) — 5 papers, 0 grants, 2 researchers",
+  "lastSyncAt": "2026-12-07T20:24:15Z",
+  "lastSyncDisplay": "2026-12-07 20:24 UTC",
   "prNumber": 2,
   "prUrl": "https://github.com/SiFTW/SCRC-website/pull/2",
   "previewUrl": "",
   "actor": "",
   "note": "",
-  "newPublications": [],
+  "newPublications": [
+    {
+      "doi": "10.1093/molehr/gaag068",
+      "doiUrl": "https://doi.org/10.1093/molehr/gaag068",
+      "title": "DNA damage and repair ability in mouse oocytes: a systematic review",
+      "journal": "Molecular human reproduction",
+      "pubDate": "2026-12-04",
+      "year": 2026,
+      "sussexLeadAuthor": true,
+      "scrcAuthors": [
+        {
+          "slug": "keith-t-jones",
+          "name": "Keith T Jones"
+        }
+      ],
+      "interests": [
+        "Breast and Gynae",
+        "Genome Damage"
+      ]
+    },
+    {
+      "doi": "10.1016/s2352-3026(26)00276-0",
+      "doiUrl": "https://doi.org/10.1016/s2352-3026(26)00276-0",
+      "title": "Frailty-adjusted dosing versus standard dosing of ixazomib, lenalidomide and dexamethasone induction therapy for patients with newly diagnosed multiple myeloma (UKMRA-Myeloma XIV [FiTNEss] trial): primary analysis of a multicentre, open-label, randomised, phase 3 trial",
+      "journal": "The Lancet. Haematology",
+      "pubDate": "2026-12-01",
+      "year": 2026,
+      "sussexLeadAuthor": false,
+      "scrcAuthors": [
+        {
+          "slug": "john-jones",
+          "name": "John Jones"
+        }
+      ],
+      "interests": [
+        "Blood Cancers",
+        "Clinical Trials",
+        "Public Health"
+      ]
+    },
+    {
+      "doi": "10.1097/dss.0000000000005496",
+      "doiUrl": "https://doi.org/10.1097/dss.0000000000005496",
+      "title": "Antithrombotic and Hematological Risk Exposures in Dermatological Surgery: A Systematic Review and Meta-Analysis",
+      "journal": "Dermatologic surgery : official publication for American Society for Dermatologic Surgery [et al.]",
+      "pubDate": "2026-11-30",
+      "year": 2026,
+      "sussexLeadAuthor": false,
+      "scrcAuthors": [
+        {
+          "slug": "maha-theeb",
+          "name": "Maha Theeb"
+        }
+      ],
+      "interests": [
+        "Blood Cancers"
+      ]
+    },
+    {
+      "doi": "10.64898/2026.11.26.769491",
+      "doiUrl": "https://doi.org/10.64898/2026.11.26.769491",
+      "title": "Structural and functional signatures distinguish gain- and loss-of-function cancer mutations across diverse protein families",
+      "journal": "bioRxiv",
+      "pubDate": "2026-11-30",
+      "year": 2026,
+      "sussexLeadAuthor": false,
+      "scrcAuthors": [
+        {
+          "slug": "biniam-haile",
+          "name": "Biniam Haile"
+        },
+        {
+          "slug": "frances-pearl",
+          "name": "Frances Pearl"
+        }
+      ],
+      "interests": [
+        "Computational",
+        "Structural Biology",
+        "Biochemistry"
+      ]
+    },
+    {
+      "doi": "10.1016/j.esmogo.2026.100441",
+      "doiUrl": "https://doi.org/10.1016/j.esmogo.2026.100441",
+      "title": "Retifanlimab for anal cancer in people living with HIV: an analysis from prospective immunotherapy studies with prespecified HIV-focused endpoints",
+      "journal": "ESMO gastrointestinal oncology",
+      "pubDate": "2026-11-18",
+      "year": 2026,
+      "sussexLeadAuthor": false,
+      "scrcAuthors": [
+        {
+          "slug": "duncan-gilbert",
+          "name": "Duncan Gilbert"
+        }
+      ],
+      "interests": [
+        "Patient-reported Outcomes",
+        "Immunology"
+      ]
+    }
+  ],
   "newGrants": [],
-  "newResearchers": [],
+  "newResearchers": [
+    {
+      "slug": "keith-t-jones",
+      "name": "Keith T Jones",
+      "summary": "Researcher (University of Sussex)",
+      "orcid": "0000-0002-0294-0851",
+      "path": "src/content/people/keith-t-jones.md"
+    },
+    {
+      "slug": "maha-theeb",
+      "name": "Maha Theeb",
+      "summary": "Clinician / Researcher (University Hospitals Sussex NHS Foundation Trust)",
+      "orcid": "",
+      "path": "src/content/people/maha-theeb.md"
+    }
+  ],
   "unverifiedFollowOn": [],
   "newsletterCounts": {
     "followOnProjects": 3,
     "followOnAwards": 3,
-    "newsItems": 0,
+    "newsItems": 1,
     "recentGrants": 4,
-    "selectedPubs": 5,
-    "recentPubs": 5,
+    "selectedPubs": 8,
+    "recentPubs": 11,
     "unverifiedAlerts": 0
   }
 }
