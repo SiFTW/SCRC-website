@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import YouTubeEmbed from '../components/YouTubeEmbed.astro';
 import site from '../data/site.json';
 
 const quotes = [
@@ -22,6 +23,24 @@ const quotes = [
     text: 'Our central goal is improved patient outcomes through supporting world-leading collaborative research.',
     author: 'Professor Timothy Humphrey',
     role: 'Co-Director',
+  },
+];
+
+const launchVideos = [
+  {
+    id: 'jhBIu3hOow0',
+    title: 'BBC South East Coverage — Sussex Cancer Research Centre Launch',
+    caption: 'BBC South East Coverage',
+  },
+  {
+    id: '9LZ-9NL0nrk',
+    title: 'Sussex Cancer Research Centre Launch Video by Strange Films and Music',
+    caption: 'Launch video by “Strange Films and Music”',
+  },
+  {
+    id: 'qvAdeTex5e4',
+    title: 'BBC Radio Sussex Coverage — Sussex Cancer Research Centre Launch',
+    caption: 'BBC Radio Sussex Coverage',
   },
 ];
 ---
@@ -76,13 +95,13 @@ const quotes = [
 
   <!-- Launch & Research Press -->
   <section class="section section--white">
-    <div class="container container--narrow">
+    <div class="container">
       <h2>Launch Press</h2>
-      <p>
+      <p style="max-width:var(--container-narrow);">
         The Sussex Cancer Research Centre launched in June 2024 on the University of Sussex campus,
         with coverage across BBC South East, BBC Radio Sussex, and The Argus.
       </p>
-      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-bottom:3rem;">
+      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-bottom:2rem;">
         <a href="/s/SCRC_press.pdf" class="btn btn--primary btn--sm" download>
           Read the Press Release (PDF)
         </a>
@@ -96,54 +115,69 @@ const quotes = [
         </a>
       </div>
 
-      <h2>Research Press</h2>
-      <p>Research we have supported has attracted major national and regional press coverage:</p>
-      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-bottom:3rem;">
-        <a
-          href="https://www.bbc.co.uk/news/articles/ck3r5z2d8zrwo"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn--mint btn--sm"
-        >
-          Renske McFarlane’s Menopause Clinic (BBC) ↗
-        </a>
+      <div class="video-grid">
+        {launchVideos.map((video) => (
+          <YouTubeEmbed id={video.id} title={video.title} caption={video.caption} />
+        ))}
       </div>
 
-      <h2>Creative Community Engagement Press</h2>
-      <p>Our creative community engagement awarded projects have attracted substantial press attention:</p>
-      <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
-        <a
-          href="https://www.bbc.co.uk/news/articles/cewk9e80yd7o"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn--outline btn--sm"
-        >
-          BBC News Story ↗
-        </a>
-        <a
-          href="https://uk.news.yahoo.com/woman-pioneers-way-power-back-131554431.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn--outline btn--sm"
-        >
-          Yahoo News Story ↗
-        </a>
-        <a
-          href="https://www.sussexchamberofcommerce.co.uk/resource/sussex-cancer-fund-supports-words-from-the-waiting-room-a-creative-writing-initiative-for-those-affected-by-cancer.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn--outline btn--sm"
-        >
-          Sussex Chamber of Commerce ↗
-        </a>
-        <a
-          href="https://www.theargus.co.uk/news/25228813.brighton-artist-creates-exhibition-cancer-diagnosis/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn--outline btn--sm"
-        >
-          The Argus Story ↗
-        </a>
+      <div
+        class="grid grid--2"
+        style="margin-top:3.5rem; padding-top:3rem; border-top:1px solid var(--scrc-border);"
+      >
+        <div>
+          <h2>Research Press</h2>
+          <p>Research we have supported has attracted major national and regional press coverage:</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+            <a
+              href="https://www.bbc.co.uk/news/articles/ck3r5z2d8zrwo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--mint btn--sm"
+            >
+              Renske McFarlane’s Menopause Clinic (BBC) ↗
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h2>Creative Community Engagement Press</h2>
+          <p>Our creative community engagement awarded projects have attracted substantial press attention:</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+            <a
+              href="https://www.bbc.co.uk/news/articles/cewk9e80yd7o"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline btn--sm"
+            >
+              BBC News Story ↗
+            </a>
+            <a
+              href="https://uk.news.yahoo.com/woman-pioneers-way-power-back-131554431.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline btn--sm"
+            >
+              Yahoo News Story ↗
+            </a>
+            <a
+              href="https://www.sussexchamberofcommerce.co.uk/resource/sussex-cancer-fund-supports-words-from-the-waiting-room-a-creative-writing-initiative-for-those-affected-by-cancer.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline btn--sm"
+            >
+              Sussex Chamber of Commerce ↗
+            </a>
+            <a
+              href="https://www.theargus.co.uk/news/25228813.brighton-artist-creates-exhibition-cancer-diagnosis/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline btn--sm"
+            >
+              The Argus Story ↗
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
