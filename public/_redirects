@@ -5,7 +5,6 @@
 /contact /contact-us 301
 /mentorship /mentor 301
 /directory /people#directory 301
-/directory/category/* /people#directory 301
 /blood-events /events?theme=blood 301
 /brain-events /events?theme=brain 301
 /fatigue-events /events?theme=fatigue 301
@@ -20,4 +19,17 @@
 /lymi27 /events-details/lymit-2027 301
 /lymit27 /events-details/lymit-2027 301
 /events-details/lymit-2026 /events-details/lymit-2027 301
+
+# Temporary redirects to legacy Squarespace site (pages not yet migrated)
+/vicharatest https://earthworm-oarfish-w46w.squarespace.com/vicharatest 302
+/vicharatest/ https://earthworm-oarfish-w46w.squarespace.com/vicharatest 302
+/stressandbreast https://earthworm-oarfish-w46w.squarespace.com/vicharatest 302
+/stressandbreast/ https://earthworm-oarfish-w46w.squarespace.com/vicharatest 302
+/fatigue https://earthworm-oarfish-w46w.squarespace.com/home-3-1 302
+/fatigue/ https://earthworm-oarfish-w46w.squarespace.com/home-3-1 302
+/home-3-1 https://earthworm-oarfish-w46w.squarespace.com/home-3-1 302
+/home-3-1/ https://earthworm-oarfish-w46w.squarespace.com/home-3-1 302
+
+# Dynamic / wildcard redirects (kept after static rules per Cloudflare _redirects guidance)
+/directory/category/* /people#directory 301
 
