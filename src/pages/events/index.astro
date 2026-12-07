@@ -107,7 +107,7 @@ function formatTimeRange(start: Date, end?: Date) {
               <div class="card-body">
                 <div class="card-meta">
                   <time datetime={ev.data.startDate.toISOString()}>
-                    {formatDate(ev.data.startDate)} · {formatTimeRange(ev.data.startDate, ev.data.endDate)}
+                    {formatDate(ev.data.startDate)} · {ev.data.allDay ? 'Save the date' : formatTimeRange(ev.data.startDate, ev.data.endDate)}
                   </time>
                 </div>
                 {ev.data.location && (

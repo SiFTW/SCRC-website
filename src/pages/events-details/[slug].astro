@@ -41,11 +41,16 @@ const mapsUrl = event.data.location
 function toCalStamp(d: Date) {
   return d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
 }
+function toAllDayStamp(d: Date, addDays = 0) {
+  const dt = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + addDays));
+  return dt.toISOString().slice(0, 10).replace(/-/g, '');
+}
+const gcalDates = event.data.allDay
+  ? `${toAllDayStamp(event.data.startDate, 0)}/${toAllDayStamp(event.data.startDate, 1)}`
+  : `${toCalStamp(event.data.startDate)}/${toCalStamp(event.data.endDate || event.data.startDate)}`;
 const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
   event.data.title
-)}&dates=${toCalStamp(event.data.startDate)}/${toCalStamp(
-  event.data.endDate || event.data.startDate
-)}&location=${encodeURIComponent(event.data.location)}&details=${encodeURIComponent(
+)}&dates=${gcalDates}&location=${encodeURIComponent(event.data.location)}&details=${encodeURIComponent(
   event.data.excerpt || event.data.title
 )}`;
 
@@ -86,7 +91,7 @@ const isExternalSignup = signupHref.startsWith('http');
       <div class="callout callout--mint" style="margin-bottom:2rem; display:grid; gap:0.5rem;">
         <div><strong>Date:</strong> {dateFormatted}</div>
         <div>
-          <strong>Time:</strong> {startTime}{endTime && endTime !== startTime ? ` – ${endTime}` : ''}
+          <strong>Time:</strong> {event.data.allDay ? 'Save the date (times TBC)' : `${startTime}${endTime && endTime !== startTime ? ` – ${endTime}` : ''}`}
         </div>
         {event.data.location && (
           <div>

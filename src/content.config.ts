@@ -21,6 +21,7 @@ const events = defineCollection({
     title: z.string(),
     startDate: z.coerce.date(),
     endDate: z.coerce.date().optional(),
+    allDay: z.boolean().default(false),
     location: z.string().default(''),
     excerpt: z.string().default(''),
     featured: z.boolean().default(false),

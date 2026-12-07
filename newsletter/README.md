@@ -19,8 +19,9 @@ Every section in `latest.md` strictly follows [Curated.co's supported Markdown](
 
 ## Monthly Archive
 
+- [2026-12 Digest](archive/2026-12.md)
 - [2026-11 Digest](archive/2026-11.md)
 
 ---
 
-*Last updated: 2026-11-29*
+*Last updated: 2026-12-07*

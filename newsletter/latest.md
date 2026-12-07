@@ -1,7 +1,7 @@
-# SCRC Newsletter Digest — 29 November 2026
+# SCRC Newsletter Digest — 7 December 2026
 
 > **Curated.co-ready Markdown** covering **all updates since Issue 21 (17 November 2026)**.  
-> Highlights: **3** follow-on awards · **0** website news items · **4** external grants · **5** publications (**5** highlights).  
+> Highlights: **3** follow-on awards · **1** website news items · **4** external grants · **5** publications (**5** highlights).  
 > Copy any individual section below straight into Curated.co, or use the interactive copy helper at [sussexcancer.org/newsletter-digest](https://sussexcancer.org/newsletter-digest).
 
 ---
@@ -24,7 +24,17 @@ Explore all SCRC-funded projects and their follow-on funding on the [SCRC Fundin
 
 *Suggested Curated.co category: News or Updates from the SCRC*
 
-No new website news articles published since the last newsletter (17 November 2026).
+### [Save the Date: Tuesday 6th July 2027 — The 4th Annual SCRC Research Symposium](https://sussexcancer.org/news/save-the-date-tuesday-6th-july-2027-the-4th-annual-scrc-symposium)
+
+*Published 7 December 2026*
+
+Please save the date for the Sussex Cancer Research Centre Annual Symposium, taking place on Tuesday 6th July 2027, at the Chowen Lecture Theatre, Falmer Campus.
+
+Keep an eye on this newsletter and our news pages to see when tickets go live: [sussexcancer.org/news](https://sussexcancer.org/news/).
+
+We hope you can join us and look forward to seeing you there!
+
+[Read the full story on sussexcancer.org](https://sussexcancer.org/news/save-the-date-tuesday-6th-july-2027-the-4th-annual-scrc-symposium).
 
 ---
 
@@ -34,14 +44,14 @@ No new website news articles published since the last newsletter (17 November 20
 
 Congratulations to SCRC researchers across Sussex who have recently secured new external grant funding:
 
+- **The Living With Metastatic Breast Cancer 3 (LIMBER3) study**  
+  [Valerie Shilling](https://sussexcancer.org/directory/valerie-shilling) · Feb 2027 – Jan 2029 · [View on Sussex Elements](https://profiles.sussex.ac.uk/p126957-valerie-shilling/grants)
 - **miRNA–mRNA Networks as Targets for Novel Immunotherapy in Triple-Negative Breast Cancer**  
   **Action Against Cancer** · [Leandro Castellano](https://sussexcancer.org/directory/leandro-castellano) · Feb 2026 – Jan 2027 · [View on Sussex Elements](https://profiles.sussex.ac.uk/p437664-leandro-castellano/grants)
 - **Enhancing Drug Discovery: Revolutionising Permeability Predictions with Dynascreen**  
   **Innovate UK** · [Chandrasekhar Venkataraman](https://sussexcancer.org/directory/chandrasekhar-venkataraman) · Jan 2025 – Mar 2025 · [View on Sussex Elements](https://profiles.sussex.ac.uk/p203407-chandrasekhar-venkataraman/grants)
 - **The role of the stable enhancer RNA ERASER in Oestrogen Receptor positive Breast Cancer growth and resistance**  
   **Action Against Cancer** · [Leandro Castellano](https://sussexcancer.org/directory/leandro-castellano) · Oct 2023 – Mar 2027 · [View on Sussex Elements](https://profiles.sussex.ac.uk/p437664-leandro-castellano/grants)
-- **The Living With Metastatic Breast Cancer 3 (LIMBER3) study**  
-  [Valerie Shilling](https://sussexcancer.org/directory/valerie-shilling) · Feb 2027 – Jan 2029 · [View on Sussex Elements](https://profiles.sussex.ac.uk/p126957-valerie-shilling/grants)
 
 Browse researcher profiles and active grants in the [SCRC Directory](https://sussexcancer.org/people).
 
