@@ -6,8 +6,11 @@ location: "Brighton i360, Kings Road, Brighton, England, BN1 2LN"
 excerpt: "LyMIT highlights cutting-edge interdisciplinary research in lymphoid malignancies, featuring confirmed speakers from across the UK and Europe plus “elevator pitches” up the Brighton i360 tower. Registration is now open."
 featured: true
 image: "/images/events/lymitlogo-742fc4e4.png"
-signupUrl: "https://onlineshop.sussex.ac.uk/product-catalogue/conference-seminars/brighton-and-sussex-medical-school/lymit-2027-ecrphd-students"
-signupLabel: "Register (ECR & PhD Students)"
+signupLinks:
+  - label: "Register: ECR & PhD Students (£50)"
+    url: "https://onlineshop.sussex.ac.uk/product-catalogue/conference-seminars/brighton-and-sussex-medical-school/lymit-2027-ecrphd-students"
+  - label: "Register: PIs & Group Leaders (£150)"
+    url: "https://onlineshop.sussex.ac.uk/product-catalogue/conference-seminars/brighton-and-sussex-medical-school/lymit-2027-non-ecrphd-students"
 categories: ["themes"]
 tags: ["blood", "lymit"]
 ---
@@ -34,7 +37,7 @@ tags: ["blood", "lymit"]
     <a href="https://onlineshop.sussex.ac.uk/product-catalogue/conference-seminars/brighton-and-sussex-medical-school/lymit-2027-ecrphd-students" target="_blank" rel="noopener noreferrer">Register via University of Sussex Online Shop ↗</a>
   </li>
   <li>
-    <strong>Group Leaders (£150):</strong>
+    <strong>PIs &amp; Group Leaders (£150):</strong>
     <a href="https://onlineshop.sussex.ac.uk/product-catalogue/conference-seminars/brighton-and-sussex-medical-school/lymit-2027-non-ecrphd-students" target="_blank" rel="noopener noreferrer">Register via University of Sussex Online Shop ↗</a>
   </li>
 </ul>

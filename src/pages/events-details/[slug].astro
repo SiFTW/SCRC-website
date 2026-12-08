@@ -72,7 +72,10 @@ const signupLabel =
     : isSymposium
     ? 'Submit Poster Abstract'
     : 'Sign up to attend');
-const isExternalSignup = signupHref.startsWith('http');
+const signupButtons =
+  event.data.signupLinks && event.data.signupLinks.length > 0
+    ? event.data.signupLinks
+    : [{ url: signupHref, label: signupLabel }];
 ---
 
 <BaseLayout
@@ -100,14 +103,19 @@ const isExternalSignup = signupHref.startsWith('http');
           </div>
         )}
         <div style="margin-top:0.75rem; display:flex; gap:0.65rem; flex-wrap:wrap;">
-          <a
-            href={signupHref}
-            target={isExternalSignup ? '_blank' : undefined}
-            rel={isExternalSignup ? 'noopener noreferrer' : undefined}
-            class="btn btn--primary btn--sm"
-          >
-            {signupLabel}{isExternalSignup ? ' ↗' : ''}
-          </a>
+          {signupButtons.map((btn) => {
+            const isExt = btn.url.startsWith('http');
+            return (
+              <a
+                href={btn.url}
+                target={isExt ? '_blank' : undefined}
+                rel={isExt ? 'noopener noreferrer' : undefined}
+                class="btn btn--primary btn--sm"
+              >
+                {btn.label}{isExt ? ' ↗' : ''}
+              </a>
+            );
+          })}
           <a href={gcalUrl} target="_blank" rel="noopener noreferrer" class="btn btn--white btn--sm">
             + Add to Google Calendar
           </a>
@@ -137,17 +145,26 @@ const isExternalSignup = signupHref.startsWith('http');
         <div>
           <strong style="display:block; margin-bottom:0.2rem;">Interested in attending?</strong>
           <span style="font-size:0.92rem; color:var(--scrc-muted);">
-            Register your interest and receive meeting invitations directly.
+            {signupButtons.length > 1
+              ? 'Select your registration tier below to book your place.'
+              : 'Register your interest and receive meeting invitations directly.'}
           </span>
         </div>
-        <a
-          href={signupHref}
-          target={isExternalSignup ? '_blank' : undefined}
-          rel={isExternalSignup ? 'noopener noreferrer' : undefined}
-          class="btn btn--primary btn--sm"
-        >
-          {signupLabel}{isExternalSignup ? ' ↗' : ''}
-        </a>
+        <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+          {signupButtons.map((btn) => {
+            const isExt = btn.url.startsWith('http');
+            return (
+              <a
+                href={btn.url}
+                target={isExt ? '_blank' : undefined}
+                rel={isExt ? 'noopener noreferrer' : undefined}
+                class="btn btn--primary btn--sm"
+              >
+                {btn.label}{isExt ? ' ↗' : ''}
+              </a>
+            );
+          })}
+        </div>
       </div>
     </div>
   </article>

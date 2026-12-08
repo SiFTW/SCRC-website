@@ -28,6 +28,14 @@ const events = defineCollection({
     image: z.string().optional(),
     signupUrl: z.string().optional(),
     signupLabel: z.string().optional(),
+    signupLinks: z
+      .array(
+        z.object({
+          label: z.string(),
+          url: z.string(),
+        })
+      )
+      .optional(),
     categories: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
   }),
