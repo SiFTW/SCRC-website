@@ -1,7 +1,7 @@
 # SCRC Newsletter Digest — 16 December 2026
 
 > **Curated.co-ready Markdown** covering **all updates since Issue 22 (8 December 2026)**.  
-> Highlights: **0** follow-on awards · **0** website news items · **4** external grants · **4** publications (**3** highlights).  
+> Highlights: **0** follow-on awards · **0** website news items · **4** external grants · **3** publications (**2** highlights).  
 > Copy any individual section below straight into Curated.co, or use the interactive copy helper at [sussexcancer.org/newsletter-digest](https://sussexcancer.org/newsletter-digest).
 
 ---
@@ -49,9 +49,7 @@ Congratulations to all SCRC teams publishing impactful cancer research! Here are
 
 1. **Frailty-adjusted dosing versus standard dosing of ixazomib, lenalidomide and dexamethasone induction therapy for patients with newly diagnosed multiple myeloma (UKMRA-Myeloma XIV [FiTNEss] trial): primary analysis of a multicentre, open-label, randomised, phase 3 trial**  
    *The Lancet. Haematology* (December 2026) · SCRC authors: [John Jones](https://sussexcancer.org/directory/john-jones) · [Read paper](https://doi.org/10.1016/s2352-3026(26)00276-0)
-2. **Antithrombotic and Hematological Risk Exposures in Dermatological Surgery: A Systematic Review and Meta-Analysis**  
-   *Dermatologic Surgery* (November 2026) · SCRC authors: [Maha Theeb](https://sussexcancer.org/directory/maha-theeb) · [Read paper](https://doi.org/10.1097/dss.0000000000005496)
-3. **Retifanlimab for anal cancer in people living with HIV: an analysis from prospective immunotherapy studies with prespecified HIV-focused endpoints**  
+2. **Retifanlimab for anal cancer in people living with HIV: an analysis from prospective immunotherapy studies with prespecified HIV-focused endpoints**  
    *ESMO Gastrointestinal Oncology* (November 2026) · SCRC authors: [Duncan Gilbert](https://sussexcancer.org/directory/duncan-gilbert) · [Read paper](https://doi.org/10.1016/j.esmogo.2026.100441)
 
 See all peer-reviewed SCRC papers at [sussexcancer.org/publications](https://sussexcancer.org/publications).
@@ -62,11 +60,10 @@ See all peer-reviewed SCRC papers at [sussexcancer.org/publications](https://sus
 
 *Complete publication list for this period*
 
-All **4** peer-reviewed cancer-relevant SCRC publications since the last newsletter (8 December 2026):
+All **3** peer-reviewed cancer-relevant SCRC publications since the last newsletter (8 December 2026):
 
 - **Frailty-adjusted dosing versus standard dosing of ixazomib, lenalidomide and dexamethasone induction therapy for patients with newly diagnosed multiple myeloma (UKMRA-Myeloma XIV [FiTNEss] trial): primary analysis of a multicentre, open-label, randomised, phase 3 trial** — *The Lancet. Haematology* (Dec 2026) · [John Jones](https://sussexcancer.org/directory/john-jones) · [Read paper](https://doi.org/10.1016/s2352-3026(26)00276-0)
-- **Antithrombotic and Hematological Risk Exposures in Dermatological Surgery: A Systematic Review and Meta-Analysis** — *Dermatologic Surgery* (Nov 2026) · [Maha Theeb](https://sussexcancer.org/directory/maha-theeb) · [Read paper](https://doi.org/10.1097/dss.0000000000005496)
-- **Structural and functional signatures distinguish gain- and loss-of-function cancer mutations across diverse protein families** — *bioRxiv* (Nov 2026) · [Biniam Haile](https://sussexcancer.org/directory/biniam-haile), [Frances Pearl](https://sussexcancer.org/directory/frances-pearl) · [Read paper](https://doi.org/10.64898/2026.11.26.769491)
+- **Structural and functional signatures distinguish gain- and loss-of-function cancer mutations across diverse protein families** — *bioRxiv* (Nov 2026) · [Frances Pearl](https://sussexcancer.org/directory/frances-pearl), [Biniam Haile](https://sussexcancer.org/directory/biniam-haile) · [Read paper](https://doi.org/10.64898/2026.11.26.769491)
 - **Retifanlimab for anal cancer in people living with HIV: an analysis from prospective immunotherapy studies with prespecified HIV-focused endpoints** — *ESMO Gastrointestinal Oncology* (Nov 2026) · [Duncan Gilbert](https://sussexcancer.org/directory/duncan-gilbert) · [Read paper](https://doi.org/10.1016/j.esmogo.2026.100441)
 
 ---
