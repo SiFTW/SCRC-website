@@ -2,7 +2,7 @@
 
 This folder is updated automatically whenever the SCRC publications & grants sync runs (weekly on Mondays via GitHub Actions).
 
-**Last published Curated.co newsletter detected:** [Issue 21 — 17 November 2026](https://sussexcancer.curated.co/issues/21) (auto-detected from the Curated.co RSS feed).
+**Last published Curated.co newsletter detected:** [Issue 22 — 8 December 2026](https://sussexcancer.curated.co/issues/22) (auto-detected from the Curated.co RSS feed).
 
 ## Quick Access for Administrators
 
@@ -24,4 +24,4 @@ Every section in `latest.md` strictly follows [Curated.co's supported Markdown](
 
 ---
 
-*Last updated: 2026-12-07*
+*Last updated: 2026-12-16*
