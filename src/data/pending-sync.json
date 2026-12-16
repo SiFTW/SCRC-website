@@ -1,33 +1,14 @@
 {
   "mode": "pending",
-  "status": "Pending Approval (#2) — 5 papers, 0 grants, 2 researchers",
-  "lastSyncAt": "2026-12-07T20:24:15Z",
-  "lastSyncDisplay": "2026-12-07 20:24 UTC",
+  "status": "Pending Approval (#2) — 4 papers, 3 grants, 1 researchers",
+  "lastSyncAt": "2026-12-16T15:06:22Z",
+  "lastSyncDisplay": "2026-12-16 15:06 UTC",
   "prNumber": 2,
   "prUrl": "https://github.com/SiFTW/SCRC-website/pull/2",
   "previewUrl": "",
   "actor": "",
   "note": "",
   "newPublications": [
-    {
-      "doi": "10.1093/molehr/gaag068",
-      "doiUrl": "https://doi.org/10.1093/molehr/gaag068",
-      "title": "DNA damage and repair ability in mouse oocytes: a systematic review",
-      "journal": "Molecular human reproduction",
-      "pubDate": "2026-12-04",
-      "year": 2026,
-      "sussexLeadAuthor": true,
-      "scrcAuthors": [
-        {
-          "slug": "keith-t-jones",
-          "name": "Keith T Jones"
-        }
-      ],
-      "interests": [
-        "Breast and Gynae",
-        "Genome Damage"
-      ]
-    },
     {
       "doi": "10.1016/s2352-3026(26)00276-0",
       "doiUrl": "https://doi.org/10.1016/s2352-3026(26)00276-0",
@@ -110,15 +91,84 @@
       ]
     }
   ],
-  "newGrants": [],
-  "newResearchers": [
+  "newGrants": [
     {
-      "slug": "keith-t-jones",
-      "name": "Keith T Jones",
-      "summary": "Researcher (University of Sussex)",
-      "orcid": "0000-0002-0294-0851",
-      "path": "src/content/people/keith-t-jones.md"
+      "title": "Training program to engage flexible and disordered protein targets for therapeutic development: The oncogene β-catenin as showcase",
+      "funder": "HORIZON EUROPE Marie Sklodowska-Curie Actions",
+      "amount": 4510715,
+      "currency": "EUR",
+      "startDate": "2027-01-01",
+      "endDate": "2030-12-31",
+      "active": true,
+      "scrcMembers": [
+        {
+          "slug": "rhys-morgan",
+          "name": "Rhys Morgan"
+        }
+      ],
+      "sources": [
+        {
+          "label": "CORDIS (EU)",
+          "url": "https://cordis.europa.eu/project/id/101311592"
+        },
+        {
+          "label": "Sussex Elements",
+          "url": "https://profiles.sussex.ac.uk/p455013-rhys-morgan/grants"
+        }
+      ]
     },
+    {
+      "title": "Validating CLIC1 as a viable therapeutic target for the treatment of glioblastoma",
+      "funder": "",
+      "amount": null,
+      "currency": "GBP",
+      "startDate": "2027-01-01",
+      "endDate": "2027-12-31",
+      "active": true,
+      "scrcMembers": [
+        {
+          "slug": "antony-oliver",
+          "name": "Antony Oliver"
+        },
+        {
+          "slug": "erika-mancini",
+          "name": "Erika Mancini"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Sussex Elements",
+          "url": "https://profiles.sussex.ac.uk/p265618-antony-oliver/grants"
+        }
+      ]
+    },
+    {
+      "title": "Inhibition of DNA2 as a novel anti-cancer strategy",
+      "funder": "",
+      "amount": null,
+      "currency": "GBP",
+      "startDate": "2026-08-01",
+      "endDate": "2028-07-31",
+      "active": true,
+      "scrcMembers": [
+        {
+          "slug": "erika-mancini",
+          "name": "Erika Mancini"
+        },
+        {
+          "slug": "ulrich-rass",
+          "name": "Ulrich Rass"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Sussex Elements",
+          "url": "https://profiles.sussex.ac.uk/p355699-erika-mancini/grants"
+        }
+      ]
+    }
+  ],
+  "newResearchers": [
     {
       "slug": "maha-theeb",
       "name": "Maha Theeb",
@@ -127,14 +177,27 @@
       "path": "src/content/people/maha-theeb.md"
     }
   ],
-  "unverifiedFollowOn": [],
+  "unverifiedFollowOn": [
+    {
+      "projectTitle": "A new therapeutic option in acute myeloid leukaemia",
+      "projectCategory": "Pump-Priming Award",
+      "projectRound": "August 2025",
+      "piName": "Dr Antony Oliver",
+      "piSlug": "antony-oliver",
+      "grantTitle": "Validating CLIC1 as a viable therapeutic target for the treatment of glioblastoma",
+      "startDate": "2027-01-01",
+      "endDate": "2027-12-31",
+      "sourceLabel": "Sussex Elements",
+      "sourceUrl": "https://profiles.sussex.ac.uk/p265618-antony-oliver/grants"
+    }
+  ],
   "newsletterCounts": {
-    "followOnProjects": 3,
-    "followOnAwards": 3,
-    "newsItems": 1,
+    "followOnProjects": 0,
+    "followOnAwards": 0,
+    "newsItems": 0,
     "recentGrants": 4,
-    "selectedPubs": 8,
-    "recentPubs": 11,
-    "unverifiedAlerts": 0
+    "selectedPubs": 3,
+    "recentPubs": 4,
+    "unverifiedAlerts": 1
   }
 }
