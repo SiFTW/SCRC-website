@@ -21,10 +21,13 @@ Gemini AI triage via GEMINI_API_KEY) to:
 import argparse
 import glob
 import html as H
+import http.client
 import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -110,10 +113,40 @@ INTEREST_RULES = [
 ]
 
 
-def http_get_json(url: str, timeout: int = 25):
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+RETRYABLE_HTTP_CODES = {408, 429, 500, 502, 503, 504}
+
+
+def http_get_json(url: str, timeout: int = 60, retries: int = 4, backoff: float = 2.0):
+    for attempt in range(1, retries + 1):
+        req = urllib.request.Request(url, headers=HEADERS)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code not in RETRYABLE_HTTP_CODES or attempt == retries:
+                raise
+            delay = backoff * (2 ** (attempt - 1))
+            retry_after = e.headers.get("Retry-After") if e.headers else None
+            if retry_after:
+                try:
+                    delay = max(delay, float(retry_after.strip()))
+                except ValueError:
+                    pass
+            delay = min(delay, 30.0)
+            print(
+                f"Warning: HTTP {e.code} for {url[:80]}... (attempt {attempt}/{retries}); retrying in {delay:.1f}s",
+                file=sys.stderr,
+            )
+            time.sleep(delay)
+        except (TimeoutError, urllib.error.URLError, http.client.HTTPException, OSError, json.JSONDecodeError) as e:
+            if attempt == retries:
+                raise
+            delay = min(backoff * (2 ** (attempt - 1)), 30.0)
+            print(
+                f"Warning: {type(e).__name__}: {e} for {url[:80]}... (attempt {attempt}/{retries}); retrying in {delay:.1f}s",
+                file=sys.stderr,
+            )
+            time.sleep(delay)
 
 
 def strip_html(s: str) -> str:
@@ -180,7 +213,7 @@ def search_epmc(query: str, max_results: int = 200):
     results = []
     cursor = "*"
     while len(results) < max_results:
-        page_size = min(100, max_results - len(results))
+        page_size = min(50, max_results - len(results))
         url = (
             "https://www.ebi.ac.uk/europepmc/webservices/rest/search?"
             + urllib.parse.urlencode(
@@ -194,7 +227,7 @@ def search_epmc(query: str, max_results: int = 200):
                 }
             )
         )
-        data = http_get_json(url)
+        data = http_get_json(url, timeout=60, retries=4)
         batch = (data.get("resultList") or {}).get("result") or []
         if not batch:
             break
@@ -315,7 +348,7 @@ def format_apa_citation(rec: dict) -> str:
     year = rec.get("pubYear") or datetime.now(timezone.utc).year
     title = strip_html(rec.get("title") or "").rstrip(".")
     jinfo = rec.get("journalInfo") or {}
-    journal = ((jinfo.get("journal") or {}).get("title") or rec.get("bookOrReportDetails", {}).get("publisher") or "").strip()
+    journal = ((jinfo.get("journal") or {}).get("title") or (rec.get("bookOrReportDetails") or {}).get("publisher") or "").strip()
     vol = (jinfo.get("volume") or "").strip()
     issue = (jinfo.get("issue") or "").strip()
     pages = (rec.get("pageInfo") or "").strip()
@@ -342,7 +375,7 @@ def resolve_full_name_from_orcid(orcid: str):
     if orcid in _ORCID_NAME_CACHE:
         return _ORCID_NAME_CACHE[orcid]
     try:
-        data = http_get_json(f"https://pub.orcid.org/v3.0/{orcid}/person", timeout=5)
+        data = http_get_json(f"https://pub.orcid.org/v3.0/{orcid}/person", timeout=8, retries=2, backoff=1.0)
         name_obj = data.get("name") or {}
         given = ((name_obj.get("given-names") or {}).get("value") or "").strip()
         family = ((name_obj.get("family-name") or {}).get("value") or "").strip()
@@ -463,44 +496,73 @@ def main():
     print(f"Querying Europe PMC for publications from {since} to {until}...")
 
     candidates = {}
+    successful_queries = 0
+    failed_queries = 0
 
-    # 1. Regional Sussex / BSMS / Brighton / NHS Sussex broad cancer & indirect-cancer query
-    regional_query = (
-        '(AFF:"University of Sussex" OR AFF:"Brighton and Sussex Medical School" '
-        'OR AFF:"University of Brighton" OR AFF:"University Hospitals Sussex" '
-        'OR AFF:"East Sussex Healthcare" OR AFF:"Sussex Partnership" '
-        'OR AFF:"SHORE-C" OR AFF:"Genome Damage and Stability Centre") '
-        'AND (cancer OR tumour OR tumor OR oncology OR carcinoma OR leukaemia OR leukemia '
+    # 1. Regional Sussex / BSMS / Brighton / NHS Sussex broad cancer & indirect-cancer queries
+    # Split into smaller 2-affiliation groups so Europe PMC answers faster and avoids read timeouts.
+    regional_aff_groups = [
+        ('AFF:"University of Sussex"', 'AFF:"Genome Damage and Stability Centre"'),
+        ('AFF:"Brighton and Sussex Medical School"', 'AFF:"SHORE-C"'),
+        ('AFF:"University of Brighton"', 'AFF:"University Hospitals Sussex"'),
+        ('AFF:"East Sussex Healthcare"', 'AFF:"Sussex Partnership"'),
+    ]
+    cancer_terms = (
+        'cancer OR tumour OR tumor OR oncology OR carcinoma OR leukaemia OR leukemia '
         'OR lymphoma OR myeloma OR melanoma OR glioma OR glioblastoma OR sarcoma OR metastasis '
         'OR chemotherapy OR radiotherapy OR immunotherapy OR "DNA damage" OR "DNA repair" '
         'OR "genome stability" OR "genomic instability" OR "replication stress" '
         'OR "double-strand break" OR "homologous recombination" OR "cancer-related fatigue" '
         'OR "palliative care" OR "EORTC" OR "tumour microenvironment" OR "tumor microenvironment" '
-        'OR p53 OR BRCA1 OR BRCA2 OR PARP OR RAD51 OR Hsp90 OR PROTAC) '
-        f"AND FIRST_PDATE:[{since} TO {until}]"
+        'OR p53 OR BRCA1 OR BRCA2 OR PARP OR RAD51 OR Hsp90 OR PROTAC'
     )
     fetch_limit = max(250, args.max_new_papers * 2)
-    reg_hits = search_epmc(regional_query, max_results=fetch_limit)
-    print(f"  Regional Sussex query returned {len(reg_hits)} raw records")
-    for r in reg_hits:
-        key = normalize_doi(r.get("doi", "")) or r.get("pmid") or r.get("id")
-        if key:
-            candidates[key] = r
+    reg_hits_total = 0
+    for idx, aff_group in enumerate(regional_aff_groups, start=1):
+        aff_clause = " OR ".join(aff_group)
+        regional_query = f"({aff_clause}) AND ({cancer_terms}) AND FIRST_PDATE:[{since} TO {until}]"
+        try:
+            reg_hits = search_epmc(regional_query, max_results=fetch_limit)
+            successful_queries += 1
+            reg_hits_total += len(reg_hits)
+            for r in reg_hits:
+                key = normalize_doi(r.get("doi", "")) or r.get("pmid") or r.get("id")
+                if key and key not in candidates:
+                    candidates[key] = r
+        except Exception as e:
+            failed_queries += 1
+            print(f"Warning: Regional Sussex query {idx}/{len(regional_aff_groups)} failed ({type(e).__name__}: {e})", file=sys.stderr)
+    print(f"  Regional Sussex queries returned {reg_hits_total} raw records")
 
     # 2. Existing SCRC member ORCID query (batched in chunks of 20)
     orcid_list = sorted(by_orcid.keys())
     member_hits_total = 0
-    for i in range(0, len(orcid_list), 20):
+    total_orcid_chunks = (len(orcid_list) + 19) // 20
+    for chunk_idx, i in enumerate(range(0, len(orcid_list), 20), start=1):
         chunk = orcid_list[i : i + 20]
         or_clause = " OR ".join(f'AUTHORID:"{oid}"' for oid in chunk)
         mq = f"({or_clause}) AND FIRST_PDATE:[{since} TO {until}]"
-        mhits = search_epmc(mq, max_results=250)
-        member_hits_total += len(mhits)
-        for r in mhits:
-            key = normalize_doi(r.get("doi", "")) or r.get("pmid") or r.get("id")
-            if key and key not in candidates:
-                candidates[key] = r
+        try:
+            mhits = search_epmc(mq, max_results=250)
+            successful_queries += 1
+            member_hits_total += len(mhits)
+            for r in mhits:
+                key = normalize_doi(r.get("doi", "")) or r.get("pmid") or r.get("id")
+                if key and key not in candidates:
+                    candidates[key] = r
+        except Exception as e:
+            failed_queries += 1
+            print(f"Warning: Member ORCID query chunk {chunk_idx}/{total_orcid_chunks} failed ({type(e).__name__}: {e})", file=sys.stderr)
     print(f"  Member ORCID queries returned {member_hits_total} raw records ({len(candidates)} unique total)")
+
+    if successful_queries == 0:
+        print("Error: All Europe PMC queries failed; aborting sync rather than reporting up-to-date.", file=sys.stderr)
+        sys.exit(1)
+    if failed_queries > 0:
+        print(
+            f"Warning: {failed_queries} of {successful_queries + failed_queries} Europe PMC query chunk(s) failed; continuing with remaining results.",
+            file=sys.stderr,
+        )
 
     new_pubs = []
     new_members = []
