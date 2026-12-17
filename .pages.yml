@@ -352,6 +352,12 @@ content:
           - name: expertsFormUrl
             label: Experts by Experience Google Form URL
             type: string
+          - name: livedExperienceInputBriefingUrl
+            label: Lived Experience Research Input Briefing Doc URL
+            type: string
+          - name: livedExperienceInputFormUrl
+            label: Lived Experience Research Input Form URL
+            type: string
           - name: mentorFormUrl
             label: Mentor Scheme Google Form URL
             type: string
