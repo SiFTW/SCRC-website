@@ -9,8 +9,10 @@ interface FollowOnAward {
   currency?: string;
   leadPi?: string;
   leadPiSlug?: string;
+  coLeadPi?: string;
+  coLeadPiSlug?: string;
   title?: string;
-  url: string;
+  url?: string;
 }
 
 interface FundedProject {
@@ -31,7 +33,7 @@ interface SyncedGrant {
   amount?: number | null;
   currency?: string;
   startDate?: string;
-  investigators?: string[];
+  investigators?: (string | { name: string; slug?: string; role?: string })[];
   scrcMembers?: string[];
   sources?: { label: string; url: string }[];
 }
@@ -64,14 +66,17 @@ function formatFunder(raw: string | undefined): string {
 
 function formatAmount(amount: number | null | undefined, currency = 'GBP'): string {
   if (!amount || amount <= 0) return '';
+  const fracDigits = Number.isInteger(amount) ? 0 : 2;
   try {
     return new Intl.NumberFormat('en-GB', {
       style: 'currency',
       currency: currency || 'GBP',
-      maximumFractionDigits: 0,
+      minimumFractionDigits: fracDigits,
+      maximumFractionDigits: fracDigits,
     }).format(amount);
   } catch {
-    return `£${Math.round(amount).toLocaleString('en-GB')}`;
+    const val = fracDigits ? amount.toFixed(2) : Math.round(amount).toLocaleString('en-GB');
+    return `£${val}`;
   }
 }
 
@@ -83,6 +88,17 @@ function surnameOf(name: string | undefined): string {
   const parts = (name || '').toLowerCase().replace(/[^a-z\s-]/g, '').trim().split(/\s+/).filter(Boolean);
   return parts.length ? parts[parts.length - 1] : '';
 }
+
+const allVerifiedFollowOnTitles = new Set<string>(
+  [
+    ...(funding.fundedProjects.pumpPriming as FundedProject[]),
+    ...(funding.fundedProjects.creativeEngagement as FundedProject[]),
+    ...(funding.fundedProjects.studentships as FundedProject[]),
+  ]
+    .flatMap((p) => p.followOnFunding || [])
+    .map((a) => normTitle(a.title || ''))
+    .filter(Boolean)
+);
 
 /**
  * Combine verified follow-on awards on the project with any newer external grants
@@ -111,9 +127,9 @@ function getFollowOnAwards(proj: FundedProject): FollowOnAward[] {
         continue;
       }
 
-      // Skip if already represented by a verified followOnFunding entry
+      // Skip if already represented by a verified followOnFunding entry (on this or another project)
       let alreadyCovered = false;
-      for (const existingTitle of seenTitleNorms) {
+      for (const existingTitle of [...seenTitleNorms, ...allVerifiedFollowOnTitles]) {
         if (existingTitle && (gNorm.includes(existingTitle.slice(0, 28)) || existingTitle.includes(gNorm.slice(0, 28)))) {
           alreadyCovered = true;
           break;
@@ -130,7 +146,8 @@ function getFollowOnAwards(proj: FundedProject): FollowOnAward[] {
       seenKeys.add(key);
       seenTitleNorms.add(gNorm);
 
-      const firstInv = (grant.investigators || [])[0]?.trim() || '';
+      const rawFirstInv = (grant.investigators || [])[0];
+      const firstInv = (typeof rawFirstInv === 'string' ? rawFirstInv : rawFirstInv?.name || '').trim();
       const invSurname = surnameOf(firstInv);
       const diffLeadPi = firstInv && projPiSurname && invSurname && invSurname !== projPiSurname ? firstInv : undefined;
 
@@ -293,6 +310,50 @@ const studentshipProjects = (funding.fundedProjects.studentships as FundedProjec
                     {proj.institution && <span>, {proj.institution}</span>}
                   </p>
                 )}
+                {proj.resolvedFollowOn.length > 0 && (
+                  <div class="funding-followon-details">
+                    <p class="funding-followon-heading"><strong>Subsequent external funding:</strong></p>
+                    <ul>
+                      {proj.resolvedFollowOn.map((award) => {
+                        const amt = formatAmount(award.amount, award.currency);
+                        return (
+                          <li>
+                            <strong>{award.title || award.funder}</strong>
+                            {' — '}
+                            {award.funder}
+                            {amt && ` (${amt})`}
+                            {award.coLeadPi && (
+                              <>
+                                {'. Jointly led with '}
+                                {award.coLeadPiSlug ? (
+                                  <a href={`/directory/${award.coLeadPiSlug}`} class="scrc-author-link">{award.coLeadPi}</a>
+                                ) : (
+                                  award.coLeadPi
+                                )}
+                              </>
+                            )}
+                            {!award.coLeadPi && award.leadPi && (
+                              <>
+                                {'. Lead PI: '}
+                                {award.leadPiSlug ? (
+                                  <a href={`/directory/${award.leadPiSlug}`} class="scrc-author-link">{award.leadPi}</a>
+                                ) : (
+                                  award.leadPi
+                                )}
+                              </>
+                            )}
+                            {award.url && (
+                              <>
+                                {' '}
+                                <a href={award.url} target="_blank" rel="noopener noreferrer">View award ↗</a>
+                              </>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )}
                 {proj.projectUrl && (
                   <p style="margin-bottom:0; margin-top:0.75rem;">
                     <a href={proj.projectUrl} class="read-more">Read more about this project →</a>
@@ -306,19 +367,34 @@ const studentshipProjects = (funding.fundedProjects.studentships as FundedProjec
                 <span class="follow-on-label">Subsequent external funding:</span>
                 {proj.resolvedFollowOn.map((award) => {
                   const amt = formatAmount(award.amount, award.currency);
-                  return (
+                  const pillTitle = award.title ? `${award.title} (${award.funder})` : award.funder;
+                  return award.url ? (
                     <a
                       href={award.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       class="follow-on-pill"
-                      title={award.title ? `${award.title} (${award.funder})` : award.funder}
+                      title={pillTitle}
                     >
                       <span>{award.funder}</span>
                       {amt && <span class="follow-on-amt">{amt}</span>}
-                      {award.leadPi && <span class="follow-on-pi">· PI: {award.leadPi}</span>}
+                      {award.coLeadPi ? (
+                        <span class="follow-on-pi">· Jointly led with {award.coLeadPi}</span>
+                      ) : award.leadPi ? (
+                        <span class="follow-on-pi">· PI: {award.leadPi}</span>
+                      ) : null}
                       <span aria-hidden="true">↗</span>
                     </a>
+                  ) : (
+                    <span class="follow-on-pill follow-on-pill--static" title={pillTitle}>
+                      <span>{award.funder}</span>
+                      {amt && <span class="follow-on-amt">{amt}</span>}
+                      {award.coLeadPi ? (
+                        <span class="follow-on-pi">· Jointly led with {award.coLeadPi}</span>
+                      ) : award.leadPi ? (
+                        <span class="follow-on-pi">· PI: {award.leadPi}</span>
+                      ) : null}
+                    </span>
                   );
                 })}
               </div>
@@ -357,6 +433,50 @@ const studentshipProjects = (funding.fundedProjects.studentships as FundedProjec
                     )}
                   </p>
                 )}
+                {proj.resolvedFollowOn.length > 0 && (
+                  <div class="funding-followon-details">
+                    <p class="funding-followon-heading"><strong>Subsequent external funding:</strong></p>
+                    <ul>
+                      {proj.resolvedFollowOn.map((award) => {
+                        const amt = formatAmount(award.amount, award.currency);
+                        return (
+                          <li>
+                            <strong>{award.title || award.funder}</strong>
+                            {' — '}
+                            {award.funder}
+                            {amt && ` (${amt})`}
+                            {award.coLeadPi && (
+                              <>
+                                {'. Jointly led with '}
+                                {award.coLeadPiSlug ? (
+                                  <a href={`/directory/${award.coLeadPiSlug}`} class="scrc-author-link">{award.coLeadPi}</a>
+                                ) : (
+                                  award.coLeadPi
+                                )}
+                              </>
+                            )}
+                            {!award.coLeadPi && award.leadPi && (
+                              <>
+                                {'. Lead PI: '}
+                                {award.leadPiSlug ? (
+                                  <a href={`/directory/${award.leadPiSlug}`} class="scrc-author-link">{award.leadPi}</a>
+                                ) : (
+                                  award.leadPi
+                                )}
+                              </>
+                            )}
+                            {award.url && (
+                              <>
+                                {' '}
+                                <a href={award.url} target="_blank" rel="noopener noreferrer">View award ↗</a>
+                              </>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )}
                 {proj.projectUrl && (
                   <p style="margin-bottom:0; margin-top:0.75rem;">
                     <a href={proj.projectUrl} class="read-more">Read more about this project →</a>
@@ -370,19 +490,34 @@ const studentshipProjects = (funding.fundedProjects.studentships as FundedProjec
                 <span class="follow-on-label">Subsequent external funding:</span>
                 {proj.resolvedFollowOn.map((award) => {
                   const amt = formatAmount(award.amount, award.currency);
-                  return (
+                  const pillTitle = award.title ? `${award.title} (${award.funder})` : award.funder;
+                  return award.url ? (
                     <a
                       href={award.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       class="follow-on-pill"
-                      title={award.title ? `${award.title} (${award.funder})` : award.funder}
+                      title={pillTitle}
                     >
                       <span>{award.funder}</span>
                       {amt && <span class="follow-on-amt">{amt}</span>}
-                      {award.leadPi && <span class="follow-on-pi">· PI: {award.leadPi}</span>}
+                      {award.coLeadPi ? (
+                        <span class="follow-on-pi">· Jointly led with {award.coLeadPi}</span>
+                      ) : award.leadPi ? (
+                        <span class="follow-on-pi">· PI: {award.leadPi}</span>
+                      ) : null}
                       <span aria-hidden="true">↗</span>
                     </a>
+                  ) : (
+                    <span class="follow-on-pill follow-on-pill--static" title={pillTitle}>
+                      <span>{award.funder}</span>
+                      {amt && <span class="follow-on-amt">{amt}</span>}
+                      {award.coLeadPi ? (
+                        <span class="follow-on-pi">· Jointly led with {award.coLeadPi}</span>
+                      ) : award.leadPi ? (
+                        <span class="follow-on-pi">· PI: {award.leadPi}</span>
+                      ) : null}
+                    </span>
                   );
                 })}
               </div>
@@ -426,6 +561,50 @@ const studentshipProjects = (funding.fundedProjects.studentships as FundedProjec
                     {proj.institution && <span>, {proj.institution}</span>}
                   </p>
                 )}
+                {proj.resolvedFollowOn.length > 0 && (
+                  <div class="funding-followon-details">
+                    <p class="funding-followon-heading"><strong>Subsequent external funding:</strong></p>
+                    <ul>
+                      {proj.resolvedFollowOn.map((award) => {
+                        const amt = formatAmount(award.amount, award.currency);
+                        return (
+                          <li>
+                            <strong>{award.title || award.funder}</strong>
+                            {' — '}
+                            {award.funder}
+                            {amt && ` (${amt})`}
+                            {award.coLeadPi && (
+                              <>
+                                {'. Jointly led with '}
+                                {award.coLeadPiSlug ? (
+                                  <a href={`/directory/${award.coLeadPiSlug}`} class="scrc-author-link">{award.coLeadPi}</a>
+                                ) : (
+                                  award.coLeadPi
+                                )}
+                              </>
+                            )}
+                            {!award.coLeadPi && award.leadPi && (
+                              <>
+                                {'. Lead PI: '}
+                                {award.leadPiSlug ? (
+                                  <a href={`/directory/${award.leadPiSlug}`} class="scrc-author-link">{award.leadPi}</a>
+                                ) : (
+                                  award.leadPi
+                                )}
+                              </>
+                            )}
+                            {award.url && (
+                              <>
+                                {' '}
+                                <a href={award.url} target="_blank" rel="noopener noreferrer">View award ↗</a>
+                              </>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )}
                 {proj.projectUrl && (
                   <p style="margin-bottom:0; margin-top:0.75rem;">
                     <a href={proj.projectUrl} class="read-more">Read more about this project →</a>
@@ -439,19 +618,34 @@ const studentshipProjects = (funding.fundedProjects.studentships as FundedProjec
                 <span class="follow-on-label">Subsequent external funding:</span>
                 {proj.resolvedFollowOn.map((award) => {
                   const amt = formatAmount(award.amount, award.currency);
-                  return (
+                  const pillTitle = award.title ? `${award.title} (${award.funder})` : award.funder;
+                  return award.url ? (
                     <a
                       href={award.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       class="follow-on-pill"
-                      title={award.title ? `${award.title} (${award.funder})` : award.funder}
+                      title={pillTitle}
                     >
                       <span>{award.funder}</span>
                       {amt && <span class="follow-on-amt">{amt}</span>}
-                      {award.leadPi && <span class="follow-on-pi">· PI: {award.leadPi}</span>}
+                      {award.coLeadPi ? (
+                        <span class="follow-on-pi">· Jointly led with {award.coLeadPi}</span>
+                      ) : award.leadPi ? (
+                        <span class="follow-on-pi">· PI: {award.leadPi}</span>
+                      ) : null}
                       <span aria-hidden="true">↗</span>
                     </a>
+                  ) : (
+                    <span class="follow-on-pill follow-on-pill--static" title={pillTitle}>
+                      <span>{award.funder}</span>
+                      {amt && <span class="follow-on-amt">{amt}</span>}
+                      {award.coLeadPi ? (
+                        <span class="follow-on-pi">· Jointly led with {award.coLeadPi}</span>
+                      ) : award.leadPi ? (
+                        <span class="follow-on-pi">· PI: {award.leadPi}</span>
+                      ) : null}
+                    </span>
                   );
                 })}
               </div>
@@ -628,6 +822,43 @@ const studentshipProjects = (funding.fundedProjects.studentships as FundedProjec
     background: var(--scrc-mint);
     border-color: var(--scrc-teal-deep);
     color: var(--scrc-black);
+  }
+
+  .follow-on-pill--static {
+    cursor: default;
+  }
+
+  .follow-on-pill--static:hover {
+    background: var(--scrc-white);
+    border-color: var(--scrc-teal);
+  }
+
+  .funding-followon-details {
+    margin-top: 0.9rem;
+    padding: 0.75rem 0.95rem;
+    background: var(--scrc-mint-soft);
+    border-left: 3px solid var(--scrc-teal);
+    border-radius: 4px;
+    font-size: 0.9rem;
+  }
+
+  .funding-followon-heading {
+    margin-top: 0;
+    margin-bottom: 0.35rem;
+    color: var(--scrc-teal-deep);
+  }
+
+  .funding-followon-details ul {
+    margin: 0;
+    padding-left: 1.15rem;
+  }
+
+  .funding-followon-details li {
+    margin-bottom: 0.25rem;
+  }
+
+  .funding-followon-details li:last-child {
+    margin-bottom: 0;
   }
 
   .follow-on-amt {

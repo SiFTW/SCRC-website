@@ -1,5 +1,36 @@
 [
   {
+    "title": "Increasing physical activity in less active colorectal cancer patients (INSTEP): A feasibility study",
+    "funder": "NIHR Research for Patient Benefit (RfPB)",
+    "funderRef": "",
+    "amount": 316395.93,
+    "currency": "GBP",
+    "startDate": "",
+    "endDate": "",
+    "active": true,
+    "manual": true,
+    "investigators": [
+      {
+        "name": "Luke Hodgson",
+        "slug": "luke-hodgson",
+        "role": "Joint Lead"
+      },
+      {
+        "name": "Sally Wheelwright",
+        "slug": "sally-wheelwright",
+        "role": "Joint Lead"
+      }
+    ],
+    "scrcMembers": [
+      "luke-hodgson",
+      "sally-wheelwright"
+    ],
+    "sources": [],
+    "startYear": null,
+    "endYear": null,
+    "discoveredDate": "2026-12-17"
+  },
+  {
     "title": "The Living With Metastatic Breast Cancer 3 (LIMBER3) study",
     "funder": "",
     "funderRef": "",

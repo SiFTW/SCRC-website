@@ -89,14 +89,17 @@ const { Content } = await render(person);
 
 function formatGrantAmount(amount: number | null | undefined, currency = 'GBP'): string {
   if (!amount || amount <= 0) return '';
+  const fracDigits = Number.isInteger(amount) ? 0 : 2;
   try {
     return new Intl.NumberFormat('en-GB', {
       style: 'currency',
       currency: currency || 'GBP',
-      maximumFractionDigits: 0,
+      minimumFractionDigits: fracDigits,
+      maximumFractionDigits: fracDigits,
     }).format(amount);
   } catch {
-    return `£${Math.round(amount).toLocaleString('en-GB')}`;
+    const val = fracDigits ? amount.toFixed(2) : Math.round(amount).toLocaleString('en-GB');
+    return `£${val}`;
   }
 }
 
@@ -291,6 +294,12 @@ const memberPubs = publications.filter((pub: any) => {
               const coInvestigators = (grant.investigators || []).filter(
                 (inv) => inv.slug !== person.id
               );
+              const currentInvestigator = (grant.investigators || []).find(
+                (inv) => inv.slug === person.id
+              );
+              const isJointLead =
+                currentInvestigator?.role === 'Joint Lead' &&
+                coInvestigators.some((inv) => inv.role === 'Joint Lead');
               return (
                 <article class="member-grant-card">
                   <div class="grant-top-row">
@@ -321,7 +330,7 @@ const memberPubs = publications.filter((pub: any) => {
 
                   {coInvestigators.length > 0 && (
                     <div class="grant-team">
-                      <span class="grant-team-label">With:</span>
+                      <span class="grant-team-label">{isJointLead ? 'Jointly led with:' : 'With:'}</span>
                       {coInvestigators.slice(0, 6).map((inv) =>
                         inv.slug ? (
                           <a href={`/directory/${inv.slug}`} class="scrc-author-link">
