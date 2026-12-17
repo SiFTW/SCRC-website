@@ -147,7 +147,17 @@
         "round": "2024/25",
         "awardDate": "2024-11",
         "description": "People who undergo colorectal cancer surgery do better if they are physically active. This project is the first step in developing an inclusive intervention to help less active people get active. The next step will be to use the information collected to ‘co-produce’ a user-friendly activity intervention through partnering with patients, the public and health care professionals.\n\nIn this first project, we will review previous research exploring what has been done to increase activity in less active cancer patients; interview a diverse group of around 20 patients who have had colorectal cancer surgery to understand their thoughts on what to include in the intervention, how it should be delivered, whether technology (e.g. smartphones) could help, and what a good recovery looks like; and set up a co-production panel of patients, public members and health care professionals.\n\nColorectal cancer is the fourth most common cancer in the UK. For physical activity, the biggest benefit is moving people from being inactive to doing even light activities. Creating an exercise intervention with patients and public members means it is more likely to be used, supporting patients to be best prepared for surgery so they are more likely to recover well.",
-        "projectUrl": "/hodgson"
+        "projectUrl": "/hodgson",
+        "followOnFunding": [
+          {
+            "funder": "NIHR Research for Patient Benefit (RfPB)",
+            "amount": 316395.93,
+            "currency": "GBP",
+            "coLeadPi": "Dr Sally Wheelwright",
+            "coLeadPiSlug": "sally-wheelwright",
+            "title": "Increasing physical activity in less active colorectal cancer patients (INSTEP): A feasibility study"
+          }
+        ]
       },
       {
         "title": "PP4 as a novel target in the development of new therapies for ovarian cancer",

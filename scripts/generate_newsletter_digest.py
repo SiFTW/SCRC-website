@@ -206,14 +206,16 @@ def format_currency(amount, currency: str | None = "GBP") -> str:
     if not amount:
         return ""
     try:
-        val = int(round(float(amount)))
+        fval = float(amount)
     except Exception:
         return ""
-    if val <= 0:
+    if fval <= 0:
         return ""
     cur = (currency or "GBP").upper()
     sym = {"GBP": "£", "USD": "$", "EUR": "€"}.get(cur, f"{cur} ")
-    return f"{sym}{val:,}"
+    if abs(fval - round(fval)) >= 0.005:
+        return f"{sym}{fval:,.2f}"
+    return f"{sym}{int(round(fval)):,}"
 
 
 def load_people() -> dict[str, dict]:
@@ -641,6 +643,14 @@ def collect_follow_on(funding: dict, grants: list[dict], rss_issues: list[dict],
         if sn:
             people_by_surname.setdefault(sn, []).append((slug, info["name"]))
 
+    all_verified_titles = [
+        a.get("title") or ""
+        for cat_key, _ in categories
+        for proj in funding.get("fundedProjects", {}).get(cat_key, [])
+        for a in (proj.get("followOnFunding") or [])
+        if a.get("title")
+    ]
+
     for cat_key, cat_label in categories:
         for proj in funding.get("fundedProjects", {}).get(cat_key, []):
             awards = [dict(a) for a in (proj.get("followOnFunding") or [])]
@@ -661,7 +671,7 @@ def collect_follow_on(funding: dict, grants: list[dict], rss_issues: list[dict],
                     g_title = g.get("title") or ""
                     if titles_overlap(g_title, proj_title):
                         continue
-                    if any(titles_overlap(g_title, st) for st in seen_titles if st):
+                    if any(titles_overlap(g_title, st) for st in seen_titles + all_verified_titles if st):
                         continue
 
                     funder_raw = (g.get("funder") or "").strip()
@@ -675,7 +685,12 @@ def collect_follow_on(funding: dict, grants: list[dict], rss_issues: list[dict],
 
                     if funder_raw:
                         clean_funder = format_funder(funder_raw)
-                        first_inv = ((g.get("investigators") or [""])[0] or "").strip()
+                        raw_first_inv = (g.get("investigators") or [""])[0]
+                        first_inv = (
+                            raw_first_inv.get("name", "")
+                            if isinstance(raw_first_inv, dict)
+                            else str(raw_first_inv or "")
+                        ).strip()
                         inv_sn = surname_of(first_inv)
                         diff_lead_pi = ""
                         diff_lead_slug = ""
@@ -933,17 +948,27 @@ def render_follow_on_md(verified_items: list[dict], people: dict[str, dict]) -> 
             amt = format_currency(a.get("amount"), a.get("currency"))
             amt_headline = f" ({amt})" if amt else ""
             funder = a.get("funder") or "External Funder"
-            url = a.get("url") or f"{SITE_URL}/funding"
+            url = (a.get("url") or "").strip()
+            award_title = (a.get("title") or "").strip()
+            link_suffix = f" ([view award details]({url}))" if url else ""
+            title_clause = f" for *{award_title}*" if (award_title and not url) else ""
+            co_lead_pi = (a.get("coLeadPi") or "").strip()
+            co_lead_slug = (a.get("coLeadPiSlug") or "").strip()
             lead_pi = (a.get("leadPi") or "").strip()
             lead_pi_slug = (a.get("leadPiSlug") or "").strip()
-            if lead_pi and surname_of(lead_pi) != surname_of(item["piName"]):
+            if co_lead_pi and surname_of(co_lead_pi) != surname_of(item["piName"]):
+                co_lead_text = person_md(co_lead_slug, people, co_lead_pi) if co_lead_slug else co_lead_pi
+                lines.append(
+                    f"- **{item['piName']} & {co_lead_pi} — {funder}{amt_headline}:** Following the {award_phrase} led by {pi_text} (*\"{proj_title}\"*), {pi_text} and {co_lead_text} have jointly secured external funding from **{funder}**{(' of **' + amt + '**') if amt else ''}{title_clause}{link_suffix}."
+                )
+            elif lead_pi and surname_of(lead_pi) != surname_of(item["piName"]):
                 lead_pi_text = person_md(lead_pi_slug, people, lead_pi) if lead_pi_slug else lead_pi
                 lines.append(
-                    f"- **{item['piName']} & {lead_pi} — {funder}{amt_headline}:** Following the {award_phrase} led by {pi_text} (*\"{proj_title}\"*), the team has secured external funding from **{funder}**{(' of **' + amt + '**') if amt else ''} with {lead_pi_text} as Lead PI ([view award details]({url}))."
+                    f"- **{item['piName']} & {lead_pi} — {funder}{amt_headline}:** Following the {award_phrase} led by {pi_text} (*\"{proj_title}\"*), the team has secured external funding from **{funder}**{(' of **' + amt + '**') if amt else ''}{title_clause} with {lead_pi_text} as Lead PI{link_suffix}."
                 )
             else:
                 lines.append(
-                    f"- **{item['piName']} — {funder}{amt_headline}:** Following their {award_phrase} (*\"{proj_title}\"*), {pi_text} has secured external funding from **{funder}**{(' of **' + amt + '**') if amt else ''} ([view award details]({url}))."
+                    f"- **{item['piName']} — {funder}{amt_headline}:** Following their {award_phrase} (*\"{proj_title}\"*), {pi_text} has secured external funding from **{funder}**{(' of **' + amt + '**') if amt else ''}{title_clause}{link_suffix}."
                 )
         else:
             award_parts = []
@@ -954,14 +979,20 @@ def render_follow_on_md(verified_items: list[dict], people: dict[str, dict]) -> 
                 amt = format_currency(a.get("amount"), a.get("currency"))
                 amt_str = f" ({amt})" if amt else ""
                 title_str = f" — *{a['title']}*" if a.get("title") else ""
+                co_lead_pi = (a.get("coLeadPi") or "").strip()
+                co_lead_slug = (a.get("coLeadPiSlug") or "").strip()
                 lead_pi = (a.get("leadPi") or "").strip()
                 lead_pi_slug = (a.get("leadPiSlug") or "").strip()
                 lead_str = ""
-                if lead_pi and surname_of(lead_pi) != surname_of(item["piName"]):
+                if co_lead_pi and surname_of(co_lead_pi) != surname_of(item["piName"]):
+                    co_lead_text = person_md(co_lead_slug, people, co_lead_pi) if co_lead_slug else co_lead_pi
+                    lead_str = f", jointly led with {co_lead_text}"
+                elif lead_pi and surname_of(lead_pi) != surname_of(item["piName"]):
                     lead_pi_text = person_md(lead_pi_slug, people, lead_pi) if lead_pi_slug else lead_pi
                     lead_str = f", with {lead_pi_text} as Lead PI"
-                url = a.get("url") or f"{SITE_URL}/funding"
-                award_parts.append(f"**{funder}**{amt_str}{title_str}{lead_str} ([view details]({url}))")
+                url = (a.get("url") or "").strip()
+                link_suffix = f" ([view details]({url}))" if url else ""
+                award_parts.append(f"**{funder}**{amt_str}{title_str}{lead_str}{link_suffix}")
             joined_awards = "; and ".join(award_parts) if len(award_parts) == 2 else "; ".join(award_parts)
             headline_funders = " & ".join(funders_headline)
             lines.append(
