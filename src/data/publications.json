@@ -1,5 +1,115 @@
 [
   {
+    "citation": "GBD 2023 Antimicrobial Resistance Collaborators (2026). Global mortality associated with 101 pathogens, 1990-2023: a systematic analysis for the Global Burden of Disease Study 2023. The Lancet. Infectious diseases, S1473-3099(26)00583-9.",
+    "title": "Global mortality associated with 101 pathogens, 1990-2023: a systematic analysis for the Global Burden of Disease Study 2023",
+    "journal": "The Lancet. Infectious diseases",
+    "year": 2026,
+    "pubDate": "2026-12-18",
+    "abstract": "Background Identifying the infectious pathogens responsible for the greatest mortality burden and tracking how mortality due to these pathogens has changed over time is vital for protecting human life. A previous study identified the global mortality burden associated with bacterial pathogens in 2019. We aimed to incorporate a comprehensive scope of microorganisms across three decades, substantially expanding our understanding of pathogen temporal dynamics. Here, we provide comparable global, regional, and national estimates of the burden of pathogen-specific mortality over a 34-year timeframe. Methods We estimated deaths and years of life lost (YLLs) associated with 101 pathogens between 1990 and 2023, globally, regionally, and for 204 countries and territories, by detailed age group. Pathogen estimates were derived from both the Global Research on Antimicrobial Resistance (GRAM) project, which used multinomial network models to characterise the pathogenic aetiologies responsible for eight fatal infectious syndromes (eg, bloodstream infection, and meningitis), and the Global Burden of Diseases, Injuries, and Risk Factors Study (GBD) 2023, which estimated pathogens as underlying causes of death or aetiologies of diarrhoea. Pathogens modelled within GBD 2023 as underlying causes of death were adjusted with scalars derived from multiple-cause-of-death data to account for intermediate and associated mortality. Mortality from certain chronic conditions with an established infectious aetiology (eg, infection-attributable cancers, cirrhosis, and rheumatic heart disease) was attributed to causative pathogens. Uncertainty was propagated through all analytical stages. Findings The 101 pathogens evaluated in this study accounted for 18·3 million (95% uncertainty interval 17·7-19·4) deaths in 2023, representing a decrease of 2·25 million (1·29-3·01) from 1990, in which there were an estimated 20·5 million (19·8-21·5) deaths. Death rates associated with these pathogens have dropped even more substantially (from 384·5 [371·3-402·0] deaths per 100 000 in 1990 to 226·4 [219·1-240·6] deaths per 100 000 in 2023). Globally, the top six pathogens responsible for the most deaths in 2023 were Staphylococcus aureus (1·57 million [1·41-1·91]), Mycobacterium tuberculosis (1·16 million [0·926-1·43]), Escherichia coli (1·03 million [0·952-1·23]), SARS-CoV-2 (982 000 [874 000-1 050 000]), Streptococcus pneumoniae (941 000 [696 000-1 160 000]), and HIV (941 000 [820 000-1 080 000]). The pathogens with the largest absolute reductions in mortality burden were measles virus (1·13 million [0·507-1·92] fewer deaths in 2023 than 1990), M tuberculosis (1·00 million [0·447-1·57] fewer deaths), S pneumoniae (720 000 [308 000-816 000] fewer deaths), and rotavirus (456 000 [340 000-616 000] fewer deaths). By contrast, we identified substantial increases in the burden associated with S aureus (735 000 [602 000-972 000] more deaths in 2023 than 1990), HIV (558 000 [446 000-688 000] additional deaths), and Pseudomonas aeruginosa (192 000 [54 400-281 000] additional deaths). Several pathogens were affected by the COVID-19 pandemic: between 2019 and 2021, we observed large reductions in the burden caused by influenza virus (89·5% [88·2-90·5]), Bordetella pertussis (57·6% [29·8-74·2]), and measles virus (43·8% [34·2-54·8]), while deaths associated with syphilis (9·4% [3·5-14·2]) and malaria (8·8% [1·9-12·7]) increased. Interpretation Mortality associated with vaccine-avertable pathogens has diminished substantially since 1990. By contrast, we identified a persistent or rising burden associated with several other pathogens, including those associated with advanced age, antimicrobial resistance, or transmission through environmental reservoirs and vectors. Addressing the global burden of mortality attributable to infectious diseases in the coming years will require substantial global investment-in vaccine and antibiotic development, in surveillance, and in research into the climatic drivers and chronic-disease consequences of infection-alongside local action on water and sanitation, diagnostic capacity, and vector control. Funding Wellcome Trust and UK Department of Health and Social Care (using UK aid funding managed by the Fleming Fund).",
+    "doiUrl": "https://doi.org/10.1016/s1473-3099(26)00583-9",
+    "interests": [
+      "Cancer Care"
+    ],
+    "scrcAuthors": [],
+    "authorLinks": [],
+    "sussexLeadAuthor": false,
+    "journalImpactScore": 85
+  },
+  {
+    "citation": "Marshall, E., Tilby, M., Davidson, M., Minton, O., & Wilson, C. (2026). Emergency cancer care in England: what's the problem and where's the intelligence? A scoping analysis of national and regional emergency attendance numbers and outcomes to guide future service development. BMJ oncology, 5(2), e001304.",
+    "title": "Emergency cancer care in England: what's the problem and where's the intelligence? A scoping analysis of national and regional emergency attendance numbers and outcomes to guide future service development",
+    "journal": "BMJ oncology",
+    "year": 2026,
+    "pubDate": "2026-12-11",
+    "abstract": "Objectives Cancer patients have a higher frequency of unplanned emergency care compared to the general population, exacerbated by the increasingly complex toxicity profile of systemic anticancer treatments being prescribed in England. Understanding the impact of these treatments on acute care at a national and regional level is important to plan the neighbourhood and hospital services needed to manage urgent cancer care. Design National datasets for emergency care attendance and hospital admission were accessed to demonstrate the absolute number of cancer patients attending emergency departments (ED) and to describe the type of cancer patient presentation, location, outcome and subsequent hospital length of stay. Results Over 4 years the number of urgent cancer attendances remained static at approximately 2.5 million attendances per year, accounting for 6% of total ED workload over this time. Between 2021 and 2024 there was a 6.5% increase in the number of attendances with a subsequent zero length of stay (LOS) recorded (ie, same-day discharge) suggesting that an increasing proportion of cancer care is being delivered in the ambulatory setting. Overall, 58% of all emergency attendances required a subsequent LOS of 3 days or less. Conclusions Cancer attendances make up a significant proportion of emergency care in England, with a trend towards a greater proportion of such attendances resulting in same-day discharge. Future efforts should be targeted to improve the current patient experience through providing greater access to specialist support services, alternative assessment locations and same-day pathways.",
+    "doiUrl": "https://doi.org/10.1136/bmjonc-2026-001304",
+    "interests": [
+      "Patient-reported Outcomes",
+      "Public Health"
+    ],
+    "scrcAuthors": [
+      "ollie-minton"
+    ],
+    "authorLinks": [
+      {
+        "slug": "ollie-minton",
+        "name": "Ollie Minton",
+        "display": "Minton, O.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      }
+    ],
+    "sussexLeadAuthor": false,
+    "journalImpactScore": 52
+  },
+  {
+    "citation": "Templeton, T., Vemula, M., Sullivan, A., Hinchcliffe, M., Hamzeh, A. R., Woodbine, L., ..., & Tangye, S. G. (2027). Novel case of DNA ligase 1 deficiency involving a de novo deep intronic cryptic splice site variant in LIG1. Journal of human immunity, 3(2), e20260181.",
+    "title": "Novel case of DNA ligase 1 deficiency involving a de novo deep intronic cryptic splice site variant in LIG1",
+    "journal": "Journal of human immunity",
+    "year": 2026,
+    "pubDate": "2026-12-08",
+    "abstract": "Newborn screening (NBS) for severe combined immunodeficiency (SCID) quantifying T cell receptor excision circles enables rapid detection of infants at risk of contracting life-threatening infections. Prompt identification of the genetic cause underlying SCID informs the optimal path for hematopoietic stem cell transplant (HSCT). However, if the molecular cause is not quickly identified and validated, patient management can become challenging. We report an infant identified by NBS with T-loB-loNK+ SCID in whom clinical gene panel testing detected a heterozygous pathogenic LIG1 variant. Research-based whole-genome sequencing identified a deep intronic LIG1 variant on the second allele. RNA sequencing and functional studies confirmed pathogenicity, establishing a diagnosis of autosomal recessive DNA ligase 1 deficiency due to compound-heterozygous LIG1 variants. Given the role of DNA ligase 1 in DNA repair, this diagnosis informed the use of reduced-intensity conditioning before HSCT. This case highlights the value of integrating NBS with genomic, transcriptomic, and functional validation to rapidly resolve novel variants and deliver clinically actionable diagnoses.",
+    "doiUrl": "https://doi.org/10.70962/jhi.20260181",
+    "interests": [
+      "Genome Damage",
+      "Immunology",
+      "Public Health"
+    ],
+    "scrcAuthors": [
+      "lisa-woodbine",
+      "elena-korneeva"
+    ],
+    "authorLinks": [
+      {
+        "slug": "lisa-woodbine",
+        "name": "Lisa Woodbine",
+        "display": "Woodbine, L.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
+        "slug": "elena-korneeva",
+        "name": "Elena Korneeva",
+        "display": "Korneeva, E.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      }
+    ],
+    "sussexLeadAuthor": false,
+    "journalImpactScore": 30
+  },
+  {
+    "citation": "Merriman-Jones, L. A., & Jones, K. T. (2026). DNA damage and repair ability in mouse oocytes: a systematic review. Molecular human reproduction, gaag068.",
+    "title": "DNA damage and repair ability in mouse oocytes: a systematic review",
+    "journal": "Molecular human reproduction",
+    "year": 2026,
+    "pubDate": "2026-12-04",
+    "abstract": "This systematic review focuses on DNA damage in mouse oocytes, from the time of completion of meiotic recombination at birth to that of ovulation. 257 articles passed the selection, which included direct measurement of DNA damage but excluded apoptosis associated TUNEL staining. 240 articles used a single technique to measure damage: 83.8% immunolabelling the histone variant H2AX (γH2AX) that forms a proximal step in the DNA Damage Response (DDR); 8.3% using the electrophoresis COMET assay, and 5.4% directly visualising DNA fragments. The remainder used techniques to measure oxidatively damaged DNA; immunofluorescence-based techniques against other members of the DDR; PCR based approaches; or thymidine incorporation into damaged DNA. We divided articles into six themes. 26.1% (67/257) focused on damage done to oocytes from environmental insults, which included chemicals used in agriculture, industrial chemicals, packaging or alloys, mycotoxins produced in contaminated foodstuffs, nanomaterials, plasticizers most notably the bisphenols, pollutants, and chemicals involved in preservation or disinfestation. 15.2% (39/257) had a focus on the DNA damage done by cancer treatment agents and principally this was on the impact they had on oocyte loss in primordial follicles, leading to premature ovarian failure. 14.0% (36/257) covered further clinically relevant topics, such as cryopreservation techniques and diabetes. 18.7% (48/257) examined the impact of a gene knockdown or knockout, highlighting the benefit of focusing on DNA damage in mouse. 16.0% (41/257) examined DNA damage on an aspect of oocyte maturation, from the transition to transcriptional quiescence through to completion of the second meiotic division. The remaining 10.1% (26/257) studied the impact of maternal aging on DNA damage. Overall, the review highlights the wide-ranging internal and external factors that can contribute to DNA damage, the differing DDR pathways employed in the oocyte and the possibility of harnessing our mechanistic understanding of DNA detection and repair for clinical benefit.",
+    "doiUrl": "https://doi.org/10.1093/molehr/gaag068",
+    "interests": [
+      "Breast and Gynae",
+      "Genome Damage"
+    ],
+    "scrcAuthors": [
+      "keith-t-jones"
+    ],
+    "authorLinks": [
+      {
+        "slug": "keith-t-jones",
+        "name": "Keith T Jones",
+        "display": "Jones, K. T.",
+        "isFirst": false,
+        "isLast": true,
+        "isSussex": true
+      }
+    ],
+    "sussexLeadAuthor": true,
+    "journalImpactScore": 30
+  },
+  {
     "citation": "Cook, G., Pawlyn, C., Royle, K. L., Senior, E., Everritt, D., Bird, J., ..., & Jackson, G. (2026). Frailty-adjusted dosing versus standard dosing of ixazomib, lenalidomide and dexamethasone induction therapy for patients with newly diagnosed multiple myeloma (UKMRA-Myeloma XIV [FiTNEss] trial): primary analysis of a multicentre, open-label, randomised, phase 3 trial. The Lancet. Haematology, 13(12), e896-e909.",
     "title": "Frailty-adjusted dosing versus standard dosing of ixazomib, lenalidomide and dexamethasone induction therapy for patients with newly diagnosed multiple myeloma (UKMRA-Myeloma XIV [FiTNEss] trial): primary analysis of a multicentre, open-label, randomised, phase 3 trial",
     "journal": "The Lancet. Haematology",
@@ -42,28 +152,28 @@
       "Biochemistry"
     ],
     "scrcAuthors": [
-      "frances-pearl",
-      "biniam-haile"
+      "biniam-haile",
+      "frances-pearl"
     ],
     "authorLinks": [
       {
         "slug": "biniam-haile",
         "name": "Biniam Haile",
-        "display": "Haile, B.",
-        "isFirst": false,
+        "display": "Haile, B. T.",
+        "isFirst": true,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "frances-pearl",
         "name": "Frances Pearl",
-        "display": "Pearl, F.",
+        "display": "Pearl, F. M. G.",
         "isFirst": false,
-        "isLast": false,
-        "isSussex": true
+        "isLast": true,
+        "isSussex": false
       }
     ],
-    "sussexLeadAuthor": true,
+    "sussexLeadAuthor": false,
     "journalImpactScore": 30
   },
   {
@@ -78,18 +188,18 @@
       "Palliative Care"
     ],
     "scrcAuthors": [
-      "joanne-munns",
       "michael-lear",
-      "ollie-minton",
+      "ellie-mcliesh",
+      "joanne-munns",
       "emily-savage",
-      "ellie-mcliesh"
+      "ollie-minton"
     ],
     "authorLinks": [
       {
         "slug": "michael-lear",
         "name": "Michael Lear",
         "display": "Lear, M.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
@@ -122,7 +232,7 @@
         "name": "Ollie Minton",
         "display": "Minton, O.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -461,10 +571,10 @@
       "Palliative Care"
     ],
     "scrcAuthors": [
+      "sarah-combes",
       "matthew-seal",
-      "ollie-minton",
       "catherine-antao",
-      "sarah-combes"
+      "ollie-minton"
     ],
     "authorLinks": [
       {
@@ -496,7 +606,7 @@
         "name": "Ollie Minton",
         "display": "Minton, O.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -797,8 +907,8 @@
     ],
     "scrcAuthors": [
       "karen-meaburn",
-      "moycqpc26zye4abr8pevuvrs0dzyyp",
-      "ramon-gonzalez-mendez"
+      "ramon-gonzalez-mendez",
+      "moycqpc26zye4abr8pevuvrs0dzyyp"
     ],
     "authorLinks": [
       {
@@ -807,26 +917,26 @@
         "display": "Meaburn, K.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "ramon-gonzalez-mendez",
         "name": "Ramon Gonzalez-Mendez",
-        "display": "Mendez, R.",
+        "display": "Gonzalez-Mendez, R.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "moycqpc26zye4abr8pevuvrs0dzyyp",
         "name": "Evi Soutoglou",
         "display": "Soutoglou, E.",
         "isFirst": false,
-        "isLast": false,
-        "isSussex": true
+        "isLast": true,
+        "isSussex": false
       }
     ],
-    "sussexLeadAuthor": true,
+    "sussexLeadAuthor": false,
     "journalImpactScore": 30
   },
   {
@@ -908,24 +1018,24 @@
       "Imaging"
     ],
     "scrcAuthors": [
-      "sing-y-sim",
-      "emily-m-mayar"
+      "emily-m-mayar",
+      "sing-y-sim"
     ],
     "authorLinks": [
       {
         "slug": "emily-m-mayar",
         "name": "Emily M Mayar",
-        "display": "Mayar, E.",
-        "isFirst": false,
+        "display": "Mayar, E. M.",
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
       {
         "slug": "sing-y-sim",
         "name": "Sing Y Sim",
-        "display": "Sim, S.",
+        "display": "Sim, S. Y.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -1179,16 +1289,16 @@
       "Public Health"
     ],
     "scrcAuthors": [
-      "sing-y-sim",
+      "emily-m-mayar",
       "anna-crown",
-      "emily-m-mayar"
+      "sing-y-sim"
     ],
     "authorLinks": [
       {
         "slug": "emily-m-mayar",
         "name": "Emily M Mayar",
-        "display": "Mayar, E.",
-        "isFirst": false,
+        "display": "Mayar, E. M.",
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
@@ -1203,9 +1313,9 @@
       {
         "slug": "sing-y-sim",
         "name": "Sing Y Sim",
-        "display": "Sim, S.",
+        "display": "Sim, S. Y.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -1282,24 +1392,24 @@
       "Biochemistry"
     ],
     "scrcAuthors": [
+      "emma-kennedy",
+      "lauren-stott",
       "iona-ashworth",
-      "aimilia-vareli",
-      "chris-pepper",
+      "eleni-ladikou",
       "john-jones",
       "rosalynd-johnston",
-      "andrea-pepper",
-      "eleni-ladikou",
-      "lauren-stott",
-      "emma-kennedy",
+      "aimilia-vareli",
+      "fabio-simoes",
       "simon-mitchell",
-      "fabio-simoes"
+      "chris-pepper",
+      "andrea-pepper"
     ],
     "authorLinks": [
       {
         "slug": "emma-kennedy",
         "name": "Emma Kennedy",
         "display": "Kennedy, E.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
@@ -1330,7 +1440,7 @@
       {
         "slug": "john-jones",
         "name": "John Jones",
-        "display": "Jones, J.",
+        "display": "Jones, J. R.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -1341,7 +1451,7 @@
         "display": "Johnston, R.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "aimilia-vareli",
@@ -1378,9 +1488,9 @@
       {
         "slug": "andrea-pepper",
         "name": "Andrea Pepper",
-        "display": "Pepper, A.",
+        "display": "Pepper, A. G.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -1493,9 +1603,9 @@
       "Blood Cancers"
     ],
     "scrcAuthors": [
-      "rhys-morgan",
+      "okan-sevim",
       "david-palmer",
-      "okan-sevim"
+      "rhys-morgan"
     ],
     "authorLinks": [
       {
@@ -1509,7 +1619,7 @@
       {
         "slug": "david-palmer",
         "name": "David Palmer",
-        "display": "Palmer, D.",
+        "display": "Palmer, D. A.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -1517,7 +1627,7 @@
       {
         "slug": "rhys-morgan",
         "name": "Rhys Morgan",
-        "display": "Morgan, R.",
+        "display": "Morgan, R. G.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -1783,7 +1893,7 @@
       {
         "slug": "thomas-p-chapman",
         "name": "Thomas P Chapman",
-        "display": "Chapman, T.",
+        "display": "Chapman, T. P.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -1846,7 +1956,7 @@
       {
         "slug": "matthew-j-pavitt",
         "name": "Matthew J Pavitt",
-        "display": "Pavitt, M.",
+        "display": "Pavitt, M. J.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -2123,7 +2233,7 @@
       {
         "slug": "saul-n-rajak",
         "name": "Saul N Rajak",
-        "display": "Rajak, S.",
+        "display": "Rajak, S. N.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -2237,10 +2347,10 @@
       {
         "slug": "giuseppe-luigi-banna",
         "name": "Giuseppe Luigi Banna",
-        "display": "Banna, G.",
+        "display": "Banna, G. L.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       }
     ],
     "sussexLeadAuthor": false,
@@ -2259,8 +2369,8 @@
       "Public Health"
     ],
     "scrcAuthors": [
-      "yvonne-gilleece",
-      "harriet-mortimer"
+      "harriet-mortimer",
+      "yvonne-gilleece"
     ],
     "authorLinks": [
       {
@@ -2297,23 +2407,23 @@
       "Biochemistry"
     ],
     "scrcAuthors": [
-      "viviana-vella",
       "andrea-lauer-betr-n",
-      "chrisostomos-prodromou",
-      "daniela-carter-lopez",
-      "erika-mancini",
-      "mark-samuels",
-      "murat-eravci",
-      "georgios-giamas",
       "alessandro-agnarelli",
-      "angeliki-ditsiou"
+      "mark-samuels",
+      "viviana-vella",
+      "daniela-carter-lopez",
+      "angeliki-ditsiou",
+      "murat-eravci",
+      "chrisostomos-prodromou",
+      "erika-mancini",
+      "georgios-giamas"
     ],
     "authorLinks": [
       {
         "slug": "andrea-lauer-betr-n",
         "name": "Andrea Lauer Betrán",
-        "display": "Betrán, A.",
-        "isFirst": false,
+        "display": "Lauer Betrán, A.",
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
@@ -2344,7 +2454,7 @@
       {
         "slug": "daniela-carter-lopez",
         "name": "Daniela Carter-Lopez",
-        "display": "Lopez, D.",
+        "display": "Carter-Lopez, D.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -2376,7 +2486,7 @@
       {
         "slug": "erika-mancini",
         "name": "Erika Mancini",
-        "display": "Mancini, E.",
+        "display": "Mancini, E. J.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -2386,7 +2496,7 @@
         "name": "Georgios Giamas",
         "display": "Giamas, G.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -2445,7 +2555,7 @@
         "display": "Brooksbank, K.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       }
     ],
     "sussexLeadAuthor": false,
@@ -2474,7 +2584,7 @@
         "slug": "ujjvala-kalluri",
         "name": "Ujjvala Kalluri",
         "display": "Kalluri, U.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       }
@@ -2504,8 +2614,8 @@
       {
         "slug": "melanie-flint",
         "name": "Melanie Flint",
-        "display": "Flint, M.",
-        "isFirst": false,
+        "display": "Flint, M. S.",
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       }
@@ -2710,7 +2820,7 @@
         "display": "Soutoglou, E.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       }
     ],
     "sussexLeadAuthor": false,
@@ -2923,25 +3033,25 @@
       "Biochemistry"
     ],
     "scrcAuthors": [
-      "haitham-hassan",
-      "john-spencer",
+      "mohan-rajasekaran",
+      "jessica-booth",
+      "damien-crepin",
       "mark-roe",
       "lihong-zhou",
-      "antony-oliver",
-      "jessica-booth",
-      "mohan-rajasekaran",
-      "erika-mancini",
       "ramon-gonzalez-mendez",
-      "damien-crepin"
+      "haitham-hassan",
+      "antony-oliver",
+      "erika-mancini",
+      "john-spencer"
     ],
     "authorLinks": [
       {
         "slug": "mohan-rajasekaran",
         "name": "Mohan Rajasekaran",
-        "display": "Rajasekaran, M.",
-        "isFirst": false,
+        "display": "Rajasekaran, M. B.",
+        "isFirst": true,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "jessica-booth",
@@ -2949,23 +3059,23 @@
         "display": "Booth, J.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "damien-crepin",
         "name": "Damien Crepin",
-        "display": "Crepin, D.",
+        "display": "Crepin, D. F.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "mark-roe",
         "name": "Mark Roe",
-        "display": "Roe, M.",
+        "display": "Roe, S. M.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "lihong-zhou",
@@ -2978,10 +3088,10 @@
       {
         "slug": "ramon-gonzalez-mendez",
         "name": "Ramon Gonzalez-Mendez",
-        "display": "Mendez, R.",
+        "display": "Gonzalez-Mendez, R.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "haitham-hassan",
@@ -2989,12 +3099,12 @@
         "display": "Hassan, H.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "antony-oliver",
         "name": "Antony Oliver",
-        "display": "Oliver, A.",
+        "display": "Oliver, A. W.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -3002,21 +3112,21 @@
       {
         "slug": "erika-mancini",
         "name": "Erika Mancini",
-        "display": "Mancini, E.",
+        "display": "Mancini, E. J.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "john-spencer",
         "name": "John Spencer",
         "display": "Spencer, J.",
         "isFirst": false,
-        "isLast": false,
-        "isSussex": true
+        "isLast": true,
+        "isSussex": false
       }
     ],
-    "sussexLeadAuthor": true,
+    "sussexLeadAuthor": false,
     "journalImpactScore": 30
   },
   {
@@ -3443,7 +3553,7 @@
       {
         "slug": "gordon-a-ferns",
         "name": "Gordon A Ferns",
-        "display": "Ferns, G.",
+        "display": "Ferns, G. A.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -3570,10 +3680,10 @@
       {
         "slug": "giuseppe-luigi-banna",
         "name": "Giuseppe Luigi Banna",
-        "display": "Banna, G.",
+        "display": "Banna, G. L.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       }
     ],
     "sussexLeadAuthor": false,
@@ -3707,7 +3817,6 @@
       "Public Health"
     ],
     "scrcAuthors": [
-      "aaron-phillips",
       "duncan-gilbert"
     ],
     "authorLinks": [
@@ -3717,15 +3826,7 @@
         "display": "Gilbert, D.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "aaron-phillips",
-        "name": "Aaron Phillips",
-        "display": "Phillips, A.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
+        "isSussex": false
       }
     ],
     "sussexLeadAuthor": false,
@@ -4041,16 +4142,16 @@
       "Biochemistry"
     ],
     "scrcAuthors": [
+      "timothy-campbell",
       "wanyun-su",
-      "farzad-borumandi",
-      "timothy-campbell"
+      "farzad-borumandi"
     ],
     "authorLinks": [
       {
         "slug": "timothy-campbell",
         "name": "Timothy Campbell",
         "display": "Campbell, T.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
@@ -4067,7 +4168,7 @@
         "name": "Farzad Borumandi",
         "display": "Borumandi, F.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -4298,12 +4399,12 @@
       "Microenvironment"
     ],
     "scrcAuthors": [
-      "chris-pepper",
       "aleksandra-kolosova",
       "imogen-anna-mould",
+      "chris-pepper",
+      "simon-mitchell",
       "andrea-pepper",
       "eleni-ladikou",
-      "simon-mitchell",
       "fabio-simoes"
     ],
     "authorLinks": [
@@ -4311,14 +4412,14 @@
         "slug": "aleksandra-kolosova",
         "name": "Aleksandra Kolosova",
         "display": "Kolosova, A.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
       {
         "slug": "imogen-anna-mould",
         "name": "Imogen Anna Mould",
-        "display": "Mould, I.",
+        "display": "Mould, I. A.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -4342,7 +4443,7 @@
       {
         "slug": "andrea-pepper",
         "name": "Andrea Pepper",
-        "display": "Pepper, A.",
+        "display": "Pepper, A. G. S.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -4350,7 +4451,7 @@
       {
         "slug": "eleni-ladikou",
         "name": "Eleni Ladikou",
-        "display": "Ladikou, E.",
+        "display": "Ladikou, E. E.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -4358,9 +4459,9 @@
       {
         "slug": "fabio-simoes",
         "name": "Fabio Simoes",
-        "display": "Simoes, F.",
+        "display": "Simoes, F. A.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -4596,7 +4697,7 @@
         "slug": "thalia-petropoulou",
         "name": "Thalia Petropoulou",
         "display": "Petropoulou, T.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       }
@@ -4617,24 +4718,24 @@
       "Microenvironment"
     ],
     "scrcAuthors": [
-      "muruj-barri",
       "ielyaa-elshahri",
-      "md-zahidul-i-pranjol",
-      "edward-h-b-ervine"
+      "edward-h-b-ervine",
+      "muruj-barri",
+      "md-zahidul-i-pranjol"
     ],
     "authorLinks": [
       {
         "slug": "ielyaa-elshahri",
         "name": "Ielyaa Elshahri",
         "display": "Elshahri, I.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
       {
         "slug": "edward-h-b-ervine",
         "name": "Edward H B Ervine",
-        "display": "Ervine, E.",
+        "display": "Ervine, E. H. B.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -4650,9 +4751,9 @@
       {
         "slug": "md-zahidul-i-pranjol",
         "name": "Md Zahidul I Pranjol",
-        "display": "Pranjol, M.",
+        "display": "Pranjol, M. Z. I.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -5235,10 +5336,10 @@
       {
         "slug": "ethan-morgan",
         "name": "Ethan Morgan",
-        "display": "Morgan, E.",
+        "display": "Morgan, E. L.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       }
     ],
     "sussexLeadAuthor": false,
@@ -5257,8 +5358,8 @@
       "Prostate Cancer"
     ],
     "scrcAuthors": [
-      "elizabeth-ford",
-      "jo-armes"
+      "jo-armes",
+      "elizabeth-ford"
     ],
     "authorLinks": [
       {
@@ -5267,7 +5368,7 @@
         "display": "Armes, J.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "elizabeth-ford",
@@ -5716,10 +5817,10 @@
       "Biochemistry"
     ],
     "scrcAuthors": [
-      "megan-meredith",
       "r-bert-zach",
-      "helfrid-hochegger",
-      "william-r-foster"
+      "megan-meredith",
+      "william-r-foster",
+      "helfrid-hochegger"
     ],
     "authorLinks": [
       {
@@ -5728,7 +5829,7 @@
         "display": "Zach, R.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "megan-meredith",
@@ -5736,15 +5837,15 @@
         "display": "Meredith, M.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "william-r-foster",
         "name": "William R Foster",
-        "display": "Foster, W.",
+        "display": "Foster, W. R.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "helfrid-hochegger",
@@ -5752,7 +5853,7 @@
         "display": "Hochegger, H.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       }
     ],
     "sussexLeadAuthor": false,
@@ -5859,16 +5960,16 @@
       "Imaging"
     ],
     "scrcAuthors": [
-      "bw9q96vc04ypghzsztlhp8t0awyvl9",
       "shirin-saberianpour",
-      "nadia-terrazzini"
+      "nadia-terrazzini",
+      "bw9q96vc04ypghzsztlhp8t0awyvl9"
     ],
     "authorLinks": [
       {
         "slug": "shirin-saberianpour",
         "name": "Shirin Saberianpour",
         "display": "Saberianpour, S.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
@@ -5885,7 +5986,7 @@
         "name": "Matteo Santin",
         "display": "Santin, M.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -5944,9 +6045,9 @@
     ],
     "scrcAuthors": [
       "shayan-datta",
-      "anna-olsson-brown",
+      "oluwabukola-thomas-orogan",
       "susan-ellery",
-      "oluwabukola-thomas-orogan"
+      "anna-olsson-brown"
     ],
     "authorLinks": [
       {
@@ -5960,7 +6061,7 @@
       {
         "slug": "oluwabukola-thomas-orogan",
         "name": "Oluwabukola Thomas-Orogan",
-        "display": "Orogan, O.",
+        "display": "Thomas-Orogan, O.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -5976,13 +6077,13 @@
       {
         "slug": "anna-olsson-brown",
         "name": "Anna Olsson-Brown",
-        "display": "Brown, A.",
+        "display": "Olsson-Brown, A.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
-    "sussexLeadAuthor": false,
+    "sussexLeadAuthor": true,
     "journalImpactScore": 30
   },
   {
@@ -6174,9 +6275,9 @@
       {
         "slug": "jon-a-harper",
         "name": "Jon A Harper",
-        "display": "Harper, J.",
+        "display": "Harper, J. A.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -6491,8 +6592,8 @@
       "Public Health"
     ],
     "scrcAuthors": [
-      "valerie-jenkins",
       "helena-harder",
+      "valerie-jenkins",
       "lesley-fallowfield"
     ],
     "authorLinks": [
@@ -6752,13 +6853,10 @@
     ],
     "scrcAuthors": [
       "david-palmer",
-      "okan-sevim",
       "hyun-park",
-      "sarah-newbury",
-      "rhys-morgan",
-      "megan-wagstaff",
       "leandro-castellano",
-      "aaron-goff"
+      "sarah-newbury",
+      "rhys-morgan"
     ],
     "authorLinks": [
       {
@@ -6767,7 +6865,7 @@
         "display": "Palmer, D.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "hyun-park",
@@ -6775,7 +6873,7 @@
         "display": "Park, H.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "leandro-castellano",
@@ -6783,7 +6881,7 @@
         "display": "Castellano, L.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "sarah-newbury",
@@ -6791,42 +6889,18 @@
         "display": "Newbury, S.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "rhys-morgan",
         "name": "Rhys Morgan",
         "display": "Morgan, R.",
         "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "okan-sevim",
-        "name": "Okan Sevim",
-        "display": "Sevim, O.",
-        "isFirst": true,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "megan-wagstaff",
-        "name": "Megan Wagstaff",
-        "display": "Wagstaff, M.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "aaron-goff",
-        "name": "Aaron Goff",
-        "display": "Goff, A.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
+        "isLast": true,
+        "isSussex": false
       }
     ],
-    "sussexLeadAuthor": true,
+    "sussexLeadAuthor": false,
     "journalImpactScore": 30
   },
   {
@@ -7129,22 +7203,22 @@
       "Public Health"
     ],
     "scrcAuthors": [
-      "jo-armes",
-      "elizabeth-ford"
+      "elizabeth-ford",
+      "jo-armes"
     ],
     "authorLinks": [
       {
-        "slug": "elizabeth-ford",
-        "name": "Elizabeth Ford",
-        "display": "Ford, E.",
+        "slug": "jo-armes",
+        "name": "Jo Armes",
+        "display": "Armes, J.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
       },
       {
-        "slug": "jo-armes",
-        "name": "Jo Armes",
-        "display": "Armes, J.",
+        "slug": "elizabeth-ford",
+        "name": "Elizabeth Ford",
+        "display": "Ford, E.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -7165,22 +7239,22 @@
       "Cancer Care"
     ],
     "scrcAuthors": [
-      "stephen-robinson",
-      "kamarul-ahmad-zaki"
+      "kamarul-ahmad-zaki",
+      "stephen-robinson"
     ],
     "authorLinks": [
       {
-        "slug": "kamarul-ahmad-zaki",
-        "name": "Kamarul Ahmad Zaki",
-        "display": "Zaki, K.",
+        "slug": "stephen-robinson",
+        "name": "Stephen Robinson",
+        "display": "Robinson, S.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
       },
       {
-        "slug": "stephen-robinson",
-        "name": "Stephen Robinson",
-        "display": "Robinson, S.",
+        "slug": "kamarul-ahmad-zaki",
+        "name": "Kamarul Ahmad Zaki",
+        "display": "Zaki, K.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -7349,7 +7423,7 @@
   {
     "citation": "Otis, S. U., Ghose, A., Banna, G. L., & Maniam, A. (2026). Adjuvant immunotherapy for muscle-invasive urothelial carcinoma: Considerations for targeting patients. Bladder cancer (Amsterdam, Netherlands), 12(1), 23523735261424950.",
     "title": "Adjuvant immunotherapy for muscle-invasive urothelial carcinoma: Considerations for targeting patients",
-    "journal": "Bladder cancer (Amsterdam",
+    "journal": "Bladder cancer (Amsterdam, Netherlands)",
     "year": 2026,
     "pubDate": "2026-01-01",
     "abstract": "While neoadjuvant chemotherapy and radical surgery represent mainstay treatments for muscle-invasive urothelial carcinoma (MIUC), recurrence with lethal metastasis remains high and highlights the need for adjuvant therapies in MIUC, like immunotherapy, already in use for metastatic UC with favourable results. This review provides an overview of the key clinical trials investigating adjuvant immune checkpoint inhibitors (ICIs) for MIUC and their clinical implications; in particular, examining factors that may be relevant in guiding adjuvant therapy to patients, such as ICI therapy choice, tumour subtype and the clinical utility of biomarkers, specifically PD-L1 status and circulating tumour DNA (ctDNA). Of the three key trials CheckMate-274, IMvigor010 and AMBASSADOR, anti-PD1 inhibitors nivolumab and pembrolizumab have shown statistically significant improvements in disease-free survival (DFS) compared to controls, highlighting their promising use as seen with nivolumab's approval into clinical practice. Results are conflicting on the association of PD-L1 tumour expression with treatment outcome, yet ctDNA has emerged as a key biomarker from IMvigor010, showing not only prognostic value but also association between its clearance and atezolizumab treatment benefit derived. Notably, it remains uncertain across the trials whether adjuvant treatment efficacy differs by tumour origin (upper tract or lower tract disease), and larger subgroup numbers are needed for future trials in order to adequately assess statistical significance of speculative associations. Altogether, study findings support increasing clinical incorporation of adjuvant nivolumab and pembrolizumab into the MIUC setting, and emphasise ctDNA's utility as a biomarker for MIUC, demonstrating roles in both prognostication and prediction of treatment benefit.",
@@ -7364,10 +7438,10 @@
       {
         "slug": "giuseppe-luigi-banna",
         "name": "Giuseppe Luigi Banna",
-        "display": "Banna, G.",
+        "display": "Banna, G. L.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       }
     ],
     "sussexLeadAuthor": false,
@@ -7463,7 +7537,7 @@
   {
     "citation": "Taylor, J., Ali, Z. A. S., Shah, E., & Howlett, D. (2025). Granular cell tumour of the breast: A rare mimic of breast carcinoma. Ultrasound (Leeds, England), 1742271X251406835.",
     "title": "Granular cell tumour of the breast: A rare mimic of breast carcinoma",
-    "journal": "Ultrasound (Leeds",
+    "journal": "Ultrasound (Leeds, England)",
     "year": 2025,
     "pubDate": "2025-12-30",
     "abstract": "Introduction Granular cell tumours are rare lesions that can mimic breast carcinoma due to their shared radiological and clinical characteristics. As they are almost always benign, it is important to include these lesions as a differential during triple assessment. Case report A 43-year-old female was referred to the breast clinic after an incidental finding of a lesion on her left breast detected on a computed tomography scan. Clinical assessment was unremarkable. Ultrasound revealed a poorly defined hypoechoic lesion with distal acoustic shadowing and perilesional hyperechogenicity. These findings, along with mammographic examination, were considered highly suspicious for malignancy; therefore, ultrasound-guided percutaneous core biopsy was undertaken. This confirmed a diagnosis of granular cell tumours. After multidisciplinary team discussion, the lesion was surgically excised, with annual clinical examination and surveillance mammography arranged for the next 5 years. Conclusion Granular cell tumours of the breast are usually benign, although they may have imaging characteristics similar to those of breast malignancy. Biopsy should be performed to confirm the diagnosis as the prognosis and management strategies differ significantly from breast carcinoma.",
@@ -7472,16 +7546,15 @@
       "Imaging"
     ],
     "scrcAuthors": [
-      "david-howlett",
       "zainab-al-shiekh-ali",
-      "jo-anne-taylor",
-      "elizabeth-shah"
+      "elizabeth-shah",
+      "david-howlett"
     ],
     "authorLinks": [
       {
         "slug": "zainab-al-shiekh-ali",
         "name": "Zainab Al Shiekh Ali",
-        "display": "Ali, Z.",
+        "display": "Ali, Z. A. S.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -7499,15 +7572,7 @@
         "name": "David Howlett",
         "display": "Howlett, D.",
         "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "jo-anne-taylor",
-        "name": "Jo-Anne Taylor",
-        "display": "Taylor, J.",
-        "isFirst": true,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -7554,17 +7619,17 @@
     "abstract": "Background Enhanced Supportive Care (ESC) delivers multi-professional and proactive support for people with treatable but not curable cancer by addressing physical, psychological and social needs throughout the disease trajectory from the point of diagnosis. Since the dissolution of the national NHS England Commissioning for Quality and Innovation funding, ESC services in the UK have lacked standardisation, financial backing and strategic oversight. Objectives To create a national collaborative ESC framework by identifying evidence-based care models, mapping existing national services and informing future commissioning and research. Methods The ESC Steering Group was established in 2022 under the UK Association for Supportive Care in Cancer (UKASCC) and developed two workstreams in collaboration with patient and public involvement: (1) an international scoping review to define components of effective ESC models and (2) a national survey to evaluate current ESC service provision, barriers, facilitators and measurable outcomes. Results The UKASCC ESC National Collaborative involves over 40 professionals from 27 organisations and found considerable variation in ESC service delivery, therefore supporting the need for a standardised, evidence-informed model. The scoping review and survey distribution are in progress. Summary The UKASCC ESC National Collaborative demonstrates the power of collaborative working in supportive oncology. Despite challenges, this network guides national ESC development and aims to support a future research portfolio and commissioning strategy.",
     "doiUrl": "https://doi.org/10.1136/spcare-2025-005785",
     "interests": [
-      "Cancer Care"
+      "Palliative Care"
     ],
     "scrcAuthors": [
-      "ollie-minton",
-      "stephanie-lister-flynn"
+      "stephanie-lister-flynn",
+      "ollie-minton"
     ],
     "authorLinks": [
       {
         "slug": "stephanie-lister-flynn",
         "name": "Stephanie Lister-Flynn",
-        "display": "Flynn, S.",
+        "display": "Lister-Flynn, S.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -7639,7 +7704,7 @@
   {
     "citation": "Yang, W., Skan, O., Rogers, S. N., Wheelwright, S., & Kim, D. S. (2026). Understanding the Factors That Influence Shared-Decision Making Around Surgical Resection of Low-Risk Thyroid Cancers: A Prospective Qualitative Study. Thyroid, DOI: 10.1177/10507256251408856",
     "title": "Understanding the Factors That Influence Shared-Decision Making Around Surgical Resection of Low-Risk Thyroid Cancers: A Prospective Qualitative Study",
-    "journal": "Thyroid",
+    "journal": "Thyroid : official journal of the American Thyroid Association",
     "year": 2025,
     "pubDate": "2025-12-18",
     "abstract": "Background: International guidelines now recommend adopting individualized approaches which consider patient preferences when deciding the extent of surgical resection for low-risk differentiated thyroid carcinoma (LRDTC). Information-sharing must be methodical to help patients make informed decisions without feeling overwhelmed by information. Understanding the factors influencing decision-making is therefore essential. Methods: Semi-structured interviews were conducted between May 2023 and June 2024 at two large tertiary referral centers in England, United Kingdom. Consecutive sampling via the multidisciplinary team meetings was used to identify patients newly diagnosed with LRDTC measuring 1–4 cm without adverse features, choosing between hemithyroidectomy and total thyroidectomy, or, if diagnosed following hemithyroidectomy, active surveillance and total thyroidectomy. Clinicians directly involved in their care were approached and recruited, with six consultant thyroid surgeons (five male, one female), and two thyroid cancer nurse specialists (both female), agreeing to participate. All had experience managing over 10 LRDTC patients annually. Transcripts were analyzed using the framework method of thematic analysis. Results: Twenty-four patients were identified, and 19 agreed to participate (13 female, 6 male). Information-sharing was often perceived as a didactic process, leaving patients overwhelmed with complex clinical details. Both groups emphasized tailoring information to meet patients’ needs and delivering it in bite-sized portions to enhance comprehension. Key factors influencing individual decisions included a desire among most patients to minimize the number of, and extent of, surgical procedures, the need to preserve the thyroid gland and avoid hormone supplementation, and the patient’s ability to accept the cancer recurrence risk. Although autonomy was paramount for patients, providers’ recommendations still significantly impacted the final decision. Some clinicians expressed concern that multiple treatment options might confuse patients, instead entrusting decision-making to the multidisciplinary team meetings. Conclusions: This study identified essential information needs for LRDTC treatment decision-making, which can help inform the development of decision-support tools. Multidisciplinary team discussions may need to evolve to allow greater flexibility and support individualized decision-making.",
@@ -7684,7 +7749,7 @@
         "slug": "andrew-hesketh",
         "name": "Andrew Hesketh",
         "display": "Hesketh, A.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
@@ -7701,7 +7766,7 @@
         "name": "Rameen Shakur",
         "display": "Shakur, R.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -7721,23 +7786,18 @@
       "Biochemistry"
     ],
     "scrcAuthors": [
-      "bomee-kim",
-      "david-palmer",
-      "okan-sevim",
       "hyun-park",
-      "sarah-newbury",
-      "rhys-morgan",
-      "megan-wagstaff",
-      "aaron-goff"
+      "david-palmer",
+      "sarah-newbury"
     ],
     "authorLinks": [
       {
         "slug": "hyun-park",
         "name": "Hyun Park",
         "display": "Park, H.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "david-palmer",
@@ -7745,7 +7805,7 @@
         "display": "Palmer, D.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "sarah-newbury",
@@ -7753,50 +7813,10 @@
         "display": "Newbury, S.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "okan-sevim",
-        "name": "Okan Sevim",
-        "display": "Sevim, O.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "megan-wagstaff",
-        "name": "Megan Wagstaff",
-        "display": "Wagstaff, M.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "aaron-goff",
-        "name": "Aaron Goff",
-        "display": "Goff, A.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "bomee-kim",
-        "name": "Bomee Kim",
-        "display": "Kim, B.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "rhys-morgan",
-        "name": "Rhys Morgan",
-        "display": "Morgan, R.",
-        "isFirst": false,
-        "isLast": true,
-        "isSussex": true
+        "isSussex": false
       }
     ],
-    "sussexLeadAuthor": true,
+    "sussexLeadAuthor": false,
     "journalImpactScore": 30
   },
   {
@@ -7811,16 +7831,16 @@
       "Brain Cancer"
     ],
     "scrcAuthors": [
+      "somia-hassanes",
       "eboh-cecil",
-      "betsy-francis",
-      "somia-hassanes"
+      "betsy-francis"
     ],
     "authorLinks": [
       {
         "slug": "somia-hassanes",
         "name": "Somia Hassanes",
         "display": "Hassanes, S.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
@@ -7837,7 +7857,7 @@
         "name": "Betsy Francis",
         "display": "Francis, B.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -7921,7 +7941,7 @@
         "slug": "rebecca-newell",
         "name": "Rebecca Newell",
         "display": "Newell, R.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       }
@@ -8042,7 +8062,7 @@
         "slug": "nafees-khan",
         "name": "Nafees Khan",
         "display": "Khan, N.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       }
@@ -8097,7 +8117,7 @@
       {
         "slug": "gordon-a-ferns",
         "name": "Gordon A Ferns",
-        "display": "Ferns, G.",
+        "display": "Ferns, G. A.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -8124,9 +8144,9 @@
       {
         "slug": "md-zahidul-i-pranjol",
         "name": "Md Zahidul I Pranjol",
-        "display": "Pranjol, M.",
+        "display": "Pranjol, M. Z. I.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -8151,10 +8171,10 @@
       {
         "slug": "giuseppe-luigi-banna",
         "name": "Giuseppe Luigi Banna",
-        "display": "Banna, G.",
+        "display": "Banna, G. L.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       }
     ],
     "sussexLeadAuthor": false,
@@ -8173,22 +8193,22 @@
     ],
     "scrcAuthors": [
       "zin-aung-soe",
-      "joel-a-newman",
-      "eleni-ladikou"
+      "eleni-ladikou",
+      "joel-a-newman"
     ],
     "authorLinks": [
       {
         "slug": "zin-aung-soe",
         "name": "Zin Aung Soe",
-        "display": "Soe, Z.",
-        "isFirst": false,
+        "display": "Soe, Z. A.",
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
       {
         "slug": "eleni-ladikou",
         "name": "Eleni Ladikou",
-        "display": "Ladikou, E.",
+        "display": "Ladikou, E. E.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -8196,9 +8216,9 @@
       {
         "slug": "joel-a-newman",
         "name": "Joel A Newman",
-        "display": "Newman, J.",
+        "display": "Newman, J. A.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -8314,8 +8334,7 @@
       "Palliative Care"
     ],
     "scrcAuthors": [
-      "farida-malik",
-      "chris-jones"
+      "farida-malik"
     ],
     "authorLinks": [
       {
@@ -8325,17 +8344,9 @@
         "isFirst": false,
         "isLast": false,
         "isSussex": true
-      },
-      {
-        "slug": "chris-jones",
-        "name": "Chris Jones",
-        "display": "Jones, C.",
-        "isFirst": true,
-        "isLast": false,
-        "isSussex": true
       }
     ],
-    "sussexLeadAuthor": true,
+    "sussexLeadAuthor": false,
     "journalImpactScore": 58
   },
   {
@@ -8559,7 +8570,7 @@
         "name": "Richard Simcock",
         "display": "Simcock, R.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -8877,18 +8888,18 @@
       "Genome Damage"
     ],
     "scrcAuthors": [
+      "moycqpc26zye4abr8pevuvrs0dzyyp",
       "karen-meaburn",
-      "ramon-gonzalez-mendez",
-      "moycqpc26zye4abr8pevuvrs0dzyyp"
+      "ramon-gonzalez-mendez"
     ],
     "authorLinks": [
       {
         "slug": "moycqpc26zye4abr8pevuvrs0dzyyp",
         "name": "Evi Soutoglou",
         "display": "Soutoglou, E.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "karen-meaburn",
@@ -8896,18 +8907,18 @@
         "display": "Meaburn, K.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "ramon-gonzalez-mendez",
         "name": "Ramon Gonzalez-Mendez",
-        "display": "Mendez, R.",
+        "display": "Gonzalez-Mendez, R.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       }
     ],
-    "sussexLeadAuthor": true,
+    "sussexLeadAuthor": false,
     "journalImpactScore": 30
   },
   {
@@ -9177,10 +9188,10 @@
       {
         "slug": "giuseppe-luigi-banna",
         "name": "Giuseppe Luigi Banna",
-        "display": "Banna, G.",
+        "display": "Banna, G. L.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       }
     ],
     "sussexLeadAuthor": false,
@@ -9208,7 +9219,7 @@
         "slug": "efe-opone",
         "name": "Efe Opone",
         "display": "Opone, E.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
@@ -9217,7 +9228,7 @@
         "name": "Reza Aghamohammadzadeh",
         "display": "Aghamohammadzadeh, R.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -9394,7 +9405,8 @@
     "abstract": "Purpose To determine the factors associated with compliance with recommended intravitreal injections (IVIs) for retinal diseases among out-of-pocket, insured, and fully subsidized (non-paying) patients. Methods This retrospective observational hospital-based study included patients recommended for IVI in at least one eye between November 2011 and May 2022. Three cohorts of patients were assessed: out-of-pocket payers, insured, and those fully subsidized (non-paying) by the hospital. The main outcome measure was the compliance rate, defined as the proportion of patients receiving an injection after one was recommended. The impact on the visual outcome in each cohort was a secondary outcome. Results Overall, 50,408 IVI were recommended for at least one eye and were included in the analyses. Male patients were more common (66.72%), and the mean age was 55.36 ± 16.39 years. The overall compliance rate with the first recommended injection was 51.37%, which increased and eventually stabilized with subsequent recommendations to approximately 80% (range: 77.48%-82.93%). Insured patients had a higher compliance rate with the first recommendation compared to the non-insured (100% vs. 49.84%; P Conclusion Insured patients have a much higher compliance rate with recommended IVIs compared to out-of-pocket or non-paying patients. The high non-compliance rate among non-paying patients suggests that factors other than the direct cost of the injections may impact compliance with recommended treatment.",
     "doiUrl": "https://doi.org/10.4103/ijo.ijo_671_25",
     "interests": [
-      "Clinical Trials"
+      "Clinical Trials",
+      "Microenvironment"
     ],
     "scrcAuthors": [
       "chirantan-chatterjee"
@@ -9730,25 +9742,25 @@
       "Clinical Trials"
     ],
     "scrcAuthors": [
-      "muhammad-shafique-sajid",
       "omar-lubbad",
-      "goldie-khera",
       "wajeeh-ullah-mahmood",
-      "krishna-k-singh"
+      "krishna-k-singh",
+      "goldie-khera",
+      "muhammad-shafique-sajid"
     ],
     "authorLinks": [
       {
         "slug": "omar-lubbad",
         "name": "Omar Lubbad",
         "display": "Lubbad, O.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
       {
         "slug": "wajeeh-ullah-mahmood",
         "name": "Wajeeh Ullah Mahmood",
-        "display": "Mahmood, W.",
+        "display": "Mahmood, W. U.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -9756,7 +9768,7 @@
       {
         "slug": "krishna-k-singh",
         "name": "Krishna K Singh",
-        "display": "Singh, K.",
+        "display": "Singh, K. K.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -9772,9 +9784,9 @@
       {
         "slug": "muhammad-shafique-sajid",
         "name": "Muhammad Shafique Sajid",
-        "display": "Sajid, M.",
+        "display": "Sajid, M. S.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -9793,25 +9805,25 @@
       "Clinical Trials"
     ],
     "scrcAuthors": [
-      "muhammad-shafique-sajid",
       "omar-lubbad",
-      "goldie-khera",
       "wajeeh-ullah-mahmood",
-      "krishna-k-singh"
+      "krishna-k-singh",
+      "goldie-khera",
+      "muhammad-shafique-sajid"
     ],
     "authorLinks": [
       {
         "slug": "omar-lubbad",
         "name": "Omar Lubbad",
         "display": "Lubbad, O.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
       {
         "slug": "wajeeh-ullah-mahmood",
         "name": "Wajeeh Ullah Mahmood",
-        "display": "Mahmood, W.",
+        "display": "Mahmood, W. U.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -9819,7 +9831,7 @@
       {
         "slug": "krishna-k-singh",
         "name": "Krishna K Singh",
-        "display": "Singh, K.",
+        "display": "Singh, K. K.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -9835,9 +9847,9 @@
       {
         "slug": "muhammad-shafique-sajid",
         "name": "Muhammad Shafique Sajid",
-        "display": "Sajid, M.",
+        "display": "Sajid, M. S.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -10603,12 +10615,12 @@
         "slug": "leandro-castellano",
         "name": "Leandro Castellano",
         "display": "Castellano, L.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       }
     ],
-    "sussexLeadAuthor": true,
+    "sussexLeadAuthor": false,
     "journalImpactScore": 30
   },
   {
@@ -11089,8 +11101,8 @@
     ],
     "scrcAuthors": [
       "aazaz-rehman",
-      "rawya-ahmed",
       "william-monks",
+      "rawya-ahmed",
       "nigel-marchbank"
     ],
     "authorLinks": [
@@ -11098,7 +11110,7 @@
         "slug": "aazaz-rehman",
         "name": "Aazaz Rehman",
         "display": "Rehman, A.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
@@ -11123,7 +11135,7 @@
         "name": "Nigel Marchbank",
         "display": "Marchbank, N.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -11133,7 +11145,7 @@
   {
     "citation": "Athanasopoulos, M., Samara, P., Mastronikolis, S., Mastronikoli, S., Danielides, G., & Lygeros, S. (2025). Beyond the Middle Ear: A Thorough Review of Cholesteatoma in the Nasal Cavity and Paranasal Sinuses. Diagnostics (Basel, Switzerland), 15(12), 1461.",
     "title": "Beyond the Middle Ear: A Thorough Review of Cholesteatoma in the Nasal Cavity and Paranasal Sinuses",
-    "journal": "Diagnostics (Basel",
+    "journal": "Diagnostics (Basel, Switzerland)",
     "year": 2025,
     "pubDate": "2025-06-08",
     "abstract": "Background: Cholesteatoma, characterized by the abnormal growth of keratinizing squamous epithelium in ectopic locations, most commonly arises in the middle ear. Its occurrence in the sinonasal tract is rare and presents significant diagnostic and management challenges. These lesions can lead to severe complications like bone erosion, intracranial involvement, and orbital spread. This narrative review aims to summarize the current knowledge on cholesteatomas in these regions, focusing on epidemiology, pathophysiology, diagnosis, and treatment. Methods: A comprehensive review of the English literature was conducted, focusing on reported cases of cholesteatomas in the nasal cavity and paranasal sinuses. This review examines key aspects, including epidemiological data, imaging findings, surgical strategies, and postoperative outcomes. The role of diagnostic tools, particularly computed tomography and diffusion-weighted magnetic resonance imaging, in distinguishing cholesteatomas from other sinonasal lesions is also discussed. Results: As of March 2025, 51 cases of paranasal sinus cholesteatoma were reported. The frontal sinus is the most commonly affected site, followed by the maxillary, ethmoid, and sphenoid sinuses. Diagnosis is often delayed due to nonspecific symptoms, such as nasal congestion and recurrent infections. Surgical excision is the primary treatment, with endoscopic techniques being favored for their minimally invasive nature. Recurrence remains a major concern, and although very rare, cases of squamous cell carcinoma have also been observed in association with cholesteatoma. Conclusions: Nasal and paranasal sinus cholesteatomas require early recognition and intervention to prevent complications. Advances in imaging and surgery have improved outcomes; however, further research is needed to refine therapies and understand disease mechanisms.",
@@ -11178,7 +11190,7 @@
         "name": "Silvia Dragoni",
         "display": "Dragoni, S.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -11540,8 +11552,8 @@
         "slug": "shahaduz-zaman",
         "name": "Shahaduz Zaman",
         "display": "Zaman, S.",
-        "isFirst": false,
-        "isLast": false,
+        "isFirst": true,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -11887,13 +11899,13 @@
       {
         "slug": "giuseppe-luigi-banna",
         "name": "Giuseppe Luigi Banna",
-        "display": "Banna, G.",
+        "display": "Banna, G. L.",
         "isFirst": false,
-        "isLast": false,
-        "isSussex": true
+        "isLast": true,
+        "isSussex": false
       }
     ],
-    "sussexLeadAuthor": true,
+    "sussexLeadAuthor": false,
     "journalImpactScore": 30
   },
   {
@@ -12029,7 +12041,7 @@
   {
     "citation": "Tsantoulas, A., Roukas, D., Mastronikoli, S., Tsiambas, E., Tsouvelas, G., Kafkas, N., ..., & Kavantzas, N. (2025). Connexin-43 Protein Expression Pattern Analysis in Myocardial Infarction Tissues. In vivo (Athens, Greece), 39(3), 1370-1377.",
     "title": "Connexin-43 Protein Expression Pattern Analysis in Myocardial Infarction Tissues",
-    "journal": "In vivo (Athens",
+    "journal": "In vivo (Athens, Greece)",
     "year": 2025,
     "pubDate": "2025-05-01",
     "abstract": "Background/aim Ischemic heart disease is a leading cause of death worldwide in comparison to malignant neoplasia. Myocardial infarction (MI) is the result of severe ischemia due to a low consumption of oxygen in the myocardium. The main pathophysiological reason is a progressive obstructive atherosclerotic endothelial lesion that causes reduction in coronary blood flow and increases the corresponding arterial stenosis. Our research aim was to investigate the role of altered expression connexin-43 (gene locus: 6q22.31) protein in MI tissue substrates with different clinico-pathological characteristics. Materials and methods A set of fifty (n=50) MI archival tissue sections derived from a forensic pathology file were selected and micro-sectioned. Immunohistochemistry and digital image analysis assays were implemented for detecting and measuring the levels of connexin-43, respectively. Results Low expression of Connexin-43 protein was detected in 16/50 (32%) cases, biphasic expression pattern (low/medium) was identified in 10/50 (20%), whereas moderate and high levels of protein expression were observed in the rest of them (24/50-48%). Connexin-43 overall expression was significantly correlated with the timing of the MI onset (recent or past) ( p =0.001). Conclusion Connexin-43 is a critical gap junction intermediate protein in MI pathology diagnosis and research. Different Connexin-43 expression levels, including single phase or biphasic patterns, should be a reliable biomarker for determining the timing of the MI lesions inside the corresponding tissue sections. Furthermore, implementation of sophisticated, accurate computerized techniques, such as digital image analysis provide very detailed, objective results regarding protein expression as modern precise (evidence-based) medicine requires.",
@@ -12198,9 +12210,9 @@
       {
         "slug": "md-zahidul-i-pranjol",
         "name": "Md Zahidul I Pranjol",
-        "display": "Pranjol, M.",
+        "display": "Pranjol, M. Z. I.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -12543,28 +12555,19 @@
       "Immunology"
     ],
     "scrcAuthors": [
-      "anna-olsson-brown",
-      "antony-carr"
+      "anna-olsson-brown"
     ],
     "authorLinks": [
       {
         "slug": "anna-olsson-brown",
         "name": "Anna Olsson-Brown",
-        "display": "Brown, A.",
+        "display": "Olsson-Brown, A.",
         "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "antony-carr",
-        "name": "Antony Carr",
-        "display": "Carr, A.",
-        "isFirst": true,
         "isLast": false,
         "isSussex": true
       }
     ],
-    "sussexLeadAuthor": true,
+    "sussexLeadAuthor": false,
     "journalImpactScore": 30
   },
   {
@@ -12780,25 +12783,24 @@
       "Biochemistry"
     ],
     "scrcAuthors": [
-      "okan-sevim",
-      "hyun-park",
-      "timothy-chevassut",
-      "benjamin-towler",
       "rhys-morgan",
-      "sarah-newbury",
       "megan-wagstaff",
-      "leandro-castellano",
+      "okan-sevim",
+      "aaron-goff",
+      "hyun-park",
       "erika-mancini",
-      "aaron-goff"
+      "timothy-chevassut",
+      "leandro-castellano",
+      "sarah-newbury"
     ],
     "authorLinks": [
       {
         "slug": "rhys-morgan",
         "name": "Rhys Morgan",
         "display": "Morgan, R.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "megan-wagstaff",
@@ -12806,7 +12808,7 @@
         "display": "Wagstaff, M.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "okan-sevim",
@@ -12814,7 +12816,7 @@
         "display": "Sevim, O.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "aaron-goff",
@@ -12822,7 +12824,7 @@
         "display": "Goff, A.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "hyun-park",
@@ -12830,7 +12832,7 @@
         "display": "Park, H.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "erika-mancini",
@@ -12838,7 +12840,7 @@
         "display": "Mancini, E.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "timothy-chevassut",
@@ -12846,15 +12848,15 @@
         "display": "Chevassut, T.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "leandro-castellano",
         "name": "Leandro Castellano",
-        "display": "Castellano, L.",
+        "display": "castellano, l.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       },
       {
         "slug": "sarah-newbury",
@@ -12862,18 +12864,10 @@
         "display": "Newbury, S.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "benjamin-towler",
-        "name": "Benjamin Towler",
-        "display": "Towler, B.",
-        "isFirst": false,
-        "isLast": true,
-        "isSussex": true
+        "isSussex": false
       }
     ],
-    "sussexLeadAuthor": true,
+    "sussexLeadAuthor": false,
     "journalImpactScore": 30
   },
   {
@@ -13413,13 +13407,13 @@
       {
         "slug": "giuseppe-luigi-banna",
         "name": "Giuseppe Luigi Banna",
-        "display": "Banna, G.",
+        "display": "Banna, G. L.",
         "isFirst": false,
-        "isLast": false,
-        "isSussex": true
+        "isLast": true,
+        "isSussex": false
       }
     ],
-    "sussexLeadAuthor": true,
+    "sussexLeadAuthor": false,
     "journalImpactScore": 30
   },
   {
@@ -13461,8 +13455,8 @@
       "Cancer Care"
     ],
     "scrcAuthors": [
-      "todd-leckie",
-      "luke-hodgson"
+      "luke-hodgson",
+      "todd-leckie"
     ],
     "authorLinks": [
       {
@@ -13554,8 +13548,8 @@
     ],
     "scrcAuthors": [
       "john-spencer",
-      "andrew-mcgown",
-      "barny-greenland"
+      "barny-greenland",
+      "andrew-mcgown"
     ],
     "authorLinks": [
       {
@@ -13567,17 +13561,17 @@
         "isSussex": true
       },
       {
-        "slug": "barny-greenland",
-        "name": "Barny Greenland",
-        "display": "Greenland, B.",
+        "slug": "andrew-mcgown",
+        "name": "Andrew McGown",
+        "display": "Mcgown, A.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
       },
       {
-        "slug": "andrew-mcgown",
-        "name": "Andrew McGown",
-        "display": "Mcgown, A.",
+        "slug": "barny-greenland",
+        "name": "Barny Greenland",
+        "display": "Greenland, B.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -13628,46 +13622,22 @@
       "Biochemistry"
     ],
     "scrcAuthors": [
-      "okan-sevim",
-      "hyun-park",
-      "benjamin-towler",
-      "timothy-chevassut",
-      "sarah-newbury",
-      "rhys-morgan",
-      "megan-wagstaff",
       "leandro-castellano",
+      "okan-sevim",
+      "megan-wagstaff",
       "erika-mancini",
-      "aaron-goff"
+      "sarah-newbury",
+      "hyun-park",
+      "timothy-chevassut",
+      "benjamin-towler",
+      "aaron-goff",
+      "rhys-morgan"
     ],
     "authorLinks": [
       {
-        "slug": "aaron-goff",
-        "name": "Aaron Goff",
-        "display": "Goff, A.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "erika-mancini",
-        "name": "Erika Mancini",
-        "display": "Mancini, E.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "benjamin-towler",
-        "name": "Benjamin Towler",
-        "display": "Towler, B.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "leandro-castellano",
-        "name": "Leandro Castellano",
-        "display": "Castellano, L.",
+        "slug": "okan-sevim",
+        "name": "Okan Sevim",
+        "display": "Sevim, O.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -13681,25 +13651,25 @@
         "isSussex": true
       },
       {
+        "slug": "benjamin-towler",
+        "name": "Benjamin Towler",
+        "display": "Towler, B.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
+        "slug": "timothy-chevassut",
+        "name": "Timothy Chevassut",
+        "display": "Chevassut, T.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
         "slug": "sarah-newbury",
         "name": "Sarah Newbury",
         "display": "Newbury, S.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "okan-sevim",
-        "name": "Okan Sevim",
-        "display": "Sevim, O.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "megan-wagstaff",
-        "name": "Megan Wagstaff",
-        "display": "Wagstaff, M.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -13713,9 +13683,33 @@
         "isSussex": true
       },
       {
-        "slug": "timothy-chevassut",
-        "name": "Timothy Chevassut",
-        "display": "Chevassut, T.",
+        "slug": "megan-wagstaff",
+        "name": "Megan Wagstaff",
+        "display": "Wagstaff, M.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
+        "slug": "leandro-castellano",
+        "name": "Leandro Castellano",
+        "display": "Castellano, L.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
+        "slug": "erika-mancini",
+        "name": "Erika Mancini",
+        "display": "Mancini, E.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
+        "slug": "aaron-goff",
+        "name": "Aaron Goff",
+        "display": "Goff, A.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -13736,23 +13730,23 @@
       "Biochemistry"
     ],
     "scrcAuthors": [
-      "rhys-morgan",
       "okan-sevim",
-      "hyun-park"
+      "hyun-park",
+      "rhys-morgan"
     ],
     "authorLinks": [
       {
-        "slug": "okan-sevim",
-        "name": "Okan Sevim",
-        "display": "Sevim, O.",
+        "slug": "rhys-morgan",
+        "name": "Rhys Morgan",
+        "display": "Morgan, R.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
       },
       {
-        "slug": "rhys-morgan",
-        "name": "Rhys Morgan",
-        "display": "Morgan, R.",
+        "slug": "okan-sevim",
+        "name": "Okan Sevim",
+        "display": "Sevim, O.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -13809,11 +13803,19 @@
     ],
     "scrcAuthors": [
       "john-spencer",
+      "damien-crepin",
       "andrew-mcgown",
-      "claire-adcock",
-      "damien-crepin"
+      "claire-adcock"
     ],
     "authorLinks": [
+      {
+        "slug": "john-spencer",
+        "name": "John Spencer",
+        "display": "Spencer, J.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
       {
         "slug": "andrew-mcgown",
         "name": "Andrew McGown",
@@ -13837,14 +13839,6 @@
         "isFirst": false,
         "isLast": false,
         "isSussex": true
-      },
-      {
-        "slug": "john-spencer",
-        "name": "John Spencer",
-        "display": "Spencer, J.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
       }
     ],
     "sussexLeadAuthor": true,
@@ -13863,22 +13857,22 @@
       "Patient-reported Outcomes"
     ],
     "scrcAuthors": [
-      "neil-a-harrison",
-      "jeanne-dekerle"
+      "jeanne-dekerle",
+      "neil-a-harrison"
     ],
     "authorLinks": [
       {
-        "slug": "jeanne-dekerle",
-        "name": "Jeanne Dekerle",
-        "display": "Dekerle, J.",
+        "slug": "neil-a-harrison",
+        "name": "Neil A Harrison",
+        "display": "Harrison, N.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
       },
       {
-        "slug": "neil-a-harrison",
-        "name": "Neil A Harrison",
-        "display": "Harrison, N.",
+        "slug": "jeanne-dekerle",
+        "name": "Jeanne Dekerle",
+        "display": "Dekerle, J.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14051,8 +14045,8 @@
       "Genome Damage"
     ],
     "scrcAuthors": [
-      "laurence-pearl",
-      "antony-oliver"
+      "antony-oliver",
+      "laurence-pearl"
     ],
     "authorLinks": [
       {
@@ -14091,23 +14085,23 @@
       "Microenvironment"
     ],
     "scrcAuthors": [
-      "mark-samuels",
       "william-jones",
+      "mark-samuels",
       "georgios-giamas"
     ],
     "authorLinks": [
       {
-        "slug": "william-jones",
-        "name": "William Jones",
-        "display": "Jones, W.",
+        "slug": "mark-samuels",
+        "name": "Mark Samuels",
+        "display": "Samuels, M.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
       },
       {
-        "slug": "mark-samuels",
-        "name": "Mark Samuels",
-        "display": "Samuels, M.",
+        "slug": "william-jones",
+        "name": "William Jones",
+        "display": "Jones, W.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14230,22 +14224,22 @@
     ],
     "scrcAuthors": [
       "eleni-ladikou",
-      "fabio-simoes",
-      "andrea-pepper"
+      "andrea-pepper",
+      "fabio-simoes"
     ],
     "authorLinks": [
       {
-        "slug": "fabio-simoes",
-        "name": "Fabio Simoes",
-        "display": "Simoes, F.",
+        "slug": "eleni-ladikou",
+        "name": "Eleni Ladikou",
+        "display": "Ladikou, E.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
       },
       {
-        "slug": "eleni-ladikou",
-        "name": "Eleni Ladikou",
-        "display": "Ladikou, E.",
+        "slug": "fabio-simoes",
+        "name": "Fabio Simoes",
+        "display": "Simoes, F.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14372,6 +14366,14 @@
     ],
     "authorLinks": [
       {
+        "slug": "valerie-jenkins",
+        "name": "Valerie Jenkins",
+        "display": "Jenkins, V.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
         "slug": "rachel-starkings",
         "name": "Rachel Starkings",
         "display": "Starkings, R.",
@@ -14383,14 +14385,6 @@
         "slug": "lesley-fallowfield",
         "name": "Lesley Fallowfield",
         "display": "Fallowfield, L.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "valerie-jenkins",
-        "name": "Valerie Jenkins",
-        "display": "Jenkins, V.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14449,16 +14443,16 @@
       "Clinical Trials"
     ],
     "scrcAuthors": [
+      "lusine-sevinyan",
       "melanie-flint",
       "peter-williams",
-      "lusine-sevinyan",
       "thumuluru-kavitha-madhuri"
     ],
     "authorLinks": [
       {
-        "slug": "thumuluru-kavitha-madhuri",
-        "name": "Thumuluru Kavitha Madhuri",
-        "display": "Madhuri, T.",
+        "slug": "melanie-flint",
+        "name": "Melanie Flint",
+        "display": "Flint, M.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14480,9 +14474,9 @@
         "isSussex": true
       },
       {
-        "slug": "melanie-flint",
-        "name": "Melanie Flint",
-        "display": "Flint, M.",
+        "slug": "thumuluru-kavitha-madhuri",
+        "name": "Thumuluru Kavitha Madhuri",
+        "display": "Madhuri, T.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14528,6 +14522,14 @@
     ],
     "authorLinks": [
       {
+        "slug": "valerie-shilling",
+        "name": "Valerie Shilling",
+        "display": "Shilling, V.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
         "slug": "rachel-starkings",
         "name": "Rachel Starkings",
         "display": "Starkings, R.",
@@ -14539,14 +14541,6 @@
         "slug": "lesley-fallowfield",
         "name": "Lesley Fallowfield",
         "display": "Fallowfield, L.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "valerie-shilling",
-        "name": "Valerie Shilling",
-        "display": "Shilling, V.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14589,22 +14583,22 @@
       "Biochemistry"
     ],
     "scrcAuthors": [
-      "nicolas-stewart",
-      "melanie-flint"
+      "melanie-flint",
+      "nicolas-stewart"
     ],
     "authorLinks": [
       {
-        "slug": "melanie-flint",
-        "name": "Melanie Flint",
-        "display": "Flint, M.",
+        "slug": "nicolas-stewart",
+        "name": "Nicolas Stewart",
+        "display": "Stewart, N.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
       },
       {
-        "slug": "nicolas-stewart",
-        "name": "Nicolas Stewart",
-        "display": "Stewart, N.",
+        "slug": "melanie-flint",
+        "name": "Melanie Flint",
+        "display": "Flint, M.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14626,17 +14620,17 @@
       "Microenvironment"
     ],
     "scrcAuthors": [
-      "stephen-robinson",
       "viviana-vella",
-      "mark-samuels",
       "georgios-giamas",
-      "william-jones"
+      "stephen-robinson",
+      "william-jones",
+      "mark-samuels"
     ],
     "authorLinks": [
       {
-        "slug": "georgios-giamas",
-        "name": "Georgios Giamas",
-        "display": "Giamas, G.",
+        "slug": "stephen-robinson",
+        "name": "Stephen Robinson",
+        "display": "Robinson, S.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14650,9 +14644,17 @@
         "isSussex": true
       },
       {
-        "slug": "stephen-robinson",
-        "name": "Stephen Robinson",
-        "display": "Robinson, S.",
+        "slug": "mark-samuels",
+        "name": "Mark Samuels",
+        "display": "Samuels, M.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
+        "slug": "georgios-giamas",
+        "name": "Georgios Giamas",
+        "display": "Giamas, G.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14661,14 +14663,6 @@
         "slug": "william-jones",
         "name": "William Jones",
         "display": "Jones, W.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "mark-samuels",
-        "name": "Mark Samuels",
-        "display": "Samuels, M.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14792,17 +14786,17 @@
     ],
     "authorLinks": [
       {
-        "slug": "ollie-minton",
-        "name": "Ollie Minton",
-        "display": "Minton, O.",
+        "slug": "sally-wheelwright",
+        "name": "Sally Wheelwright",
+        "display": "Wheelwright, S.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
       },
       {
-        "slug": "sally-wheelwright",
-        "name": "Sally Wheelwright",
-        "display": "Wheelwright, S.",
+        "slug": "ollie-minton",
+        "name": "Ollie Minton",
+        "display": "Minton, O.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14834,27 +14828,11 @@
     ],
     "scrcAuthors": [
       "helena-harder",
-      "rachel-starkings",
       "valerie-shilling",
+      "rachel-starkings",
       "lesley-fallowfield"
     ],
     "authorLinks": [
-      {
-        "slug": "rachel-starkings",
-        "name": "Rachel Starkings",
-        "display": "Starkings, R.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "lesley-fallowfield",
-        "name": "Lesley Fallowfield",
-        "display": "Fallowfield, L.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
       {
         "slug": "helena-harder",
         "name": "Helena Harder",
@@ -14864,9 +14842,25 @@
         "isSussex": true
       },
       {
+        "slug": "rachel-starkings",
+        "name": "Rachel Starkings",
+        "display": "Starkings, R.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
         "slug": "valerie-shilling",
         "name": "Valerie Shilling",
         "display": "Shilling, V.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
+        "slug": "lesley-fallowfield",
+        "name": "Lesley Fallowfield",
+        "display": "Fallowfield, L.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -14937,27 +14931,11 @@
     ],
     "scrcAuthors": [
       "helena-harder",
-      "rachel-starkings",
       "valerie-shilling",
+      "rachel-starkings",
       "lesley-fallowfield"
     ],
     "authorLinks": [
-      {
-        "slug": "rachel-starkings",
-        "name": "Rachel Starkings",
-        "display": "Starkings, R.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "lesley-fallowfield",
-        "name": "Lesley Fallowfield",
-        "display": "Fallowfield, L.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
       {
         "slug": "helena-harder",
         "name": "Helena Harder",
@@ -14967,9 +14945,25 @@
         "isSussex": true
       },
       {
+        "slug": "rachel-starkings",
+        "name": "Rachel Starkings",
+        "display": "Starkings, R.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
         "slug": "valerie-shilling",
         "name": "Valerie Shilling",
         "display": "Shilling, V.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
+      {
+        "slug": "lesley-fallowfield",
+        "name": "Lesley Fallowfield",
+        "display": "Fallowfield, L.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -15125,12 +15119,20 @@
       "Patient-reported Outcomes"
     ],
     "scrcAuthors": [
+      "shirley-may",
       "valerie-jenkins",
       "rachel-starkings",
-      "shirley-may",
       "lesley-fallowfield"
     ],
     "authorLinks": [
+      {
+        "slug": "valerie-jenkins",
+        "name": "Valerie Jenkins",
+        "display": "Jenkins, V.",
+        "isFirst": false,
+        "isLast": false,
+        "isSussex": true
+      },
       {
         "slug": "rachel-starkings",
         "name": "Rachel Starkings",
@@ -15143,14 +15145,6 @@
         "slug": "shirley-may",
         "name": "Shirley May",
         "display": "May, S.",
-        "isFirst": false,
-        "isLast": false,
-        "isSussex": true
-      },
-      {
-        "slug": "valerie-jenkins",
-        "name": "Valerie Jenkins",
-        "display": "Jenkins, V.",
         "isFirst": false,
         "isLast": false,
         "isSussex": true
@@ -15180,8 +15174,8 @@
       "Computational"
     ],
     "scrcAuthors": [
-      "aimilia-vareli",
-      "simon-mitchell"
+      "simon-mitchell",
+      "aimilia-vareli"
     ],
     "authorLinks": [
       {
@@ -15273,10 +15267,10 @@
       "Public Health"
     ],
     "scrcAuthors": [
-      "anjum-memon",
       "max-cooper",
-      "elizabeth-ford",
-      "imogen-rogers"
+      "imogen-rogers",
+      "anjum-memon",
+      "elizabeth-ford"
     ],
     "authorLinks": [
       {
@@ -15402,7 +15396,7 @@
   {
     "citation": "Santoso, A., Levink, I., Pihlak, R., & Chau, I. (2024). The Immune Landscape and Its Potential for Immunotherapy in Advanced Biliary Tract Cancer. Current oncology (Toronto, Ont.), 32(1), 24.",
     "title": "The Immune Landscape and Its Potential for Immunotherapy in Advanced Biliary Tract Cancer",
-    "journal": "Current oncology (Toronto",
+    "journal": "Current oncology (Toronto, Ont.)",
     "year": 2024,
     "pubDate": "2024-12-31",
     "abstract": "Biliary tract cancers (BTC) are a highly heterogeneous group of cancers at the genomic, epigenetic and molecular levels. The vast majority of patients initially present at an advanced (unresectable) disease stage due to a lack of symptoms and an aggressive tumour biology. Chemotherapy has been the mainstay of treatment in patients with advanced BTC but the survival outcomes and prognosis remain poor. The addition of immune checkpoint inhibitors (ICI) to chemotherapy have shown only a marginal benefit over chemotherapy alone due to the complex tumour immune microenvironment of these cancers. This review appraises our current understanding of the immune landscape of advanced BTC, including emerging transcriptome-based classifications, highlighting the mechanisms of immune evasion and resistance to ICI and their therapeutic implications. It describes the shifting treatment paradigm from traditional chemotherapy to immunotherapy combinations as well as the potential biomarkers for predicting response to ICI.",
@@ -15830,7 +15824,7 @@
     "abstract": "Introduction Cancer multi-disciplinary team meetings (MDTM) assemble clinical experts to make diagnostic and treatment recommendations. MDTMs can take place in person, virtually, or in a hybrid format. Virtual and hybrid MDTMs have been in use for over two decades. This systematic scoping review aims to map the evidence on virtual and hybrid MDTM formats over time, providing insights into their quality, and the facilitators and barriers to their effective delivery. Methods The PRISMA scoping review checklist has been followed. A systematic search of PubMed, PsychINFO, and Embase between 1990-2023 identified 9399 records. These were independently screened by two researchers to identify primary research of any design that assessed quality or effectiveness of cancer VMDTMs. Results were narratively synthesised. Results Eight quantitative, two qualitative and three mixed-methods studies were included. All were observational and most were retrospective (n = 8). Varied outcome measures were used to evaluate meeting quality, including treatment recommendations, survival, time from diagnosis, and overall attendance. VMDTMs were superior (N = 6) or sometimes equivalent (N = 4) to face-to-face meetings. Studies identified implementation factors critical to their effective delivery, including internet-stability and chairing. Conclusion The heterogeneous literature suggests VMDTMs offer some benefits over face-to-face meetings. Training and infrastructure are key to prevent risks to patient safety. A definitive comparative evaluation is needed to inform best practice.",
     "doiUrl": "https://doi.org/10.1186/s12913-024-11984-z",
     "interests": [
-      "Cancer Care"
+      "Patient-reported Outcomes"
     ],
     "scrcAuthors": [
       "anjola-onifade"
@@ -15840,7 +15834,7 @@
         "slug": "anjola-onifade",
         "name": "Anjola Onifade",
         "display": "Onifade, A.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       }
@@ -15914,7 +15908,7 @@
         "name": "Awa Tansie",
         "display": "Tansie, A.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -15968,16 +15962,16 @@
         "slug": "mohamed-albendary",
         "name": "Mohamed Albendary",
         "display": "Albendary, M.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
       {
         "slug": "anouk-van-der-avoirt",
         "name": "Anouk Van Der Avoirt",
-        "display": "Avoirt, A.",
+        "display": "Van Der Avoirt, A.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -16056,15 +16050,15 @@
     ],
     "scrcAuthors": [
       "giordana-m-s-peregrino",
-      "bw9q96vc04ypghzsztlhp8t0awyvl9",
-      "laila-kudsiova"
+      "laila-kudsiova",
+      "bw9q96vc04ypghzsztlhp8t0awyvl9"
     ],
     "authorLinks": [
       {
         "slug": "giordana-m-s-peregrino",
         "name": "Giordana M S Peregrino",
-        "display": "Peregrino, G.",
-        "isFirst": false,
+        "display": "Peregrino, G. M. S.",
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
@@ -16081,7 +16075,7 @@
         "name": "Matteo Santin",
         "display": "Santin, M.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -16103,15 +16097,15 @@
       "Immunology"
     ],
     "scrcAuthors": [
-      "zaid-munir",
-      "mirac-burak-tak"
+      "mirac-burak-tak",
+      "zaid-munir"
     ],
     "authorLinks": [
       {
         "slug": "mirac-burak-tak",
         "name": "Mirac Burak Tak",
-        "display": "Tak, M.",
-        "isFirst": false,
+        "display": "Tak, M. B.",
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
@@ -16185,7 +16179,7 @@
         "name": "Andleeb Manzoor",
         "display": "Manzoor, A.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -16376,8 +16370,8 @@
       {
         "slug": "ethan-morgan",
         "name": "Ethan Morgan",
-        "display": "Morgan, E.",
-        "isFirst": false,
+        "display": "Morgan, E. L.",
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       }
@@ -16400,7 +16394,6 @@
       "Biochemistry"
     ],
     "scrcAuthors": [
-      "robyn-dillon",
       "heba-yassin"
     ],
     "authorLinks": [
@@ -16411,17 +16404,9 @@
         "isFirst": false,
         "isLast": false,
         "isSussex": true
-      },
-      {
-        "slug": "robyn-dillon",
-        "name": "Robyn Dillon",
-        "display": "Dillon, R.",
-        "isFirst": false,
-        "isLast": true,
-        "isSussex": true
       }
     ],
-    "sussexLeadAuthor": true,
+    "sussexLeadAuthor": false,
     "journalImpactScore": 53
   },
   {
@@ -16529,7 +16514,7 @@
         "slug": "ragaul-rajagopal",
         "name": "Ragaul Rajagopal",
         "display": "Rajagopal, R.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       }
@@ -16671,7 +16656,7 @@
         "slug": "gemma-archer",
         "name": "Gemma Archer",
         "display": "Archer, G.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       }
@@ -17081,16 +17066,16 @@
       "Cancer Care"
     ],
     "scrcAuthors": [
+      "thomas-oswald",
       "sarah-curtis",
-      "malcolm-mckenzie",
-      "thomas-oswald"
+      "malcolm-mckenzie"
     ],
     "authorLinks": [
       {
         "slug": "thomas-oswald",
         "name": "Thomas Oswald",
         "display": "Oswald, T.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
@@ -17107,7 +17092,7 @@
         "name": "Malcolm Mckenzie",
         "display": "Mckenzie, M.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -17626,7 +17611,7 @@
   {
     "citation": "McGee, S. F., Clemons, M., Pond, G., Caudrelier, J. M., Liu, M., Alzahrani, M. J., ..., & Bourque, J. M. (2024). A Randomized Trial Comparing Concurrent versus Sequential Radiation and Endocrine Therapy in Early-Stage, Hormone-Responsive Breast Cancer. Current oncology (Toronto, Ont.), 31(8), 4531-4545.",
     "title": "A Randomized Trial Comparing Concurrent versus Sequential Radiation and Endocrine Therapy in Early-Stage, Hormone-Responsive Breast Cancer",
-    "journal": "Current oncology (Toronto",
+    "journal": "Current oncology (Toronto, Ont.)",
     "year": 2024,
     "pubDate": "2024-08-07",
     "abstract": "Concerns exist regarding increased toxicities, including endocrine therapy toxicity, with concurrent radiation and endocrine therapy in early breast cancer (EBC). We present a pragmatic, randomized trial comparing concurrent versus sequential endocrine and radiotherapy in hormone-responsive EBC. In this multicenter trial, patients were randomized to receive adjuvant endocrine therapy concurrent with, or sequential to, radiotherapy. The primary outcome was change in endocrine therapy toxicity from baseline to 3 months post radiotherapy using the Functional Assessment of Cancer Therapy-Endocrine Symptom (FACT-ES) score. From September 2019 to January 2021, 133 patients were randomized to concurrent endocrine and radiotherapy, and 127 to sequential treatment. Most patients were post-menopausal (72.7%, 189/260) with stage 1 disease (65.8%, 171/260). Tamoxifen was the endocrine therapy of choice for 69.6% (181/260) of patients, and an aromatase inhibitor for the remainder. The median total radiation dose and fractions were 40.1 Gray (range 26-50) and 15 fractions (range 5-25), respectively. For the primary outcome of change in endocrine therapy toxicity per FACT-ES scores from baseline to 3 months post radiotherapy, no significant difference was found between the groups (median [range] = -4.9 (-82, 38.8) for concurrent and -5.1 (-42, 40) for sequential, p = 0.87). This is the first trial to investigate the impact of concurrent versus sequential adjuvant endocrine and radiotherapy on endocrine therapy-related toxicities. The findings provide further support to allow the optimal timing of radiation and endocrine therapy to be tailored for the individual patient.",
@@ -18763,9 +18748,9 @@
       "Imaging"
     ],
     "scrcAuthors": [
-      "stefano-berliti",
       "mahmoud-abouibrahim",
       "mizanour-rahman",
+      "stefano-berliti",
       "umesh-dashora",
       "periasamy-sathiskumar"
     ],
@@ -18774,7 +18759,7 @@
         "slug": "mahmoud-abouibrahim",
         "name": "Mahmoud Abouibrahim",
         "display": "Abouibrahim, M.",
-        "isFirst": false,
+        "isFirst": true,
         "isLast": false,
         "isSussex": true
       },
@@ -18807,7 +18792,7 @@
         "name": "Periasamy Sathiskumar",
         "display": "Sathiskumar, P.",
         "isFirst": false,
-        "isLast": false,
+        "isLast": true,
         "isSussex": true
       }
     ],
@@ -19132,10 +19117,10 @@
       {
         "slug": "giuseppe-luigi-banna",
         "name": "Giuseppe Luigi Banna",
-        "display": "Banna, G.",
+        "display": "Banna, G. L.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       }
     ],
     "sussexLeadAuthor": false,
@@ -19299,7 +19284,7 @@
   {
     "citation": "Catalano, F., Brunelli, M., Signori, A., Rescigno, P., Buti, S., Galli, L., ..., & Rebuzzi, S. E. (2024). Analyses of tumor microenvironment in patients with advanced renal cell carcinoma receiving immunotherapy (Meet-URO 18 study). Future oncology (London, England), 20(21), 1495-1503.",
     "title": "Analyses of tumor microenvironment in patients with advanced renal cell carcinoma receiving immunotherapy (Meet-URO 18 study)",
-    "journal": "Future oncology (London",
+    "journal": "Future oncology (London, England)",
     "year": 2024,
     "pubDate": "2024-06-12",
     "abstract": "Introduction: The Meet-URO 18 study is a multicentric study of patients with metastatic renal cell carcinoma receiving nivolumab in the second-line and beyond, categorized as responders (progression-free survival ≥ 12 months) and non-responders (progression-free survival Areas covered: The current study includes extensive immunohistochemical analysis of T-lineage markers (CD3, CD4, CD8, CD8/CD4 ratio), macrophages (CD68), ph-mTOR, CD15 and CD56 expression on tumor cells, and PD-L1 expression, on an increased sample size including 161 tumor samples (113 patients) compared with preliminary presented data. Responders ' tumor tissue (n = 90; 55.9%) was associated with lower CD4 expression ( p = 0.014), higher CD56 expression ( p = 0.046) and higher CD8/CD4 ratio ( p = 0.030). Expert opinion/commentary: The present work suggests the regulatory role of a subpopulation of T cells on antitumor response and identifies CD56 as a putative biomarker of immunotherapy efficacy.",
@@ -19316,10 +19301,10 @@
       {
         "slug": "giuseppe-luigi-banna",
         "name": "Giuseppe Luigi Banna",
-        "display": "Banna, G.",
+        "display": "Banna, G. L.",
         "isFirst": false,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       }
     ],
     "sussexLeadAuthor": false,
@@ -19563,13 +19548,13 @@
       {
         "slug": "frank-dickson-antwi",
         "name": "Frank Dickson Antwi",
-        "display": "Antwi, F.",
-        "isFirst": false,
+        "display": "Antwi, F. D.",
+        "isFirst": true,
         "isLast": false,
-        "isSussex": true
+        "isSussex": false
       }
     ],
-    "sussexLeadAuthor": true,
+    "sussexLeadAuthor": false,
     "journalImpactScore": 30
   },
   {

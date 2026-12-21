@@ -1,7 +1,7 @@
-# SCRC Newsletter Digest — 16 December 2026
+# SCRC Newsletter Digest — 21 December 2026
 
 > **Curated.co-ready Markdown** covering **all updates since Issue 22 (8 December 2026)**.  
-> Highlights: **0** follow-on awards · **0** website news items · **4** external grants · **3** publications (**2** highlights).  
+> Highlights: **1** follow-on awards · **0** website news items · **5** external grants · **4** publications (**4** highlights).  
 > Copy any individual section below straight into Curated.co, or use the interactive copy helper at [sussexcancer.org/newsletter-digest](https://sussexcancer.org/newsletter-digest).
 
 ---
@@ -10,7 +10,11 @@
 
 *Suggested Curated.co category: Updates from the SCRC*
 
-No new unfeatured follow-on external funding recorded for SCRC-funded projects yet.
+We are delighted to share that researchers previously supported by Sussex Cancer Research Centre (SCRC) and Sussex Cancer Fund awards have secured major external follow-on funding to advance their projects:
+
+- **Dr Luke Hodgson & Dr Sally Wheelwright — NIHR Research for Patient Benefit (RfPB) (£316,395.93):** Following the 2024/25 SCRC Pump-Priming Award led by [Luke Hodgson](https://sussexcancer.org/directory/luke-hodgson) (*"Increasing physical activity levels in the least active colorectal cancer patients preparing for surgery"*), [Luke Hodgson](https://sussexcancer.org/directory/luke-hodgson) and [Sally Wheelwright](https://sussexcancer.org/directory/sally-wheelwright) have jointly secured external funding from **NIHR Research for Patient Benefit (RfPB)** of **£316,395.93** for *Increasing physical activity in less active colorectal cancer patients (INSTEP): A feasibility study*.
+
+Explore all SCRC-funded projects and their follow-on funding on the [SCRC Funding page](https://sussexcancer.org/funding).
 
 ---
 
@@ -30,12 +34,14 @@ Congratulations to SCRC researchers across Sussex who have recently secured new 
 
 - **Training program to engage flexible and disordered protein targets for therapeutic development: The oncogene β-catenin as showcase**  
   **HORIZON EUROPE Marie Sklodowska-Curie Actions** (€4,510,715) · [Rhys Morgan](https://sussexcancer.org/directory/rhys-morgan) · Jan 2027 – Dec 2030 · [View on CORDIS (EU)](https://cordis.europa.eu/project/id/101311592)
+- **Increasing physical activity in less active colorectal cancer patients (INSTEP): A feasibility study**  
+  **NIHR Research for Patient Benefit (RfPB)** (£316,395.93) · [Luke Hodgson](https://sussexcancer.org/directory/luke-hodgson), [Sally Wheelwright](https://sussexcancer.org/directory/sally-wheelwright)
+- **The Living With Metastatic Breast Cancer 3 (LIMBER3) study**  
+  [Valerie Shilling](https://sussexcancer.org/directory/valerie-shilling) · Feb 2027 – Jan 2029 · [View on Sussex Elements](https://profiles.sussex.ac.uk/p126957-valerie-shilling/grants)
 - **Validating CLIC1 as a viable therapeutic target for the treatment of glioblastoma**  
   [Antony Oliver](https://sussexcancer.org/directory/antony-oliver), [Erika Mancini](https://sussexcancer.org/directory/erika-mancini) · Jan 2027 – Dec 2027 · [View on Sussex Elements](https://profiles.sussex.ac.uk/p265618-antony-oliver/grants)
 - **Inhibition of DNA2 as a novel anti-cancer strategy**  
   [Erika Mancini](https://sussexcancer.org/directory/erika-mancini), [Ulrich Rass](https://sussexcancer.org/directory/ulrich-rass) · Aug 2026 – Jul 2028 · [View on Sussex Elements](https://profiles.sussex.ac.uk/p355699-erika-mancini/grants)
-- **The Living With Metastatic Breast Cancer 3 (LIMBER3) study**  
-  [Valerie Shilling](https://sussexcancer.org/directory/valerie-shilling) · Feb 2027 – Jan 2029 · [View on Sussex Elements](https://profiles.sussex.ac.uk/p126957-valerie-shilling/grants)
 
 Browse researcher profiles and active grants in the [SCRC Directory](https://sussexcancer.org/people).
 
@@ -47,10 +53,14 @@ Browse researcher profiles and active grants in the [SCRC Directory](https://sus
 
 Congratulations to all SCRC teams publishing impactful cancer research! Here are selected recent highlights since the last newsletter (8 December 2026) — browse the complete list on the [SCRC Publications page](https://sussexcancer.org/publications).
 
-1. **Frailty-adjusted dosing versus standard dosing of ixazomib, lenalidomide and dexamethasone induction therapy for patients with newly diagnosed multiple myeloma (UKMRA-Myeloma XIV [FiTNEss] trial): primary analysis of a multicentre, open-label, randomised, phase 3 trial**  
-   *The Lancet. Haematology* (December 2026) · SCRC authors: [John Jones](https://sussexcancer.org/directory/john-jones) · [Read paper](https://doi.org/10.1016/s2352-3026(26)00276-0)
-2. **Retifanlimab for anal cancer in people living with HIV: an analysis from prospective immunotherapy studies with prespecified HIV-focused endpoints**  
-   *ESMO Gastrointestinal Oncology* (November 2026) · SCRC authors: [Duncan Gilbert](https://sussexcancer.org/directory/duncan-gilbert) · [Read paper](https://doi.org/10.1016/j.esmogo.2026.100441)
+1. **Global mortality associated with 101 pathogens, 1990-2023: a systematic analysis for the Global Burden of Disease Study 2023**  
+   *The Lancet. Infectious Diseases* (December 2026) · SCRC authors: Sussex-affiliated researchers · [Read paper](https://doi.org/10.1016/s1473-3099(26)00583-9)
+2. **DNA damage and repair ability in mouse oocytes: a systematic review**  
+   *Molecular Human Reproduction* (December 2026) · SCRC authors: [Keith T Jones](https://sussexcancer.org/directory/keith-t-jones) · [Read paper](https://doi.org/10.1093/molehr/gaag068)
+3. **Emergency cancer care in England: what's the problem and where's the intelligence? A scoping analysis of national and regional emergency attendance numbers and outcomes to guide future service development**  
+   *BMJ Oncology* (December 2026) · SCRC authors: [Ollie Minton](https://sussexcancer.org/directory/ollie-minton) · [Read paper](https://doi.org/10.1136/bmjonc-2026-001304)
+4. **Novel case of DNA ligase 1 deficiency involving a de novo deep intronic cryptic splice site variant in LIG1**  
+   *Journal of Human Immunity* (December 2026) · SCRC authors: [Lisa Woodbine](https://sussexcancer.org/directory/lisa-woodbine), [Elena Korneeva](https://sussexcancer.org/directory/elena-korneeva) · [Read paper](https://doi.org/10.70962/jhi.20260181)
 
 See all peer-reviewed SCRC papers at [sussexcancer.org/publications](https://sussexcancer.org/publications).
 
@@ -60,11 +70,12 @@ See all peer-reviewed SCRC papers at [sussexcancer.org/publications](https://sus
 
 *Complete publication list for this period*
 
-All **3** peer-reviewed cancer-relevant SCRC publications since the last newsletter (8 December 2026):
+All **4** peer-reviewed cancer-relevant SCRC publications since the last newsletter (8 December 2026):
 
-- **Frailty-adjusted dosing versus standard dosing of ixazomib, lenalidomide and dexamethasone induction therapy for patients with newly diagnosed multiple myeloma (UKMRA-Myeloma XIV [FiTNEss] trial): primary analysis of a multicentre, open-label, randomised, phase 3 trial** — *The Lancet. Haematology* (Dec 2026) · [John Jones](https://sussexcancer.org/directory/john-jones) · [Read paper](https://doi.org/10.1016/s2352-3026(26)00276-0)
-- **Structural and functional signatures distinguish gain- and loss-of-function cancer mutations across diverse protein families** — *bioRxiv* (Nov 2026) · [Frances Pearl](https://sussexcancer.org/directory/frances-pearl), [Biniam Haile](https://sussexcancer.org/directory/biniam-haile) · [Read paper](https://doi.org/10.64898/2026.11.26.769491)
-- **Retifanlimab for anal cancer in people living with HIV: an analysis from prospective immunotherapy studies with prespecified HIV-focused endpoints** — *ESMO Gastrointestinal Oncology* (Nov 2026) · [Duncan Gilbert](https://sussexcancer.org/directory/duncan-gilbert) · [Read paper](https://doi.org/10.1016/j.esmogo.2026.100441)
+- **Global mortality associated with 101 pathogens, 1990-2023: a systematic analysis for the Global Burden of Disease Study 2023** — *The Lancet. Infectious Diseases* (Dec 2026) · Sussex-affiliated researchers · [Read paper](https://doi.org/10.1016/s1473-3099(26)00583-9)
+- **Emergency cancer care in England: what's the problem and where's the intelligence? A scoping analysis of national and regional emergency attendance numbers and outcomes to guide future service development** — *BMJ Oncology* (Dec 2026) · [Ollie Minton](https://sussexcancer.org/directory/ollie-minton) · [Read paper](https://doi.org/10.1136/bmjonc-2026-001304)
+- **Novel case of DNA ligase 1 deficiency involving a de novo deep intronic cryptic splice site variant in LIG1** — *Journal of Human Immunity* (Dec 2026) · [Lisa Woodbine](https://sussexcancer.org/directory/lisa-woodbine), [Elena Korneeva](https://sussexcancer.org/directory/elena-korneeva) · [Read paper](https://doi.org/10.70962/jhi.20260181)
+- **DNA damage and repair ability in mouse oocytes: a systematic review** — *Molecular Human Reproduction* (Dec 2026) · [Keith T Jones](https://sussexcancer.org/directory/keith-t-jones) · [Read paper](https://doi.org/10.1093/molehr/gaag068)
 
 ---
 

@@ -1,36 +1,5 @@
 [
   {
-    "title": "Increasing physical activity in less active colorectal cancer patients (INSTEP): A feasibility study",
-    "funder": "NIHR Research for Patient Benefit (RfPB)",
-    "funderRef": "",
-    "amount": 316395.93,
-    "currency": "GBP",
-    "startDate": "",
-    "endDate": "",
-    "active": true,
-    "manual": true,
-    "investigators": [
-      {
-        "name": "Luke Hodgson",
-        "slug": "luke-hodgson",
-        "role": "Joint Lead"
-      },
-      {
-        "name": "Sally Wheelwright",
-        "slug": "sally-wheelwright",
-        "role": "Joint Lead"
-      }
-    ],
-    "scrcMembers": [
-      "luke-hodgson",
-      "sally-wheelwright"
-    ],
-    "sources": [],
-    "startYear": null,
-    "endYear": null,
-    "discoveredDate": "2026-12-17"
-  },
-  {
     "title": "The Living With Metastatic Breast Cancer 3 (LIMBER3) study",
     "funder": "",
     "funderRef": "",
@@ -450,7 +419,7 @@
   },
   {
     "title": "Determining the functions of TIMELESS during DNA replication",
-    "funder": "UK Research and Innovation (UKRI)",
+    "funder": "Medical Research Council",
     "funderRef": "UKRI3676",
     "amount": 588234,
     "currency": "GBP",
@@ -459,11 +428,11 @@
     "active": true,
     "investigators": [
       {
-        "name": "Keith Caldecott",
-        "slug": "keith-caldecott"
+        "name": "Jonathon Baxter"
       },
       {
-        "name": "Jonathon Baxter"
+        "name": "Keith Caldecott",
+        "slug": "keith-caldecott"
       },
       {
         "name": "Andrea Keszthelyi",
@@ -589,7 +558,7 @@
   },
   {
     "title": "Structure, mechanisms of regulation and targeting of oncogenic tyrosine fusion kinases in Leukaemia",
-    "funder": "UK Research and Innovation (UKRI)",
+    "funder": "Medical Research Council",
     "funderRef": "UKRI1416",
     "amount": 1442770,
     "currency": "GBP",
@@ -620,11 +589,11 @@
   },
   {
     "title": "Extending personalised modelling towards clinical use in multiple malignancies",
-    "funder": "UK Research and Innovation (UKRI)",
-    "funderRef": "UKRI1061",
-    "amount": 594514,
+    "funder": "UK Research and Innovation",
+    "funderRef": "",
+    "amount": null,
     "currency": "GBP",
-    "startDate": "2025-07-31",
+    "startDate": "2025-08-01",
     "endDate": "2028-07-31",
     "active": true,
     "investigators": [
@@ -637,10 +606,6 @@
       "simon-mitchell"
     ],
     "sources": [
-      {
-        "label": "UKRI Gateway to Research",
-        "url": "https://gtr.ukri.org/projects?ref=UKRI1061"
-      },
       {
         "label": "Sussex Elements",
         "url": "https://profiles.sussex.ac.uk/p474229-simon-mitchell/grants"
@@ -707,40 +672,6 @@
     ],
     "startYear": 2025,
     "endYear": 2027
-  },
-  {
-    "title": "A Novel Human Pathway for Repair of Sunlight-induced DNA Photodimers",
-    "funder": "Medical Research Council (UKRI)",
-    "funderRef": "MR/Z505997/1",
-    "amount": 523297,
-    "currency": "GBP",
-    "startDate": "2025-02-01",
-    "endDate": "2028-01-31",
-    "active": true,
-    "investigators": [
-      {
-        "name": "Keith Caldecott",
-        "slug": "keith-caldecott"
-      },
-      {
-        "name": "Amit Gautam"
-      }
-    ],
-    "scrcMembers": [
-      "keith-caldecott"
-    ],
-    "sources": [
-      {
-        "label": "UKRI Gateway to Research",
-        "url": "https://gtr.ukri.org/projects?ref=MR/Z505997/1"
-      },
-      {
-        "label": "Sussex Elements",
-        "url": "https://profiles.sussex.ac.uk/p132762-keith-caldecott/grants"
-      }
-    ],
-    "startYear": 2025,
-    "endYear": 2028
   },
   {
     "title": "Mechanisms of Nascent Strand Maturation During DNA Replication in Human Cells",
@@ -928,12 +859,46 @@
     "endYear": 2027
   },
   {
+    "title": "A Novel Human Pathway for Repair of Sunlight-induced DNA Photodimers",
+    "funder": "MRC-MEDICAL RESEARCH COUNCIL",
+    "funderRef": "MR/Z505997/1",
+    "amount": 523297,
+    "currency": "GBP",
+    "startDate": "2024-08-01",
+    "endDate": "2028-01-31",
+    "active": true,
+    "investigators": [
+      {
+        "name": "Keith Caldecott",
+        "slug": "keith-caldecott"
+      },
+      {
+        "name": "Amit Gautam"
+      }
+    ],
+    "scrcMembers": [
+      "keith-caldecott"
+    ],
+    "sources": [
+      {
+        "label": "UKRI Gateway to Research",
+        "url": "https://gtr.ukri.org/projects?ref=MR/Z505997/1"
+      },
+      {
+        "label": "Sussex Elements",
+        "url": "https://profiles.sussex.ac.uk/p132762-keith-caldecott/grants"
+      }
+    ],
+    "startYear": 2024,
+    "endYear": 2028
+  },
+  {
     "title": "Investigating the role of DNA2 and homologous recombination in the recovery of stalled DNA replication forks",
-    "funder": "BBSRC (UKRI)",
+    "funder": "BBSRC-BIOTECHNOLOGY & BIOLOGICAL SCIENCES RESEARCH COUNCIL",
     "funderRef": "BB/Y01166X/1",
     "amount": 538223,
     "currency": "GBP",
-    "startDate": "2024-06-30",
+    "startDate": "2024-07-01",
     "endDate": "2027-06-30",
     "active": true,
     "investigators": [
@@ -957,33 +922,6 @@
     ],
     "startYear": 2024,
     "endYear": 2027
-  },
-  {
-    "title": "The South Wales and South West England Mental Health Platform Hub",
-    "funder": "Medical Research Council (UKRI)",
-    "funderRef": "MR/Z503745/1",
-    "amount": 3703031,
-    "currency": "GBP",
-    "startDate": "2024-03-31",
-    "endDate": "2029-03-30",
-    "active": true,
-    "investigators": [
-      {
-        "name": "Neil A Harrison",
-        "slug": "neil-a-harrison"
-      }
-    ],
-    "scrcMembers": [
-      "neil-a-harrison"
-    ],
-    "sources": [
-      {
-        "label": "UKRI Gateway to Research",
-        "url": "https://gtr.ukri.org/projects?ref=MR/Z503745/1"
-      }
-    ],
-    "startYear": 2024,
-    "endYear": 2029
   },
   {
     "title": "The role of the stable enhancer RNA ERASER in Oestrogen Receptor positive Breast Cancer growth and resistance",
@@ -1072,7 +1010,7 @@
   },
   {
     "title": "HeartRater:Clinical. Optimizing ADIE therapy for the treatment of anxiety in underserved populations. Follow up to Outline proposal (ref MR/X005755/1)",
-    "funder": "Medical Research Council (UKRI)",
+    "funder": "Medical Research Council",
     "funderRef": "MR/X030210/1",
     "amount": 1289731,
     "currency": "GBP",
@@ -1081,18 +1019,18 @@
     "active": true,
     "investigators": [
       {
+        "name": "Hugo Critchley"
+      },
+      {
+        "name": "Lisa Quadt"
+      },
+      {
         "name": "Anna-Marie Bibby-Jones",
         "slug": "anna-marie-bibby-jones"
       },
       {
         "name": "Stephen Bremner",
         "slug": "stephen-bremner"
-      },
-      {
-        "name": "Hugo Critchley"
-      },
-      {
-        "name": "Lisa Quadt"
       },
       {
         "name": "Jessica Anne Eccles"
@@ -1115,6 +1053,37 @@
       {
         "label": "UKRI Gateway to Research",
         "url": "https://gtr.ukri.org/projects?ref=MR/X030210/1"
+      }
+    ],
+    "startYear": 2023,
+    "endYear": 2027
+  },
+  {
+    "title": "Chromosome Breaks and the DNA Damage Response in Transcribed Genes",
+    "funder": "MRC-MEDICAL RESEARCH COUNCIL",
+    "funderRef": "MR/X006778/2",
+    "amount": 1728809,
+    "currency": "GBP",
+    "startDate": "2023-06-01",
+    "endDate": "2027-09-30",
+    "active": true,
+    "investigators": [
+      {
+        "name": "Timothy Humphrey",
+        "slug": "timothy-humphrey"
+      }
+    ],
+    "scrcMembers": [
+      "timothy-humphrey"
+    ],
+    "sources": [
+      {
+        "label": "UKRI Gateway to Research",
+        "url": "https://gtr.ukri.org/projects?ref=MR/X006778/2"
+      },
+      {
+        "label": "Sussex Elements",
+        "url": "https://profiles.sussex.ac.uk/p119611-timothy-humphrey/grants"
       }
     ],
     "startYear": 2023,
@@ -1148,39 +1117,8 @@
     "endYear": 2027
   },
   {
-    "title": "Chromosome Breaks and the DNA Damage Response in Transcribed Genes",
-    "funder": "Medical Research Council (UKRI)",
-    "funderRef": "MR/X006778/2",
-    "amount": 1728809,
-    "currency": "GBP",
-    "startDate": "2023-05-31",
-    "endDate": "2027-09-30",
-    "active": true,
-    "investigators": [
-      {
-        "name": "Timothy Humphrey",
-        "slug": "timothy-humphrey"
-      }
-    ],
-    "scrcMembers": [
-      "timothy-humphrey"
-    ],
-    "sources": [
-      {
-        "label": "UKRI Gateway to Research",
-        "url": "https://gtr.ukri.org/projects?ref=MR/X006778/2"
-      },
-      {
-        "label": "Sussex Elements",
-        "url": "https://profiles.sussex.ac.uk/p119611-timothy-humphrey/grants"
-      }
-    ],
-    "startYear": 2023,
-    "endYear": 2027
-  },
-  {
     "title": "The role of chromatin structure in Alternative Lengthening of Telomeres (ALT): lessons from the Heterochromatin Protein 1 Binding Partner 3 (HP1BP3).",
-    "funder": "Medical Research Council (UKRI)",
+    "funder": "Medical Research Council",
     "funderRef": "MR/X018709/1",
     "amount": 653488,
     "currency": "GBP",
@@ -1210,7 +1148,7 @@
   },
   {
     "title": "A biomimetic macromolecular platform for tissue healing and diagnostics at medical device interfaces: a personalised wound dressing model",
-    "funder": "EPSRC (UKRI)",
+    "funder": "Engineering and Physical Sciences Research Council",
     "funderRef": "EP/W023164/1",
     "amount": 2886291,
     "currency": "GBP",
@@ -1219,35 +1157,15 @@
     "active": true,
     "investigators": [
       {
-        "name": "Andrew Hesketh",
-        "slug": "andrew-hesketh"
-      },
-      {
         "name": "Matteo Santin",
         "slug": "bw9q96vc04ypghzsztlhp8t0awyvl9"
       },
       {
+        "name": "Giselda Bucca"
+      },
+      {
         "name": "Cyril Crua",
         "slug": "cyril-crua"
-      },
-      {
-        "name": "Dipak Sarker",
-        "slug": "dipak-sarker"
-      },
-      {
-        "name": "Laila Kudsiova",
-        "slug": "laila-kudsiova"
-      },
-      {
-        "name": "Nadia Terrazzini",
-        "slug": "nadia-terrazzini"
-      },
-      {
-        "name": "Susan Sandeman",
-        "slug": "susan-sandeman"
-      },
-      {
-        "name": "Giselda Bucca"
       },
       {
         "name": "Jacqueline Forss"
@@ -1256,10 +1174,30 @@
         "name": "Paul Harris"
       },
       {
+        "name": "Andrew Hesketh",
+        "slug": "andrew-hesketh"
+      },
+      {
+        "name": "Laila Kudsiova",
+        "slug": "laila-kudsiova"
+      },
+      {
         "name": "Marco Marengo"
       },
       {
         "name": "Simon Otter"
+      },
+      {
+        "name": "Susan Sandeman",
+        "slug": "susan-sandeman"
+      },
+      {
+        "name": "Dipak Sarker",
+        "slug": "dipak-sarker"
+      },
+      {
+        "name": "Nadia Terrazzini",
+        "slug": "nadia-terrazzini"
       },
       {
         "name": "Valeria Perugini"
@@ -1371,7 +1309,7 @@
   },
   {
     "title": "Mechanisms of DNA Single-Strand Break-Induced Genetic Disease and Opportunities for Therapeutic Intervention",
-    "funder": "Medical Research Council (UKRI)",
+    "funder": "Medical Research Council",
     "funderRef": "MR/W024128/1",
     "amount": 2180120,
     "currency": "GBP",
@@ -2007,63 +1945,35 @@
     "endYear": 2025
   },
   {
-    "title": "The spatial regulation of genetic and epigenetic integrity in Embryonic Stem cells",
-    "funder": "BBSRC (UKRI)",
-    "funderRef": "BB/X016404/1",
-    "amount": 785586,
+    "title": "Increasing physical activity in less active colorectal cancer patients (INSTEP): A feasibility study",
+    "funder": "NIHR Research for Patient Benefit (RfPB)",
+    "funderRef": "",
+    "amount": 316395.93,
     "currency": "GBP",
-    "startDate": "2023-07-31",
-    "endDate": "2026-07-30",
-    "active": false,
+    "startDate": "",
+    "endDate": "",
+    "active": true,
+    "manual": true,
     "investigators": [
       {
-        "name": "Evi Soutoglou",
-        "slug": "moycqpc26zye4abr8pevuvrs0dzyyp"
-      }
-    ],
-    "scrcMembers": [
-      "moycqpc26zye4abr8pevuvrs0dzyyp"
-    ],
-    "sources": [
-      {
-        "label": "UKRI Gateway to Research",
-        "url": "https://gtr.ukri.org/projects?ref=BB/X016404/1"
-      }
-    ],
-    "startYear": 2023,
-    "endYear": 2026
-  },
-  {
-    "title": "Determining how EBV episome maintenance is regulated by TIMELESS function",
-    "funder": "Medical Research Council (UKRI)",
-    "funderRef": "MR/X009432/1",
-    "amount": 509586,
-    "currency": "GBP",
-    "startDate": "2023-03-01",
-    "endDate": "2026-09-29",
-    "active": false,
-    "investigators": [
-      {
-        "name": "Jonathan Baxter",
-        "slug": "jonathan-baxter"
+        "name": "Luke Hodgson",
+        "slug": "luke-hodgson",
+        "role": "Joint Lead"
       },
       {
-        "name": "Michelle West",
-        "slug": "michelle-west"
+        "name": "Sally Wheelwright",
+        "slug": "sally-wheelwright",
+        "role": "Joint Lead"
       }
     ],
     "scrcMembers": [
-      "jonathan-baxter",
-      "michelle-west"
+      "luke-hodgson",
+      "sally-wheelwright"
     ],
-    "sources": [
-      {
-        "label": "UKRI Gateway to Research",
-        "url": "https://gtr.ukri.org/projects?ref=MR/X009432/1"
-      }
-    ],
-    "startYear": 2023,
-    "endYear": 2026
+    "sources": [],
+    "startYear": null,
+    "endYear": null,
+    "discoveredDate": "2026-12-17"
   },
   {
     "title": "Corcept - 3 year continuation",

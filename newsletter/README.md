@@ -24,4 +24,4 @@ Every section in `latest.md` strictly follows [Curated.co's supported Markdown](
 
 ---
 
-*Last updated: 2026-12-16*
+*Last updated: 2026-12-21*
