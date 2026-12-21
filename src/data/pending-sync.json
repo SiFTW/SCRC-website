@@ -1,16 +1,128 @@
 {
-  "mode": "approved",
-  "status": "Approved & Published (2026-12-16 15:58 UTC)",
-  "lastSyncAt": "2026-12-16T15:58:41Z",
-  "lastSyncDisplay": "2026-12-16 15:58 UTC",
-  "prNumber": null,
-  "prUrl": "",
+  "mode": "pending",
+  "status": "Pending Approval (#9) — 4 papers, 0 grants, 2 researchers",
+  "lastSyncAt": "2026-12-21T16:26:30Z",
+  "lastSyncDisplay": "2026-12-21 16:26 UTC",
+  "prNumber": 9,
+  "prUrl": "https://github.com/SiFTW/SCRC-website/pull/9",
   "previewUrl": "",
-  "actor": "SCRC Administrator",
+  "actor": "",
   "note": "",
-  "newPublications": [],
+  "newPublications": [
+    {
+      "doi": "10.1016/s1473-3099(26)00583-9",
+      "doiUrl": "https://doi.org/10.1016/s1473-3099(26)00583-9",
+      "title": "Global mortality associated with 101 pathogens, 1990-2023: a systematic analysis for the Global Burden of Disease Study 2023",
+      "journal": "The Lancet. Infectious diseases",
+      "pubDate": "2026-12-18",
+      "year": 2026,
+      "sussexLeadAuthor": false,
+      "scrcAuthors": [],
+      "interests": [
+        "Cancer Care"
+      ]
+    },
+    {
+      "doi": "10.1136/bmjonc-2026-001304",
+      "doiUrl": "https://doi.org/10.1136/bmjonc-2026-001304",
+      "title": "Emergency cancer care in England: what's the problem and where's the intelligence? A scoping analysis of national and regional emergency attendance numbers and outcomes to guide future service development",
+      "journal": "BMJ oncology",
+      "pubDate": "2026-12-11",
+      "year": 2026,
+      "sussexLeadAuthor": false,
+      "scrcAuthors": [
+        {
+          "slug": "ollie-minton",
+          "name": "Ollie Minton"
+        }
+      ],
+      "interests": [
+        "Patient-reported Outcomes",
+        "Public Health"
+      ]
+    },
+    {
+      "doi": "10.70962/jhi.20260181",
+      "doiUrl": "https://doi.org/10.70962/jhi.20260181",
+      "title": "Novel case of DNA ligase 1 deficiency involving a de novo deep intronic cryptic splice site variant in LIG1",
+      "journal": "Journal of human immunity",
+      "pubDate": "2026-12-08",
+      "year": 2026,
+      "sussexLeadAuthor": false,
+      "scrcAuthors": [
+        {
+          "slug": "lisa-woodbine",
+          "name": "Lisa Woodbine"
+        },
+        {
+          "slug": "elena-korneeva",
+          "name": "Elena Korneeva"
+        }
+      ],
+      "interests": [
+        "Genome Damage",
+        "Immunology",
+        "Public Health"
+      ]
+    },
+    {
+      "doi": "10.1093/molehr/gaag068",
+      "doiUrl": "https://doi.org/10.1093/molehr/gaag068",
+      "title": "DNA damage and repair ability in mouse oocytes: a systematic review",
+      "journal": "Molecular human reproduction",
+      "pubDate": "2026-12-04",
+      "year": 2026,
+      "sussexLeadAuthor": true,
+      "scrcAuthors": [
+        {
+          "slug": "keith-t-jones",
+          "name": "Keith T Jones"
+        }
+      ],
+      "interests": [
+        "Breast and Gynae",
+        "Genome Damage"
+      ]
+    }
+  ],
   "newGrants": [],
-  "newResearchers": [],
-  "unverifiedFollowOn": [],
-  "newsletterCounts": {}
+  "newResearchers": [
+    {
+      "slug": "elena-korneeva",
+      "name": "Elena Korneeva",
+      "summary": "Researcher (University of Sussex)",
+      "orcid": "0009-0004-3556-4970",
+      "path": "src/content/people/elena-korneeva.md"
+    },
+    {
+      "slug": "keith-t-jones",
+      "name": "Keith T Jones",
+      "summary": "Researcher (University of Sussex)",
+      "orcid": "0000-0002-0294-0851",
+      "path": "src/content/people/keith-t-jones.md"
+    }
+  ],
+  "unverifiedFollowOn": [
+    {
+      "projectTitle": "A new therapeutic option in acute myeloid leukaemia",
+      "projectCategory": "Pump-Priming Award",
+      "projectRound": "August 2025",
+      "piName": "Dr Antony Oliver",
+      "piSlug": "antony-oliver",
+      "grantTitle": "Validating CLIC1 as a viable therapeutic target for the treatment of glioblastoma",
+      "startDate": "2027-01-01",
+      "endDate": "2027-12-31",
+      "sourceLabel": "Sussex Elements",
+      "sourceUrl": "https://profiles.sussex.ac.uk/p265618-antony-oliver/grants"
+    }
+  ],
+  "newsletterCounts": {
+    "followOnProjects": 1,
+    "followOnAwards": 1,
+    "newsItems": 0,
+    "recentGrants": 5,
+    "selectedPubs": 4,
+    "recentPubs": 4,
+    "unverifiedAlerts": 1
+  }
 }
