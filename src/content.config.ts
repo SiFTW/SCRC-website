@@ -60,6 +60,7 @@ const people = defineCollection({
     interests: z.array(z.string()).default([]),
     image: z.string().optional(),
     orcid: z.string().optional(),
+    pubmed: z.string().optional(),
   }),
 });
 
