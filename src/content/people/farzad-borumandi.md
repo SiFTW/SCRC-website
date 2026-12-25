@@ -1,8 +1,10 @@
 ---
 name: "Farzad Borumandi"
-summary: "Clinician / Researcher (University Hospitals Sussex NHS Foundation Trust)"
+summary: "Consultant Oral and Maxillofacial Surgeon (University Hospitals Sussex NHS Foundation Trust)"
 managementGroup: false
 interests: ["Clinical Sciences"]
+orcid: "0000-0003-4264-1255"
+pubmed: "https://pubmed.ncbi.nlm.nih.gov/?term=Borumandi+F%5BAuthor%5D"
 ---
 
-<p>Farzad Borumandi is affiliated with Department of Oral and Maxillofacial Surgery, University Hospitals Sussex NHS Foundation Trust, St. Richard&#x27;s Hospital, Chichester, UK..</p>
+<p>Mr Farzad Borumandi is a Consultant Oral and Maxillofacial Surgeon at University Hospitals Sussex NHS Foundation Trust (St Richard’s Hospital, Chichester &amp; Worthing Hospital).</p>

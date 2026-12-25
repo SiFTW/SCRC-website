@@ -302,6 +302,9 @@ content:
       - name: orcid
         label: ORCID iD (e.g. 0000-0003-1091-6349)
         type: string
+      - name: pubmed
+        label: PubMed Profile URL (optional)
+        type: string
       - name: image
         label: Profile Photo
         type: image
