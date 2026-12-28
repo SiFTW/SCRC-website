@@ -1,14 +1,34 @@
 {
   "mode": "pending",
-  "status": "Pending Approval (#9) — 4 papers, 0 grants, 2 researchers",
-  "lastSyncAt": "2026-12-21T16:26:30Z",
-  "lastSyncDisplay": "2026-12-21 16:26 UTC",
+  "status": "Pending Approval (#9) — 4 papers, 0 grants, 1 researchers",
+  "lastSyncAt": "2026-12-28T17:23:02Z",
+  "lastSyncDisplay": "2026-12-28 17:23 UTC",
   "prNumber": 9,
   "prUrl": "https://github.com/SiFTW/SCRC-website/pull/9",
   "previewUrl": "",
   "actor": "",
   "note": "",
   "newPublications": [
+    {
+      "doi": "10.1080/17425247.2026.2783851",
+      "doiUrl": "https://doi.org/10.1080/17425247.2026.2783851",
+      "title": "A transdermal approach to androgen deprivation therapy: opportunities and challenges of drug repurposing",
+      "journal": "Expert opinion on drug delivery",
+      "pubDate": "2026-12-21",
+      "year": 2026,
+      "sussexLeadAuthor": false,
+      "scrcAuthors": [
+        {
+          "slug": "duncan-gilbert",
+          "name": "Duncan Gilbert"
+        }
+      ],
+      "interests": [
+        "Drug Discovery",
+        "Clinical Trials",
+        "Prostate Cancer"
+      ]
+    },
     {
       "doi": "10.1016/s1473-3099(26)00583-9",
       "doiUrl": "https://doi.org/10.1016/s1473-3099(26)00583-9",
@@ -64,25 +84,6 @@
         "Immunology",
         "Public Health"
       ]
-    },
-    {
-      "doi": "10.1093/molehr/gaag068",
-      "doiUrl": "https://doi.org/10.1093/molehr/gaag068",
-      "title": "DNA damage and repair ability in mouse oocytes: a systematic review",
-      "journal": "Molecular human reproduction",
-      "pubDate": "2026-12-04",
-      "year": 2026,
-      "sussexLeadAuthor": true,
-      "scrcAuthors": [
-        {
-          "slug": "keith-t-jones",
-          "name": "Keith T Jones"
-        }
-      ],
-      "interests": [
-        "Breast and Gynae",
-        "Genome Damage"
-      ]
     }
   ],
   "newGrants": [],
@@ -93,13 +94,6 @@
       "summary": "Researcher (University of Sussex)",
       "orcid": "0009-0004-3556-4970",
       "path": "src/content/people/elena-korneeva.md"
-    },
-    {
-      "slug": "keith-t-jones",
-      "name": "Keith T Jones",
-      "summary": "Researcher (University of Sussex)",
-      "orcid": "0000-0002-0294-0851",
-      "path": "src/content/people/keith-t-jones.md"
     }
   ],
   "unverifiedFollowOn": [
